@@ -1,57 +1,113 @@
 /* Revisor de Planilha (revisor-planilha.html). Só tokens do portal (styles.css), grade de 4px. */
 .rp-page { max-width: 1280px; margin: 0 auto; padding-bottom: 48px }
-.rp-meta { margin: 12px 0 0; font-size: 12px; color: var(--muted) }
+.rp-meta { margin: 12px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
+.rp-meta:empty { display: none }
 .rp-error { margin: 12px 0 0; padding: 12px 16px; border: 1px solid var(--danger-border); border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--danger); font-size: 13px }
-.rp-error[hidden], .rp-work[hidden], .rp-list[hidden], .rp-empty[hidden] { display: none }
+.rp-error[hidden], .rp-work[hidden], .rp-empty[hidden], .rp-pager[hidden], .rp-open[hidden], .rp-library[hidden] { display: none }
 
-.rp-drop { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 20px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--card); color: var(--muted); font-size: 13px; text-align: center; cursor: pointer; transition: border-color .12s, background-color .12s }
-.rp-drop strong { color: var(--text); font-size: 15px }
+.rp-drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px 20px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--card); color: var(--muted); font-size: 13px; text-align: center; cursor: pointer; transition: border-color .12s, background-color .12s }
+.rp-drop strong { color: var(--text); font-size: 15px; overflow-wrap: anywhere }
+.rp-drop svg { flex-shrink: 0 }
 .rp-drop input { position: absolute; width: 1px; height: 1px; opacity: 0 } /* fora da vista, mas alcançável pelo teclado */
-.rp-drop { position: relative }
 .rp-drop:hover, .rp-drop.is-over { border-color: var(--accent-ink); background: var(--accent-weak) }
 .rp-drop:focus-within { outline: 2px solid var(--accent-text); outline-offset: 2px }
 .rp-drop.is-loading { cursor: progress; opacity: .6; pointer-events: none }
+/* planilha carregada: a área vira uma faixa para sobrar tela para os produtos */
+.rp-drop.is-done { flex-direction: row; flex-wrap: wrap; padding: 12px 16px; gap: 12px; text-align: left }
 
-.rp-work { margin-top: 24px }
-.rp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px }
-.rp-cols label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600 }
-.rp-cols select, .rp-toolbar input[type=search] { height: var(--control-h); padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font-size: 14px; font-family: inherit }
-.rp-cols select:focus, .rp-toolbar input[type=search]:focus { outline: 0; border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-weak) }
-.rp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px }
-.rp-toolbar input[type=search] { flex: 1 1 240px; min-width: 0 }
-.rp-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer }
-.rp-check input { accent-color: var(--accent-ink) }
+.rp-work { margin-top: 24px; scroll-margin-top: 16px }
 
-/* cabeçalho e linhas dividem as mesmas colunas */
-.rp-head, .rp-row { display: grid; grid-template-columns: 128px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: center; padding: 0 16px }
-.rp-head { margin-top: 16px; height: 48px; border: 1px solid var(--border); border-bottom: 2px solid var(--text); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--card); color: var(--muted); font-size: 12px; font-weight: 600 }
-.rp-list { height: calc(100vh - 380px); min-height: 320px; overflow: auto; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--card); scrollbar-width: thin }
-.rp-list:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px }
-.rp-spacer { position: relative; width: 100% }
-.rp-win { position: absolute; top: 0; left: 0; right: 0 }
-.rp-row, .rp-group { height: 56px; border-bottom: 1px solid var(--border); font-size: 13px }
-.rp-row > span:first-child { font-weight: 700 }
-.rp-row > span:nth-child(2) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; line-height: 1.4 }
-.rp-dif { display: inline-flex; align-items: center; justify-self: start; max-width: 100%; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface-muted) }
-.rp-dif b { font-weight: 700 }
-.rp-dif mark { padding: 2px 4px }
-.rp-row span { overflow: hidden; text-overflow: ellipsis; white-space: pre }
-.rp-group { display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--surface-muted); font-weight: 700; cursor: pointer; transition: background-color .12s }
-.rp-group:hover { background: var(--accent-weak) }
-.rp-group:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px }
-.rp-chev { flex-shrink: 0; color: var(--muted); transform: rotate(-90deg); transition: transform .25s ease }
-.rp-group[aria-expanded="true"] .rp-chev { transform: none }
-.rp-key { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600 }
-.rp-key mark { padding: 2px 6px }
-.rp-legend { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted) }
-.rp-legend mark { padding: 2px 6px; border-radius: 4px; color: var(--text); font-weight: 700 }
-.rp-ctx { max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; font-weight: 600 }
-.rp-count { flex-shrink: 0; min-width: 32px; padding: 4px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--border-strong); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums }
+/* planilhas salvas: lista para abrir e, com uma planilha na tela, salvar ou voltar */
+.rp-open { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px }
+.rp-open .rp-meta { flex: 1 1 240px; margin: 0 }
+.rp-library { margin-top: 32px }
+.rp-library h2 { margin: 0; font-size: 16px; font-weight: 700 }
+.rp-saved { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 16px }
+.rp-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card) }
+.rp-card h3 { margin: 0; color: var(--text); font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: 0; overflow-wrap: anywhere }
+.rp-card p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); font-variant-numeric: tabular-nums }
+.rp-card div { display: flex; gap: 8px; margin-top: auto; padding-top: 8px }
+.rp-skeleton { min-height: 120px; background: linear-gradient(90deg, var(--surface-muted), var(--border), var(--surface-muted)) 0 0 / 200% 100%; animation: rp-shimmer 1.4s linear infinite }
+@keyframes rp-shimmer { to { background-position: -200% 0 } }
+.rp-dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); color: var(--text); box-shadow: var(--shadow-lg) }
+.rp-dialog::backdrop { background: var(--backdrop) }
+.rp-dialog form { display: flex; flex-direction: column; gap: 16px; padding: 24px }
+.rp-dialog h2 { margin: 0; font-size: 18px }
+.rp-dialog p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere }
+.rp-dialog label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600 }
+.rp-dialog input { height: var(--control-h); padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font-size: 14px; font-family: inherit }
+.rp-dialog input:focus { outline: 0; border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-weak) }
+.rp-dialog-actions { display: flex; justify-content: flex-end; gap: 8px }
+.rp-filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px }
+.rp-filters label { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 13px; font-weight: 600 }
+.rp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+.rp-filters input, .rp-filters select, .rp-toolbar input, .rp-toolbar select { height: var(--control-h); min-width: 0; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font-size: 14px; font-family: inherit }
+:root[data-theme="dark"] .rp-filters input { color-scheme: dark } /* ícone do calendário visível no escuro */
+.rp-toolbar input { flex: 1 1 280px }
+.rp-toolbar select { flex: 0 1 320px }
+.rp-listbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px }
+.rp-listbar .rp-meta { margin: 0 }
+.rp-pending input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-ink) }
+.rp-pending input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.rp-listbar label { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; font-weight: 600; white-space: nowrap }
+.rp-listbar label { max-width: 100% }
+.rp-listbar .rp-pending { margin-left: 0; cursor: pointer }
+.rp-listbar select { min-width: 0; height: var(--control-h);padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font-size: 14px; font-family: inherit }
+.rp-listbar select:focus, .rp-filters input:focus, .rp-filters select:focus, .rp-toolbar input:focus, .rp-toolbar select:focus { outline: 0; border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-weak) }
 
-.rp-row mark { padding: 2px 0; border-radius: 4px; color: inherit; font-weight: 700 }
+/* um bloco por produto: cabeçalho com o nome, depois as alterações */
+.rp-list { display: flex; flex-direction: column; gap: 24px; margin-top: 16px }
+.rp-product { border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--card) }
+/* o nome fica preso no topo enquanto as alterações do produto passam */
+.rp-product header { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--border-strong); border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--surface-muted) }
+.rp-product header > div { min-width: 0 }
+.rp-product h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--text); overflow-wrap: anywhere }
+.rp-codes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 0; font-size: 12px; color: var(--muted) }
+.rp-code { padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--card); font-variant-numeric: tabular-nums }
+.rp-nocode { padding: 4px 8px; border: 1px solid var(--danger-border); border-radius: 4px; background: var(--danger-bg); color: var(--danger); font-weight: 600 }
+.rp-code b { margin-left: 4px; color: var(--text); font-size: 13px; user-select: all }
+.rp-count { flex-shrink: 0; margin-left: auto; line-height: var(--control-h); font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums }
+
+.rp-product table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.5 }
+.rp-product th, .rp-product td { padding: 12px 20px; text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere }
+.rp-product thead th { padding-top: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted) }
+.rp-product thead th:first-child { width: 56px }
+.rp-product thead th:nth-child(2) { width: 24% }
+.rp-product tbody tr + tr { border-top: 1px solid var(--border) }
+.rp-product tbody th { font-size: 13px; font-weight: 700 }
+.rp-product tbody th small { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--muted) }
+.rp-none, .rp-same { color: var(--muted) }
+
+/* checks de revisão: um por alteração e um no produto */
+.rp-check label { display: inline-flex; padding: 4px; margin: -4px; cursor: pointer }
+.rp-product input[type=checkbox] { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent-ink); cursor: pointer }
+.rp-product input[type=checkbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.rp-all { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: var(--control-h); padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--card); font-size: 12px; font-weight: 700; cursor: pointer; transition: border-color .12s }
+.rp-all:hover { border-color: var(--accent-ink) }
+.rp-all input[type=checkbox] { margin: 0 }
+/* o que foi revisado fica apagado (a alteração e, completo, o produto); o check continua nítido */
+.rp-product header > div, .rp-product .rp-count, .rp-product thead, .rp-product tbody th, .rp-product tbody td { transition: opacity .25s ease }
+.rp-product tbody tr:has(input:checked) > :not(.rp-check), .rp-product.is-done header > div, .rp-product.is-done .rp-count, .rp-product.is-done thead { opacity: .5 }
+.rp-same b { margin-right: 8px; font-size: 12px; font-weight: 600 }
+
+.rp-product mark { padding: 2px 0; border-radius: 4px; color: inherit; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone }
 .rp-del { background: var(--danger-bg-strong); box-shadow: 0 0 0 2px var(--danger-bg-strong); text-decoration: line-through; text-decoration-color: var(--danger) }
-.rp-ins { background: var(--success-bg); box-shadow: 0 0 0 2px var(--success-bg); outline: 1px solid var(--success-border) }
+.rp-ins { background: var(--success-bg); box-shadow: 0 0 0 2px var(--success-border) }
 .rp-empty { margin: 16px 0 0; padding: 44px 20px; border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--muted); font-size: 13px; text-align: center }
+.rp-pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
 
-@media (max-width: 760px) { .rp-head, .rp-row { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); } .rp-head > span:nth-child(2), .rp-head > span:nth-child(5), .rp-row > span:nth-child(2), .rp-row > span:nth-child(5) { display: none } } /* ficam código, antigo e novo */
-@media (prefers-reduced-motion: reduce) { .rp-chev, .rp-group, .rp-drop { transition: none } }
+@media (max-width: 1000px) { .rp-filters { grid-template-columns: repeat(2, minmax(0, 1fr)) } .rp-filters label:first-child { grid-column: 1 / -1 } }
+/* tela estreita: atributo, antes e depois empilhados */
+@media (max-width: 760px) {
+  .rp-filters { grid-template-columns: minmax(0, 1fr) }
+  .rp-product header { position: static; flex-direction: column; gap: 8px; padding: 16px }
+  .rp-count { margin-left: 0; line-height: 1.5 }
+  .rp-product table, .rp-product tbody, .rp-product tr, .rp-product th, .rp-product td { display: block }
+  .rp-product thead { display: none }
+  .rp-product tbody tr { padding: 12px 16px }
+  .rp-product tbody th, .rp-product td { padding: 0 }
+  .rp-product td { margin-top: 8px }
+  .rp-product td.rp-check { margin: 0 0 8px }
+  .rp-product td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--muted) }
+}
+@media (prefers-reduced-motion: reduce) { .rp-skeleton { animation: none } .rp-drop, .rp-all, .rp-product header > div, .rp-product .rp-count, .rp-product thead, .rp-product tbody th, .rp-product tbody td { transition: none } }

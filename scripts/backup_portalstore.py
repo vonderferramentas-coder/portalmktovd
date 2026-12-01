@@ -16,13 +16,27 @@ import sys
 
 import firebase_admin
 from firebase_admin import credentials, firestore
+from google.cloud.firestore_v1.base_query import FieldFilter
 
 RETENTION_DAYS = 30  # ponytail: retenção fixa por contagem de dias, sem poda por tamanho -
 # se o repositório de backup crescer rápido demais, revisar antes de simplesmente aumentar isso.
 
 
+# Conteúdo das planilhas salvas do Revisor de Planilha: pedaços grandes que se refazem subindo o .xlsx de novo.
+# Ficam de fora para o repositório de backup não crescer a cada dia; a lista e os checks continuam no backup.
+SKIP_PREFIX = 'revisor-dados-'
+
+
 def _dump_collection(db, name):
-    return {doc.id: doc.to_dict() for doc in db.collection(name).stream()}
+    collection = db.collection(name)
+    queries = [collection]
+    if name == 'portalStore':
+        # IDs antes e depois do bloco ignorado ('.' é o caractere seguinte a '-'): ele nem é lido, e cada
+        # documento restante conta uma leitura só
+        after = SKIP_PREFIX[:-1] + '.'
+        queries = [collection.where(filter=FieldFilter('__name__', '<', collection.document(SKIP_PREFIX))),
+                   collection.where(filter=FieldFilter('__name__', '>=', collection.document(after)))]
+    return {doc.id: doc.to_dict() for query in queries for doc in query.stream()}
 
 
 def _json_default(value):

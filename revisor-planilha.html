@@ -21,47 +21,91 @@
         <div>
           <span class="page-kicker">Diagramação</span>
           <h1>Revisor de Planilha</h1>
-          <p class="page-subtitle">Suba a planilha do catálogo e veja, em português simples, o que mudou entre o valor de antes e o de depois. Produtos com a mesma mudança ficam juntos.</p>
+          <p class="page-subtitle">Suba a planilha do catálogo e veja todas as alterações de cada produto, com o valor de antes e o de depois. Marque o que já revisou</p>
         </div>
       </header>
 
       <label class="rp-drop" id="rpDrop" for="rpFile">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
         <strong>Escolher a planilha .xlsx</strong>
-        <span>ou arraste o arquivo para cá. Ele é lido no seu navegador e não é enviado a nenhum servidor.</span>
+        <span>ou arraste o arquivo para cá. Ele é lido no seu navegador e só vai para o servidor se você salvar.</span>
         <input id="rpFile" type="file" accept=".xlsx">
       </label>
       <p class="rp-meta" id="rpStatus" role="status"></p>
       <p class="rp-error" id="rpError" role="alert" hidden></p>
 
+      <div class="rp-open" id="rpOpen" hidden>
+        <p class="rp-meta" id="rpSaveStatus" role="status"></p>
+        <button class="btn ghost" id="rpBack" type="button">Planilhas salvas</button>
+        <button class="btn ghost" id="rpSave" type="button">Salvar planilha</button>
+      </div>
+
+      <section class="rp-library" id="rpLibrary">
+        <h2>Planilhas salvas</h2>
+        <p class="rp-meta" id="rpLibraryStatus" role="status"></p>
+        <div class="rp-saved" id="rpSaved"></div>
+      </section>
+
       <section class="rp-work" id="rpWork" hidden>
-        <div class="rp-cols">
-          <label>Código do produto<select id="rpId"></select></label>
-          <label>Produto (descrição)<select id="rpProd"></select></label>
-          <label>Coluna dos atributos<select id="rpCtx"></select></label>
-          <label>Ver só o atributo<select id="rpAttr"></select></label>
-          <label>Coluna do valor antigo<select id="rpOld"></select></label>
-          <label>Coluna do valor novo<select id="rpNew"></select></label>
+        <div class="rp-filters">
+          <label>Grupo<select id="rpGroup"></select></label>
+          <label>Código OVD<input type="search" id="rpCode" list="rpCodes" inputmode="numeric" autocomplete="off" placeholder="Digite ou escolha"></label>
+          <label>Código FG<input type="search" id="rpAlt" list="rpAlts" inputmode="numeric" autocomplete="off" placeholder="Digite ou escolha"></label>
+          <label>Última alteração de<input type="date" id="rpFrom"></label>
+          <label>Até<input type="date" id="rpTo"></label>
+          <datalist id="rpCodes"></datalist>
+          <datalist id="rpAlts"></datalist>
         </div>
         <div class="rp-toolbar">
-          <input type="search" id="rpSearch" placeholder="Buscar uma mudança, ex.: Acrescentou" aria-label="Buscar uma mudança">
-          <label class="rp-check"><input type="checkbox" id="rpSplit"> Separar também por atributo</label>
-          <button class="btn ghost small" id="rpOpenAll" type="button">Abrir todos</button>
-          <button class="btn ghost small" id="rpCloseAll" type="button">Fechar todos</button>
+          <input type="search" id="rpSearch" placeholder="Buscar por código ou nome do produto" aria-label="Buscar por código ou nome do produto">
+          <select id="rpAttr" aria-label="Ver só um atributo"></select>
+          <button class="btn ghost" id="rpClear" type="button">Limpar filtros</button>
           <button class="btn" id="rpExport" type="button">Exportar .xlsx</button>
         </div>
-        <p class="rp-meta" id="rpStats"></p>
-        <p class="rp-legend">Cada <strong>faixa cinza</strong> é um tipo de mudança e o número diz quantos produtos tiveram essa mesma mudança. Clique na faixa para ver os produtos. Em cada linha, <mark class="rp-del">vermelho riscado</mark> é o que saiu do valor antigo e <mark class="rp-ins">verde</mark> é o que entrou no valor novo; a coluna Diferença diz isso em uma frase.</p>
-        <div class="rp-head" aria-hidden="true"><span>Código</span><span>Produto</span><span>Valor antigo</span><span>Valor novo</span><span>Diferença</span></div>
-        <div class="rp-list" id="rpList" tabindex="0" aria-label="Linhas agrupadas pela diferença">
-          <div class="rp-spacer" id="rpSpacer"><div class="rp-win" id="rpWin"></div></div>
+        <div class="rp-listbar">
+          <p class="rp-meta" id="rpStats" role="status"></p>
+          <label class="rp-pending"><input type="checkbox" id="rpPending"> Só o que falta revisar</label>
+          <label>Ordenar por
+            <select id="rpSort">
+              <option value="ovd">Código OVD</option>
+              <option value="fg">Código FG</option>
+              <option value="name">Nome (A a Z)</option>
+              <option value="new">Última alteração (mais recentes)</option>
+              <option value="old">Última alteração (mais antigas)</option>
+            </select>
+          </label>
         </div>
-        <p class="rp-empty" id="rpEmpty" hidden>Nenhum grupo encontrado para essa busca.</p>
+        <div class="rp-list" id="rpList"></div>
+        <p class="rp-empty" id="rpEmpty" hidden>Nenhum produto encontrado com esses filtros.</p>
+        <nav class="rp-pager" id="rpPager" aria-label="Páginas" hidden>
+          <button class="btn ghost" id="rpPrev" type="button">Anterior</button>
+          <span id="rpPage"></span>
+          <button class="btn ghost" id="rpNext" type="button">Próxima</button>
+        </nav>
       </section>
     </main>
   </div>
+
+  <dialog class="rp-dialog" id="rpSaveDialog" aria-labelledby="rpSaveTitle">
+    <form method="dialog">
+      <h2 id="rpSaveTitle">Salvar planilha</h2>
+      <p>A planilha e os checks ficam disponíveis para a equipe</p>
+      <label>Nome<input id="rpSaveName" maxlength="100" required autocomplete="off"></label>
+      <div class="rp-dialog-actions"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" value="ok">Salvar</button></div>
+    </form>
+  </dialog>
+  <dialog class="rp-dialog" id="rpDeleteDialog" aria-labelledby="rpDeleteTitle">
+    <form method="dialog">
+      <h2 id="rpDeleteTitle">Excluir planilha salva?</h2>
+      <p id="rpDeleteText"></p>
+      <div class="rp-dialog-actions"><button class="btn ghost" value="cancel">Cancelar</button><button class="btn ghost danger" value="ok">Excluir</button></div>
+    </form>
+  </dialog>
+
   <script src="portal-shell.js"></script>
+  <script src="sync-backend.js"></script>
   <script src="revisor-planilha/revisor-planilha.js"></script>
+  <script src="revisor-planilha/revisor-planilha-salvas.js"></script>
 </body>
 
 </html>
