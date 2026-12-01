@@ -3,24 +3,111 @@
 <title>Teste do Revisor de Planilha</title>
 <body data-result="running"><pre id="log"></pre></body>
 <script src="revisor-planilha.js"></script>
+<script src="revisor-planilha-salvas.js"></script>
 <script>
-// Abre em qualquer navegador: document.body.dataset.result vira "ok" ou "FALHA: ...".
-try {
-  const { diff, diffText } = RevisorPlanilha;
+// Abre em qualquer navegador (o último passo é assíncrono): document.body.dataset.result vira "ok" ou "FALHA: ...".
+(async () => { try {
+  const { changes, summary, columns, groupProducts, stamp, sortView, signature, toBits, fromBits } = RevisorPlanilha;
   const eq = (a, b) => { if (a !== b) throw new Error(JSON.stringify(a) + ' != ' + JSON.stringify(b)); };
-  eq(diff('12V Ni-Cd', '12 V Ni-Cd').key, 'Trocou "12V" por "12 V"');
-  eq(diff('Material (tipo/composição)', 'Material (tipo/composição) (tipo/composição)').key, 'Acrescentou "(tipo/composição)"');
-  eq(diff('Cor do rebolo', 'Cor').key, 'Tirou "do rebolo"');
-  eq(diff('rosca  em', 'rosca em').key, 'Mudou só os espaços');
-  eq(diff('Aço', 'aço').key, 'Mudou só maiúscula/minúscula');
-  eq(diff('composicao', 'composição').key, 'Mudou só a acentuação');
-  eq(diffText('igual', 'igual'), 'Sem mudança');
-  eq(diffText('10,00', '12,50'), 'Trocou "10,00" por "12,50" (subiu 2,5)');
-  eq(diffText('1.500', '1.200'), 'Trocou "1.500" por "1.200" (caiu 300)');
-  eq(diff('Chave  de fenda', 'Chave de  fenda').key, 'Mudou só os espaços');
-  eq(diffText(10.5, 12.5), 'Trocou "10.5" por "12.5" (subiu 2)'); // célula numérica
-  eq(diffText('1.5', '2.0'), 'Trocou "1.5" por "2.0" (subiu 0,5)'); // ponto decimal em texto
+  // formatos pedidos para a coluna "Resumo da alteração"
+  eq(summary('VALOR ALTERADO', 'Disco 115 mm x 1,0 mm', 'Disco 115 mm x 1 mm'), 'ALTERADO: 1 mudança(s): Trocado [número/medida]: "1,0" → "1"');
+  eq(summary('ALTERADO NOME ATRIBUTO', 'Rotação máxima (rpm)', 'Rotação máxima - rpm (/min)'), 'NOME DO ATRIBUTO ALTERADO: 1 mudança(s): Trocado [texto]: "(rpm)" → "- rpm (/min)"');
+  eq(summary('ALTERAÇÃO DE FAMÍLIA', 'DISCO DE CORTE PARA INOX', 'DISCO DE CORTE PARA METAIS'), 'FAMÍLIA ALTERADA: 1 mudança(s): Trocado [texto]: "INOX" → "METAIS"');
+  eq(summary('EXCLUÍDO NA ALTERAÇÃO DA FAMÍLIA', '355,6 mm', ''), 'ATRIBUTO EXCLUÍDO DA FAMÍLIA: valor que existia "355,6 mm"');
+  eq(summary('INCLUÍDO NA ALTERAÇÃO DA FAMÍLIA', '', '350 mm'), 'ATRIBUTO INCLUÍDO NA FAMÍLIA: valor "350 mm"');
+  // demais casos
+  eq(summary('VALOR ALTERADO', 'Disco 1,0 mm para inox 3M', 'Disco 1 mm para metais 3M novo'), 'ALTERADO: 3 mudança(s): Trocado [número/medida]: "1,0" → "1"; Trocado [texto]: "inox" → "metais"; Incluído [texto]: "novo"');
+  eq(summary('VALOR ALTERADO', 'Cor do rebolo', 'Cor'), 'ALTERADO: 1 mudança(s): Removido [texto]: "do rebolo"');
+  eq(summary('VALOR ALTERADO', '', 'Peça'), 'VALOR INCLUÍDO: valor "Peça"');
+  eq(summary('VALOR ALTERADO', 'Peça', ''), 'VALOR REMOVIDO: valor que existia "Peça"');
+  eq(summary('VALOR ALTERADO', 'rosca  em', 'rosca em'), 'ALTERADO: mudou só os espaços');
+  eq(summary('VALOR ALTERADO', 'igual', 'igual'), 'SEM MUDANÇA');
+  eq(summary('VALOR ALTERADO', '', ''), 'SEM MUDANÇA');
+  eq(summary('', 'a '.repeat(20000), 'b').length, 32767);
+  eq(changes('x A y B z', 'x C y D z').map(c => c.rem + c.add).join(), 'AC,BD');
+  // cabeçalho da exportação do catálogo
+  const c = columns(['CodigoOVD', 'CodigoFG', 'Grupo', 'Data de Última Alteração', 'Status', 'Descrição Completa', 'Atributo', 'Ação', 'Valor Antigo', 'Valor Novo']);
+  eq([c.code, c.code2, c.group, c.date, c.name, c.attr, c.action, c.old, c.nw].join(), '0,1,2,3,5,6,7,8,9');
+  eq(columns(['Produto']).old, -1);
+  eq(columns(['CodigoFG']).code, -1); // código FG não vale como Código OVD
+  eq(columns(['Codigo', 'CodigoFG']).code, 0);
+  const row = (code, name) => [code, 'x' + code, '', '', '', name, '', '', '', ''];
+  const p = groupProducts([row(1, 'Disco'), row(2, 'Espátula'), row(1, 'Disco')], c);
+  eq(p.length, 2);
+  eq(p[0].rows.join(), '0,2');
+  eq(p[1].find, '2 x2 espatula');
+  // do menor código para o maior, comparando como número
+  eq(groupProducts([row(100, 'c'), row(9, 'a'), row(20, 'b')], c).map(x => x.code).join(), '9,20,100');
+  // linhas sem Código OVD: cada segundo código é um produto, e entra no produto que já usa esse código
+  const bare = (code, alt, name) => [code, alt, '', '', '', name, '', '', '', ''];
+  const q = groupProducts([bare('', 'A', ''), bare('', 'B', ''), bare('7', 'C', ''), bare('', 'C', 'Lixa'), bare('', '', '')], c);
+  eq(q.map(x => [x.code, x.alts.join('/'), x.name, x.rows.join('+')].join(':')).join(), '7:C:Lixa:2+3,::' + ':4,:A::0,:B::1');
+  // segundo código usado por dois produtos: a linha sem Código OVD fica separada
+  eq(groupProducts([bare('1', 'Z', ''), bare('2', 'Z', ''), bare('', 'Z', '')], c).length, 3);
+  // um Código OVD com dois FG: os dois ficam no produto e na busca
+  const two = groupProducts([bare('1', 'X', 'Broca'), bare('1', 'Y', 'Broca')], c);
+  eq(two[0].alts.join(), 'X,Y');
+  eq(two[0].find, '1 x y broca');
+  eq(stamp('24/04/2026 10:04:54'), '2026-04-24 10:04:54');
+  eq(stamp('5/9/2026'), '2026-09-05 00:00:00');
+  eq(stamp(''), '');
+  // ordenação da lista: linhas 0 a 4; quem não tem o dado vai para o fim
+  const when = ['01/02/2026', '', '03/02/2026 09:00', '03/02/2026 10:00', '02/01/2026'].map(stamp);
+  const list = () => [
+    { p: { code: '9', alts: ['20'], name: 'Broca 10 mm' }, idx: [0, 1] },
+    { p: { code: '10', alts: ['100', '3'], name: 'Broca 2 mm' }, idx: [2, 3] },
+    { p: { code: '', alts: [], name: '' }, idx: [4] }];
+  const ids = by => sortView(list(), by, when).map(v => v.p.code || '-').join();
+  eq(ids('ovd'), '9,10,-');
+  eq(ids('name'), '10,9,-');
+  eq(ids('fg'), '10,9,-');
+  eq(ids('new'), '10,9,-');
+  eq(ids('old'), '-,9,10');
+  eq(sortView(list(), 'new', when)[0].idx.join(), '3,2');
+  eq(sortView(list(), 'old', when)[1].idx.join(), '0,1');
+  eq(signature(['1', 'Cor', 'Azul']), signature(['1', 'Cor', 'Azul']));
+  eq(signature(['1', 'Cor', 'Azul']) !== signature(['1', 'Cor', 'Verde']), true);
+  eq(signature(['ab', 'c']) !== signature(['a', 'bc']), true);
+  // checks da planilha salva
+  eq(toBits([]), '');
+  eq(fromBits(null).size, 0);
+  eq([...fromBits(toBits([0, 7, 8, 246640]))].join(), '0,7,8,246640');
+  eq(toBits([246640]).length < 42000, true);
+  // gravação dos checks: junta com os de outra pessoa, refaz no conflito, mantém o clique feito durante a gravação
+  let doc = { v: toBits([1]), updated_at: 1 }, conflicts = 1, during = null, notes = [];
+  const io = {
+    backend: {
+      get: async () => ({ ...doc }),
+      put: async (k, v, version) => {
+        if (conflicts-- > 0 || version !== doc.updated_at) return { conflict: true };
+        if (during) { during(); during = null; }
+        doc = { v, updated_at: doc.updated_at + 1 }; return { conflict: false };
+      },
+    },
+    status: text => notes.push(text), changed: () => {},
+  };
+  const marks = RevisorPlanilha.createMarks('x', io);
+  marks.load(new Set());
+  marks.set([2, 3], true);
+  during = () => marks.set([3], false);
+  const first = marks.flush();
+  eq(marks.flush(), first); // quem chega no meio espera a mesma gravação
+  await first;
+  eq([...fromBits(doc.v)].join(), '1,2,3');
+  eq([1, 2, 3].map(marks.has).join(), 'true,true,false');
+  eq(marks.dirty(), true);
+  await marks.flush();
+  eq([...fromBits(doc.v)].join(), '1,2');
+  eq(marks.dirty(), false);
+  marks.load(new Set([7])); eq(marks.has(7), true);
+  // planilha excluída por outra pessoa: não recria o documento
+  doc = { v: null, updated_at: 0 };
+  marks.set([4], true); await marks.flush();
+  eq(doc.updated_at, 0);
+  eq(marks.dirty(), false);
+  eq(notes.pop().startsWith('Esta planilha foi excluída'), true);
+  marks.stop();
   document.body.dataset.result = 'ok';
 } catch (e) { document.body.dataset.result = 'FALHA: ' + e.message; }
-document.getElementById('log').textContent = document.body.dataset.result;
+document.getElementById('log').textContent = document.body.dataset.result; })();
 </script>
