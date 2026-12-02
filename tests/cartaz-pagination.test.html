@@ -218,6 +218,16 @@ try {
   eq([again.titleScale, again.consult], [1.2, { before: null }], 'edições preservadas');
   eq(paginate('X', groups(6))[0].layout, undefined, 'Feira não ganha layout liveshop');
 
+  // Linhas incompletas em "centralizar": os cards mantêm a largura de uma coluna e vão juntos para o meio
+  CartazPagination.setConfig({ layout: 'liveshop', logoBox: false, capA4: 6, colsA4: 3, rowFill: 'center' });
+  let mid = paginate('X', groups(5))[0];
+  eq(mid.items.slice(3).map(i => [i.fit.before, i.fit.index, i.fit.count, i.fit.total, i.fit.units]), [[0.5, 0.5, 3, 3, 1], [1.5, 1.5, 3, 3, 1]], '5 em 3 colunas: dupla no meio');
+  eq([mid.items[0].fit, mid.empty, mid.gaps.map(g => g.balanced)], [undefined, 0, [true]], 'linha cheia fica como está e não há aviso de sobra');
+  mid.items[3].wide = true; CartazPagination.placeLive(mid);
+  eq(mid.items.slice(3).map(i => i.fit), [undefined, undefined], 'com destaque a linha fecha: nada a centralizar');
+  eq(paginate('X', groups(4))[0].items[3].fit.before, 1, '1 card sozinho vai para a coluna do meio');
+  CartazPagination.setConfig(CartazPagination.DEFAULT_CONFIG);
+
   document.body.dataset.result = 'pass';
   document.body.textContent = 'PASS: formato A4/A3, divisão em folhas, última linha, altura extra, vincular, desvincular e inserir item manual';
 } catch (error) {

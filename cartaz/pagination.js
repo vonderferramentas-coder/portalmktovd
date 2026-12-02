@@ -6,7 +6,7 @@
 
   /* Configuração do cartaz (por template): produtos e colunas por folha. O padrão é o layout da Feira (6 boxes em 2 colunas no A4,
      9 em 3 no A3). Com `a3Auto`, o A3 acompanha o A4: capacidade x1,5 (arredondada para baixo) e colunas x1,25 (arredondadas). */
-  const DEFAULT_CONFIG = { capA4: 6, colsA4: 2, a3Auto: true, capA3: 9, colsA3: 3, paginateBy: 'brand', brandMode: 'footer', boxShape: 'rect', rowFill: 'equal', bandWidth: 'row', qtyPos: 'qr', sheetFormats: 'both', layout: 'feira', logoBox: false, headerMode: 'compact', headerCorner: 'tl', footerLogo: true, codeType: 'barcode', showTitle: true, showPhoto: true, showCodeBox: true, showDesc: true, showCode: true, showQty: true, tableStyle: 'table', codePos: 'left', titleAlign: 'center', button: true, buttonText: 'CLIQUE AQUI E COMPRE AGORA!', buttonColor: '#F6BE00', divisions: [], showStrip: true, titleSize: 11.5, tableSize: 7, cardOutline: false, cardOutlineColor: '#000000', cardOutlineWidth: .75, divisionColors: {}, legalEnabled: false, legalText: '', attentionTitle: 'ATENÇÃO', attentionTitleOn: true, attentionTextOn: true, attentionColor: '#ffffff', attentionText: 'Para acessar as condições especiais, é indispensável estar logado com o seu perfil em nossa Plataforma B2B.' };
+  const DEFAULT_CONFIG = { capA4: 6, colsA4: 2, a3Auto: true, capA3: 9, colsA3: 3, paginateBy: 'brand', brandMode: 'footer', boxShape: 'rect', rowFill: 'equal', bandWidth: 'row', qtyPos: 'qr', sheetFormats: 'both', layout: 'feira', logoBox: false, headerMode: 'compact', headerAlign: 'left', headerShift: 0, headerLogoZoom: 1, headerCorner: 'tl', footerLogo: true, codeType: 'barcode', showTitle: true, showPhoto: true, showCodeBox: true, showDesc: true, showCode: true, showQty: true, tableStyle: 'table', codePos: 'left', titleAlign: 'center', button: true, buttonText: 'CLIQUE AQUI E COMPRE AGORA!', buttonColor: '#F6BE00', divisions: [], showStrip: true, titleSize: 11.5, tableSize: 7, cardOutline: false, cardOutlineColor: '#000000', cardOutlineWidth: .75, divisionColors: {}, legalEnabled: false, legalText: '', attentionTitle: 'ATENÇÃO', attentionTitleOn: true, attentionTextOn: true, attentionColor: '#ffffff', attentionText: 'Para acessar as condições especiais, é indispensável estar logado com o seu perfil em nossa Plataforma B2B.' };
   let current = { ...DEFAULT_CONFIG };
   function resolve(config) {
     let c = { ...DEFAULT_CONFIG, ...config };
@@ -19,7 +19,8 @@
   /* Escolha de "linhas incompletas" feita por marca ({ marca: 'equal' | 'balance' }); sem ela vale a do template (config rowFill). */
   let fills = () => ({});
   const setFillSource = source => { fills = source; };
-  const balances = brand => current.boxShape !== 'square' && (fills()[brand] || current.rowFill) === 'balance';
+  const fillMode = brand => current.boxShape === 'square' ? 'equal' : fills()[brand] || current.rowFill;
+  const balances = brand => fillMode(brand) === 'balance';
   /* config bandWidth: 'row' (faixa na linha toda), 'cards' (sobre os cards da marca; a marca que cabe no resto da linha entra ao lado) ou 'card' (uma faixa em cada card; as marcas
      seguem sem quebrar linha). Marca em "equilibrar" fica sempre com as linhas dela. `need` = células da marca, `room` = o que sobra na linha. */
   const sharesRow = (brand, need, room) => current.bandWidth !== 'row' && !balances(brand) && (current.bandWidth === 'card' || need <= room);
@@ -118,6 +119,7 @@
         }
         const first = segment[0];
         if (!small || segment.some(entry => entry.gridRow !== first.gridRow)) return { row, brand };
+      if (first.fit?.center) return { row, brand, fit: first.fit, span: segment.reduce((sum, entry) => sum + entry.span, 0) }; /* a faixa acompanha os cards centralizados */
         if (first.liveCenter && first.alone) return { row, brand, center: true };
         const col = Math.min(...segment.map(entry => entry.col));
         return { row, brand, col, span: Math.max(...segment.map(entry => entry.col + entry.span)) - col };
@@ -128,18 +130,23 @@
   }
 
   /* Linhas incompletas (page.gaps). No formato retângulos, quando a marca ou o template pede "equilibrar", os boxes da linha dividem a largura
-     livre na proporção das colunas que ocupam (item.fit). `boxRow` = linha do header compacto. Devolve quantas células essa divisão preencheu. */
+     livre na proporção das colunas que ocupam; em "centralizar", mantêm o tamanho e vão juntos para o meio (item.fit nos dois casos).
+     `boxRow` = linha do header compacto. Devolve quantas células essa divisão preencheu. */
   function fillRows(page, boxRow) {
     let filled = 0; page.gaps = []; page.items.forEach(item => delete item.fit);
     [...new Set(page.items.map(item => item.gridRow))].forEach(row => {
       const list = page.items.filter(item => item.gridRow === row).sort((a, b) => a.col - b.col), used = list.reduce((sum, item) => sum + item.span, 0), avail = page.cols - (row === boxRow ? 1 : 0), free = avail - used;
       if (free <= 0) return;
       const brands = page.sectioned ? [...new Set(list.map(item => groupBrand(item.group)))] : [page.brand], brand = brands[0], balanced = brands.length === 1 && balances(brand);
-      page.gaps.push({ row, brand, ...(brands.length > 1 ? { brands } : {}), free, balanced });
-      if (!balanced) return;
+      const centered = !balanced && brands.every(name => fillMode(name) === 'center');
+      page.gaps.push({ row, brand, ...(brands.length > 1 ? { brands } : {}), free, balanced: balanced || centered /* linha resolvida: sem aviso de sobra */ });
+      if (!balanced && !centered) return;
       filled += free; let before = 0;
       list.forEach((item, index) => {
-        item.fit = { index, count: list.length, before, total: used, units: avail * item.span / used, box: row !== boxRow ? '' : (page.corner || 'tl')[1] === 'l' ? 'left' : 'right' };
+        const box = row !== boxRow ? '' : (page.corner || 'tl')[1] === 'l' ? 'left' : 'right';
+        /* centralizada: a conta é em colunas da grade (meia coluna de recuo quando a sobra é ímpar) */
+        item.fit = centered ? { center: true, index: free / 2 + before, count: avail, before: free / 2 + before, total: avail, units: item.span, box }
+          : { index, count: list.length, before, total: used, units: avail * item.span / used, box };
         before += item.span; item.alone = false; delete item.liveCenter;
       });
     });
