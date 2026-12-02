@@ -66,7 +66,7 @@ PortalTour.register('gerador-cartazes', {
         { target: '#pagesMenuBtn', title: 'Opções da lista', text: 'Ações sobre as páginas, como dividir uma marca em mais de uma página.' },
         { target: '#linkBar', title: 'Marcas vinculadas', text: 'Quando duas marcas dividem a mesma folha, ficam vinculadas aqui.' },
         { target: '#list', title: 'Produtos da página', text: 'Os cartões da página. Arraste para mudar a ordem. O menu de três pontinhos de cada produto tem Editar, Destaque, Substituir foto e Excluir produto; ele também aparece na prévia, ao passar o mouse sobre o produto. No formato Retângulos, quando uma linha fica incompleta, escolha na marca entre Cards iguais e Equilibrar.', danger: 'Excluir produto tira o item da página.' },
-        { target: '#preview', title: 'Prévia', text: 'O cartaz do jeito que vai sair. Confira nome, preço, código de barras e foto de cada produto. Dois cliques numa logo de marca ajustam o tamanho dela em todas as folhas.' },
+        { target: '#preview', title: 'Prévia', text: 'O cartaz do jeito que vai sair. Confira nome, preço, código de barras e foto de cada produto. Dois cliques numa logo de marca ajustam o tamanho dela em todas as folhas. Com o header completo, dois cliques no topo da folha deixam arrastar o cabeçalho para cima ou para baixo e mudar o tamanho da logo.' },
         { target: '#undoBtn', title: 'Desfazer', text: 'Volta a última alteração nas páginas (também com Ctrl+Z).' },
         { target: '#saveGrid', title: 'Salvar grade', text: 'Guarda a grade com um nome para a equipe abrir depois.', danger: 'Salvar grava a grade para toda a equipe.' },
         { target: '#printMenu', title: 'Imprimir', text: 'Imprime em A4 ou A3, da marca atual ou de todas.' },

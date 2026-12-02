@@ -48,11 +48,12 @@
        Rajadas da mesma ação (digitar um título, roda do mouse na foto) valem um passo só. ponytail: sem "refazer"; guarda 30 passos como texto JSON. */
     function snapshot(burst) {
         let now = Date.now(), last = S.undo[S.undo.length - 1]; if (burst && last && last.burst === burst && now - last.at < 1500) { last.at = now; return; }
-        S.undo.push({ pages: JSON.stringify(S.pages), logos: JSON.stringify(S.brandLogos || {}), fill: JSON.stringify(S.brandFill), order: JSON.stringify(S.brandOrder), sheetOrder: JSON.stringify(S.sheetOrder), zoom: JSON.stringify(S.logoZoom), brand: S.brand, burst, at: now }); if (S.undo.length > 30) S.undo.shift(); updateUndo();
+        S.undo.push({ pages: JSON.stringify(S.pages), logos: JSON.stringify(S.brandLogos || {}), fill: JSON.stringify(S.brandFill), order: JSON.stringify(S.brandOrder), sheetOrder: JSON.stringify(S.sheetOrder), zoom: JSON.stringify(S.logoZoom), shift: S.config.headerShift || 0, hdz: S.config.headerLogoZoom || 1, tpl: S.activeTemplate, brand: S.brand, burst, at: now }); if (S.undo.length > 30) S.undo.shift(); updateUndo();
     }
     function updateUndo() { let button = $('undoBtn'); if (button) button.disabled = !S.undo.length; }
     function undo() {
         let step = S.undo.pop(); if (!step) return; S.pages = JSON.parse(step.pages); S.brandLogos = JSON.parse(step.logos); S.brandFill = JSON.parse(step.fill); S.brandOrder = JSON.parse(step.order); S.sheetOrder = JSON.parse(step.sheetOrder); S.logoZoom = JSON.parse(step.zoom); S.linking = false; S.linkSel = [];
+        if (String(step.burst).startsWith('header') && step.tpl === S.activeTemplate) { setHeaderValue('headerShift', step.shift); setHeaderValue('headerLogoZoom', step.hdz); saveHeaderLayout(); }
         S.brand = pagesOf(step.brand).length ? step.brand : pageBrand(S.pages[0]); measureAllPages(); draw(); updateUndo(); toast('Ação desfeita.');
     }
     document.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z' && !event.target.closest?.('input, textarea, [contenteditable]') && S.undo.length) { event.preventDefault(); undo(); } });
@@ -173,12 +174,12 @@
     /* rodapé da folha: uma marca = o cartão de logo de sempre; marcas vinculadas = um cartão por marca que tem produto NA página */
     /* Grade fora do padrão da Feira (A4 2x3, A3 3x3): colunas/linhas vêm da página via --cols/--rows (ver .cfg-grid no CSS). */
     function customGrid(page) { return !!page.cols && (page.layout === 'liveshop' || !!page.bands?.length || !(page.format === 'A4' ? page.cols === 2 && page.rows === 3 : page.cols === 3 && page.rows === 3)); }
-    const shortBands = page => page.bands || [], gridClass = page => (customGrid(page) ? ' cfg-grid' : '') + (shortBands(page).length ? ' has-bands' + (S.config.bandWidth === 'card' ? ' card-bands' : '') : '') + (page.layout === 'liveshop' ? ' lb-sheet' + (page.footerLogo ? ' lb-footer' : '') + (page.header === 'full' ? ' lb-header-full' : page.header === 'custom' ? ' lb-header-img' : '') : ''), gridStyle = page => { let ratio = page.header === 'custom' ? hdrImgOf(S.templateSets[S.activeTemplate]).ratio : 0, vars = (customGrid(page) ? '--cols:' + page.cols + ';--rows:' + page.rows + ';' : '') + (ratio ? '--hr:' + ratio.toFixed(4) + ';' : '') + (shortBands(page).length ? '--rowt:' + Array.from({ length: page.rows }, (_, row) => shortBands(page).some(band => band.row === row) ? (row ? 'calc(var(--bh) + var(--bgap))' : 'var(--bh)') : 'var(--rowh, minmax(0,1fr))').join(' ') : ''); return vars ? ' style="' + vars + '"' : ''; };
+    const shortBands = page => page.bands || [], gridClass = page => (customGrid(page) ? ' cfg-grid' : '') + (shortBands(page).length ? ' has-bands' + (S.config.bandWidth === 'card' ? ' card-bands' : '') : '') + (page.layout === 'liveshop' ? ' lb-sheet' + (page.footerLogo ? ' lb-footer' : '') + (page.header === 'full' ? ' lb-header-full' + (S.config.headerAlign === 'right' ? ' lb-hd-right' : S.config.headerAlign === 'center' ? ' lb-hd-center' : '') : page.header === 'custom' ? ' lb-header-img' : '') : ''), gridStyle = page => { let ratio = page.header === 'custom' ? hdrImgOf(S.templateSets[S.activeTemplate]).ratio : 0, vars = (customGrid(page) ? '--cols:' + page.cols + ';--rows:' + page.rows + ';' : '') + (ratio ? '--hr:' + ratio.toFixed(4) + ';' : '') + (shortBands(page).length ? '--rowt:' + Array.from({ length: page.rows }, (_, row) => shortBands(page).some(band => band.row === row) ? (row ? 'calc(var(--bh) + var(--bgap))' : 'var(--bh)') : 'var(--rowh, minmax(0,1fr))').join(' ') : ''); return vars ? ' style="' + vars + '"' : ''; };
     /* Seção (modo "marcas como seções"): faixa com a logo da marca, linha extra antes dos cards dela. */
     /* fundo da faixa é branco: sem escolha da pessoa, prefere a versão "fundo claro" da logo */
     function bandLogo(brand) { if (!S.brandLogos[brand]) { let light = logoCandidates(brand).find(asset => /claro/i.test(asset.name)); if (light) return brandLogoDataUri(light.file); } return logoUrl(brand); }
     /* linha equilibrada: posição e largura do box (e da faixa dele) saem destas variáveis (ver .fit no CSS) */
-    const fitStyle = (fit, span) => 'grid-column:' + (fit.box === 'left' ? '2 / -1' : fit.box === 'right' ? '1 / -2' : '1 / -1') + ';--rn:' + fit.count + ';--ri:' + fit.index + ';--rb:' + fit.before + ';--rs:' + span + ';--rt:' + fit.total;
+    const fitStyle = (fit, span) => 'grid-column:' + (fit.box === 'left' ? '2 / -1' : fit.box === 'right' ? '1 / -2' : '1 / -1') + ';--rn:' + fit.count + ';--ri:' + fit.index + ';--rb:' + fit.before + ';--rs:' + span + ';--rt:' + fit.total + (fit.center ? ';--rx:' + (span - 1) /* destaque: soma o espaço entre as 2 colunas */ : '');
     function bandHtml(page, band) { let url = bandLogo(band.brand); return '<div class="lb-band' + (band.fit ? ' fit' : '') + '" style="grid-row:' + (band.row + 1) + ';' + (band.fit ? fitStyle(band.fit, band.span) : 'grid-column:' + (band.span ? (band.col + 1) + ' / span ' + band.span : '1 / -1') + (band.center ? ';justify-self:center;width:var(--cw)' : '')) + '" aria-hidden="true"' + (url ? ' data-logo="' + e(band.brand) + '"' : '') + '>' + (url ? '<img src="' + e(url) + '" alt="">' : '<span>' + e(band.brand) + '</span>') + '</div>'; }
     function pageFooter(page, logo) {
         if (!page.brands) return '<div class="sheet-footer" aria-hidden="true"' + (logo ? ' data-logo="' + e(page.brand) + '"' : '') + '>' + (logo ? '<img src="' + e(logo) + '" alt="">' : '') + '</div>';
@@ -395,7 +396,7 @@
         setTimeout(() => $('list').querySelector('[data-open-card="' + id + '"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 0);
     }
     /* Linhas incompletas da marca selecionada (formato retângulos): só aparece quando ela tem alguma linha com menos produtos que colunas */
-    const ROW_FILL = [['equal', 'Cards iguais'], ['balance', 'Equilibrar']];
+    const ROW_FILL = [['equal', 'Cards iguais'], ['balance', 'Equilibrar'], ['center', 'Centralizar']];
     function rowFillHtml(brand) {
         if (S.config.boxShape === 'square' || !S.brandFill[brand] /* escolha própria: o controle fica para dar para voltar */ && !pagesOf(brand).some(page => (page.gaps || []).some(gap => (gap.brands || [gap.brand]).includes(brand)))) return '';
         let mode = S.brandFill[brand] || S.config.rowFill;
@@ -799,11 +800,130 @@
         photo.onpointerdown = event => { if (!photo.classList.contains('photo-editing')) return; event.preventDefault(); snapshot('photo'); let startX = event.clientX, startY = event.clientY, value = state(), originX = value.x, originY = value.y; photo.setPointerCapture(event.pointerId); photo.onpointermove = move => { value.x = originX + move.clientX - startX; value.y = originY + move.clientY - startY; apply(); }; photo.onpointerup = () => { photo.onpointermove = null; photo.onpointerup = null; }; };
     } /* Cabeçalho: se o título/subtítulo chegariam na logo do canto, reduz a fonte (mínimo 60%) até caber */
     function fitHeaders() {
+        document.querySelectorAll('#preview .sheet.hd-sized').forEach(sheet => sheet.classList.remove('hd-sized'));
         document.querySelectorAll('#preview .sheet-heading').forEach(heading => {
-            let sheet = heading.closest('.sheet'), logo = getComputedStyle(sheet, '::after'), limit = sheet.getBoundingClientRect().left + sheet.clientWidth - (parseFloat(logo.right) || 0) - (parseFloat(logo.width) || 0) - 16;
-            heading.querySelectorAll('strong, span').forEach(part => { part.style.fontSize = ''; let base = parseFloat(getComputedStyle(part).fontSize), size = base; while (size > base * .6 && part.getBoundingClientRect().right > limit) { size -= base * .04; part.style.fontSize = size + 'px'; } });
+            let sheet = heading.closest('.sheet'), logo = getComputedStyle(sheet, '::after'), left = sheet.getBoundingClientRect().left, width = parseFloat(logo.width) || 0;
+            /* "não cabe" depende de onde está a logo: à direita (padrão), à esquerda (invertido) ou em cima (centralizado: só a largura da folha limita) */
+            const over = sheet.classList.contains('lb-hd-center') ? box => box.width > sheet.clientWidth - 32
+                : sheet.classList.contains('lb-hd-right') ? box => box.left < left + (parseFloat(logo.left) || 0) + width + 16
+                    : box => box.right > left + sheet.clientWidth - (parseFloat(logo.right) || 0) - width - 16;
+            heading.querySelectorAll('strong, span').forEach(part => { part.style.fontSize = ''; let base = parseFloat(getComputedStyle(part).fontSize), size = base; while (size > base * .6 && over(part.getBoundingClientRect())) { size -= base * .04; part.style.fontSize = size + 'px'; } });
         });
+        document.querySelectorAll('#preview .sheet.lb-header-full').forEach(sizeHeaderLogo);
+        placeHeaders();
     }
+    /* Posição vertical do cabeçalho (logo e texto juntos): duplo clique no topo da folha e arraste. Vale para todas as folhas do template
+       (config headerShift, em px do A4); cada folha limita o movimento ao espaço entre a faixa do topo e os primeiros boxes. */
+    const hdScale = sheet => sheet.classList.contains('a3') ? 1123 / 794 : 1;
+    /* Tamanho da logo (config headerLogoZoom). A caixa reservada é larga (300x124 no A4) e a logo é desenhada dentro dela: o que conta é o
+       desenho, na proporção da imagem. Com o texto do lado, a logo cresce em torno do mesmo centro até o texto, a faixa do topo ou os boxes;
+       no centralizado a caixa inteira cresce e o topo da folha acompanha, então não há o que limitar. */
+    const logoRatios = {};
+    function logoRatio(url) { /* largura / altura; 0 enquanto a imagem carrega (aí o ajuste roda de novo) */
+        if (url in logoRatios) return logoRatios[url];
+        logoRatios[url] = 0; let image = new Image(); image.onload = () => { logoRatios[url] = image.naturalWidth / image.naturalHeight; fitHeaders(); }; image.src = url;
+        return 0;
+    }
+    function sizeHeaderLogo(sheet) {
+        let wanted = +S.config.headerLogoZoom || 1; sheet.classList.remove('hd-sized'); sheet.style.setProperty('--hdz', wanted);
+        if (sheet.classList.contains('lb-hd-center')) return;
+        let logo = getComputedStyle(sheet, '::after'), url = (logo.backgroundImage.match(/url\("?(.*?)"?\)/) || [])[1], ratio = url ? logoRatio(url) : 0; /* já deixa a proporção pronta para o 1º clique */
+        if (wanted === 1 || logo.display === 'none' || !ratio) return;
+        sheet.style.removeProperty('--hdy');
+        let boxW = parseFloat(logo.width), boxH = parseFloat(logo.height), width = Math.min(boxW, boxH * ratio), height = width / ratio, mirrored = sheet.classList.contains('lb-hd-right');
+        let edge = parseFloat(mirrored ? logo.left : logo.right), top = parseFloat(logo.top) + (boxH - height) / 2, limit = wanted;
+        let heading = sheet.querySelector(':scope > .sheet-heading'), strip = sheet.querySelector(':scope > .lb-strip'), boxes = [...sheet.querySelectorAll(':scope > .card, :scope > .lb-band')];
+        if (heading) {
+            let parts = [...heading.children];
+            let room = mirrored ? heading.offsetLeft + Math.min(...parts.map(part => part.offsetLeft)) : sheet.clientWidth - heading.offsetLeft - Math.max(...parts.map(part => part.offsetLeft + part.offsetWidth));
+            limit = Math.min(limit, (room - 28 /* 16 até o texto e 12 até a borda */) / width);
+        }
+        if (boxes.length) limit = Math.min(limit, (Math.min(...boxes.map(box => box.offsetTop)) - 8 - (strip ? strip.offsetTop + strip.offsetHeight : 0)) / height);
+        if (wanted > 1) limit = Math.max(1, limit);
+        limit = Math.floor(limit * 100) / 100; sheet.style.setProperty('--hdz', limit);
+        if (limit === 1) return;
+        sheet.style.setProperty('--hdw', width * limit + 'px'); sheet.style.setProperty('--hdh', height * limit + 'px'); sheet.style.setProperty('--hdt', Math.min(top, parseFloat(logo.top)) + 'px');
+        sheet.style.setProperty('--hdx', Math.max(12, edge + (boxW - width * limit) / 2) + 'px'); sheet.classList.add('hd-sized');
+    }
+    function headerArea(sheet) { /* medidas sem o deslocamento: onde o cabeçalho começa e termina, e quanto pode subir ou descer */
+        sheet.style.removeProperty('--hdy');
+        let logo = getComputedStyle(sheet, '::after'), heading = sheet.querySelector(':scope > .sheet-heading'), strip = sheet.querySelector(':scope > .lb-strip'), parts = [];
+        if (logo.display !== 'none') parts.push([parseFloat(logo.top), parseFloat(logo.top) + parseFloat(logo.height)]);
+        if (heading) parts.push([heading.offsetTop, heading.offsetTop + heading.offsetHeight]);
+        let boxes = [...sheet.querySelectorAll(':scope > .card, :scope > .lb-band')]; if (!parts.length || !boxes.length) return null;
+        let top = Math.min(...parts.map(part => part[0])), bottom = Math.max(...parts.map(part => part[1])), first = Math.min(...boxes.map(box => box.offsetTop));
+        let min = Math.min(0, (strip ? strip.offsetTop + strip.offsetHeight : 0) - top), room = first - 8 - bottom;
+        /* logo aumentada que passaria dos boxes sobe o cabeçalho; no tamanho normal nada se mexe sozinho */
+        return { top, bottom, first, min, max: parseFloat(sheet.style.getPropertyValue('--hdz')) > 1 ? Math.max(min, room) : Math.max(0, room) };
+    }
+    function placeHeader(sheet) {
+        let area = headerArea(sheet); if (!area) return null;
+        area.shift = Math.max(area.min, Math.min(area.max, (+S.config.headerShift || 0) * hdScale(sheet)));
+        if (area.shift) sheet.style.setProperty('--hdy', area.shift + 'px');
+        let handle = sheet.querySelector(':scope > .hd-handle'); if (handle) { handle.style.top = area.top + area.shift + 'px'; handle.style.height = area.bottom - area.top + 'px'; }
+        return area;
+    }
+    const placeHeaders = () => document.querySelectorAll('#preview .sheet.lb-header-full').forEach(placeHeader);
+    function setHeaderValue(key, value) {
+        S.config[key] = S.templateSets[S.activeTemplate].config[key] = value;
+        if (cfgDraft && cfgDraft.tid === S.activeTemplate) cfgDraft.config[key] = value; /* "Aplicar" no painel não desfaz o ajuste */
+    }
+    function saveHeaderLayout() {
+        let tid = S.activeTemplate, timer = tid + '-header-layout', layout = { headerShift: S.config.headerShift || 0, headerLogoZoom: S.config.headerLogoZoom || 1 };
+        clearTimeout(sharedTimers[timer]);
+        sharedTimers[timer] = setTimeout(async () => {
+            try {
+                let key = SHARED_KEY + tid + '-config', record = await SyncBackend.get(key), base = defaultConfig(tid);
+                let write = saved => ({ ...base, ...saved, ...layout }), result = await SyncBackend.put(key, write(record.v), record.updated_at || 0);
+                if (result.conflict) result = await SyncBackend.put(key, write(result.server.v), result.server.updated_at);
+                sharedVersion[tid + '-config'] = result.updated_at || 0;
+            } catch (_) { toast('Aplicado neste navegador, mas não foi possível compartilhar com as outras máquinas.'); }
+        }, 800);
+    }
+    function setHeaderShift(value, save) { setHeaderValue('headerShift', value); placeHeaders(); if (save) saveHeaderLayout(); }
+    /* aumenta ou diminui a logo a partir do tamanho que a folha está mostrando, redesenha e mantém o modo de ajuste nela */
+    function resizeLogo(sheet, step) {
+        let shown = parseFloat(sheet.style.getPropertyValue('--hdz')) || 1, wanted = Math.round(Math.max(.6, Math.min(2, shown + step)) * 100) / 100;
+        if (wanted === shown) return toast(step > 0 ? 'A logo já está no tamanho máximo.' : 'A logo já está no tamanho mínimo.');
+        let index = [...document.querySelectorAll('#preview .sheet.lb-header-full')].indexOf(sheet);
+        snapshot('header-logo'); setHeaderValue('headerLogoZoom', wanted); draw();
+        let fresh = document.querySelectorAll('#preview .sheet.lb-header-full')[index]; if (!fresh) return saveHeaderLayout();
+        let got = parseFloat(fresh.style.getPropertyValue('--hdz')) || 1;
+        if (got < wanted) { setHeaderValue('headerLogoZoom', got); if (got === shown) toast('Não há espaço para a logo crescer mais nesta folha.'); }
+        saveHeaderLayout(); startHeaderMove(fresh, true);
+    }
+    const endHeaderMove = () => document.querySelectorAll('#preview .hd-handle').forEach(handle => handle.remove());
+    function startHeaderMove(sheet, quiet) {
+        endHeaderMove();
+        let handle = document.createElement('div'); handle.className = 'hd-handle'; handle.tabIndex = 0; handle.setAttribute('data-html2canvas-ignore', ''); handle.setAttribute('aria-label', 'Mover o cabeçalho: arraste ou use as setas para cima e para baixo; + e - mudam o tamanho da logo');
+        handle.innerHTML = '<span class="hd-zoom"><button type="button" data-step="-0.1" aria-label="Diminuir a logo" title="Diminuir a logo">−</button><span>Logo</span><button type="button" data-step="0.1" aria-label="Aumentar a logo" title="Aumentar a logo">+</button></span>';
+        let tools = handle.firstElementChild; tools.onpointerdown = tools.ondblclick = event => event.stopPropagation();
+        tools.querySelectorAll('button').forEach(button => button.onclick = () => resizeLogo(sheet, +button.dataset.step));
+        tools.onwheel = event => { if (!event.deltaY) return; event.preventDefault(); resizeLogo(sheet, event.deltaY < 0 ? .1 : -.1); };
+        sheet.appendChild(handle); placeHeader(sheet); handle.focus({ preventScroll: true });
+        /* parte da posição que esta folha está mostrando; perto do lugar original, encaixa nele */
+        const moveTo = px => { let area = headerArea(sheet), next = Math.max(area.min, Math.min(area.max, px)) / hdScale(sheet); setHeaderShift(Math.abs(next) < 4 && Math.abs(px) < 4 * hdScale(sheet) ? 0 : Math.round(next), false); };
+        handle.onpointerdown = event => {
+            event.preventDefault(); event.stopPropagation(); let moved = false, zoom = sheet.getBoundingClientRect().height / sheet.offsetHeight || 1, startY = event.clientY, from = placeHeader(sheet).shift; handle.setPointerCapture(event.pointerId);
+            handle.onpointermove = move => { if (move.clientY === startY && !moved) return; if (!moved) { moved = true; snapshot('header'); } moveTo(from + (move.clientY - startY) / zoom); };
+            handle.onpointerup = handle.onpointercancel = () => { handle.onpointermove = null; if (moved) saveHeaderLayout(); };
+        };
+        handle.onkeydown = event => {
+            if (event.key === 'Escape' || (event.key === 'Enter' && event.target === handle)) return endHeaderMove();
+            let zoomStep = { '+': .1, '=': .1, '-': -.1 }[event.key]; if (zoomStep) { event.preventDefault(); return resizeLogo(sheet, zoomStep); }
+            let step = { ArrowUp: -1, ArrowDown: 1 }[event.key]; if (!step) return; event.preventDefault(); snapshot('header');
+            let from = placeHeader(sheet).shift; setHeaderShift(Math.round((from + step * (event.shiftKey ? 10 : 1)) / hdScale(sheet)), false); setHeaderShift(Math.round(placeHeader(sheet).shift / hdScale(sheet)), true);
+        };
+        handle.ondblclick = event => { event.stopPropagation(); endHeaderMove(); };
+        if (!quiet) toast('Arraste o cabeçalho para cima ou para baixo; − e + mudam a logo. Esc ou clique fora para sair.');
+    }
+    $('preview').addEventListener('dblclick', event => {
+        let sheet = event.target.closest('.sheet.lb-header-full'); if (!sheet || event.target.closest('.card, .lb-band, .hd-handle')) return;
+        let box = sheet.getBoundingClientRect(), area = headerArea(sheet); if (!area) return placeHeader(sheet);
+        let y = (event.clientY - box.top) / (box.height / sheet.offsetHeight || 1); placeHeader(sheet);
+        if (y < area.first) { event.preventDefault(); getSelection()?.removeAllRanges(); startHeaderMove(sheet); }
+    });
+    document.addEventListener('pointerdown', event => { if (!event.target.closest('.hd-handle')) endHeaderMove(); });
     /* Redesenho vindo de carregamentos em segundo plano (templates compartilhados em loadShared, logos das marcas em loadBrandAssets):
        eles terminam segundos depois da importação e o draw() recria todos os cards, o que derrubava a seleção e o foco de quem já
        estava editando um título/códigos. Enquanto há um campo editável da prévia com foco, adia o redesenho até a pessoa sair dele. */
@@ -849,7 +969,7 @@
     });
     document.addEventListener('pointerdown', ev => { if (S.logoEdit && !ev.target.closest('#preview [data-logo]')) editLogo(''); });
     /* ajustes depois de inserir a folha no DOM: corte de linhas, centralização, edição de foto */
-    function finishSheet(sheet) { let page = S.pages[+sheet.dataset.page]; fitLiveRows(sheet); sheet.querySelectorAll('.card').forEach(trimOverflow); sheet.querySelectorAll('.card:not(.big):not(.lb)').forEach(centerPhoto); if (page.layout !== 'liveshop' && page.items.length < page.capacity) { let cards = [...sheet.querySelectorAll('.card')], style = getComputedStyle(sheet), top = parseFloat(style.paddingTop), bottom = sheet.clientHeight - parseFloat(style.paddingBottom), contentHeight = Math.max(...cards.map(card => card.offsetTop + card.offsetHeight)) - top, offset = Math.max(0, (bottom - top - contentHeight) / 2); cards.forEach(card => card.style.transform = (card.classList.contains('pair') ? 'translateX(calc(50% + 9px)) ' : '') + 'translateY(' + offset + 'px)') } sheet.querySelectorAll('.card .photo').forEach(enablePhotoEditing); sheet.querySelectorAll('[data-logo]').forEach(readyLogo); }
+    function finishSheet(sheet) { let page = S.pages[+sheet.dataset.page]; if (sheet.classList.contains('lb-header-full')) sheet.style.setProperty('--hdz', S.config.headerLogoZoom || 1); /* antes das linhas: no centralizado a logo muda a altura do topo */ fitLiveRows(sheet); sheet.querySelectorAll('.card').forEach(trimOverflow); sheet.querySelectorAll('.card:not(.big):not(.lb)').forEach(centerPhoto); if (page.layout !== 'liveshop' && page.items.length < page.capacity) { let cards = [...sheet.querySelectorAll('.card')], style = getComputedStyle(sheet), top = parseFloat(style.paddingTop), bottom = sheet.clientHeight - parseFloat(style.paddingBottom), contentHeight = Math.max(...cards.map(card => card.offsetTop + card.offsetHeight)) - top, offset = Math.max(0, (bottom - top - contentHeight) / 2); cards.forEach(card => card.style.transform = (card.classList.contains('pair') ? 'translateX(calc(50% + 9px)) ' : '') + 'translateY(' + offset + 'px)') } sheet.querySelectorAll('.card .photo').forEach(enablePhotoEditing); sheet.querySelectorAll('[data-logo]').forEach(readyLogo); }
     /* Redesenho incremental: troca só as folhas das páginas alteradas (todas as divisões) e atualiza a lista, sem refazer título, formato de impressão e as demais folhas */
     function redrawPages(changed) {
         let current = S.curDivision;
@@ -1008,7 +1128,7 @@
                 else cols.forEach((col, i) => bands.push({ row, brand: names[width === 'card' ? r - 1 : 1 + i], col: col - 1, span: 1 })); });
             else if (config.paginateBy === 'brand' && config.footerLogo !== false) bands.push({ row: 2, brand: names[0], center: true }); /* folhas próprias: a logo da marca no rodapé */
             let card = liveCard({ group, col: free[0][0] - 1, gridRow: free[0][1] - 1, span: 1, photoSrc: PREVIEW_PHOTO }, 0, 0).replace(/style="grid-column:[^"]*"/, 'style="' + at(free[0][0], rowOf(free[0][1])) + '"');
-            let header = mode === 'custom' ? '<div class="cfg-pv-img" style="grid-column:1/-1;grid-row:1">' + (img && img.url ? '<img src="' + e(img.url) + '" alt="">' : '<em>Imagem do header</em>') + '</div>' : mode === 'full' ? '<div class="cfg-pv-head" style="grid-column:1/-1;grid-row:1">' + (hd.textOn === false ? '<div></div>' : '<div style="color:' + (hd.subColor || HEADER_DEFAULT.subColor) + '"><strong style="background:' + (hd.stripe || HEADER_DEFAULT.stripe) + ';color:' + (hd.titleColor || HEADER_DEFAULT.titleColor) + '">' + e(hd.title || HEADER_DEFAULT.title) + '</strong><span>' + e(hd.sub).replace(/\n/g, '<br>') + '</span></div>') + (hd.logoOn === false ? '' : S.logo ? '<img src="' + e(S.logo) + '" alt="">' : '<em>Logo do evento</em>') + '</div>'
+            let header = mode === 'custom' ? '<div class="cfg-pv-img" style="grid-column:1/-1;grid-row:1">' + (img && img.url ? '<img src="' + e(img.url) + '" alt="">' : '<em>Imagem do header</em>') + '</div>' : mode === 'full' ? '<div class="cfg-pv-head is-' + (config.headerAlign || 'left') + '" style="grid-column:1/-1;grid-row:1">' + (hd.textOn === false ? '<div></div>' : '<div style="color:' + (hd.subColor || HEADER_DEFAULT.subColor) + '"><strong style="background:' + (hd.stripe || HEADER_DEFAULT.stripe) + ';color:' + (hd.titleColor || HEADER_DEFAULT.titleColor) + '">' + e(hd.title || HEADER_DEFAULT.title) + '</strong><span>' + e(hd.sub).replace(/\n/g, '<br>') + '</span></div>') + (hd.logoOn === false ? '' : S.logo ? '<img src="' + e(S.logo) + '" alt="">' : '<em>Logo do evento</em>') + '</div>'
                 : mode === 'compact' ? logoBoxHtml({ corner, cols: 2, rows: sections ? 4 : 2, bands: sections ? bands : [] }) : '';
             return (division && config.showStrip !== false ? '<div class="lb-strip" style="background:' + divisionColor(division) + '"></div>' : '') + header + card + free.slice(1).map(c => '<div class="lb-ph-box" style="' + at(c[0], rowOf(c[1])) + '"></div>').join('') + bands.map(band => bandHtml(null, band)).join('')
                 + (config.legalEnabled && t(config.legalText) ? '<div class="sheet-legal">' + e(config.legalText).replace(/\n/g, '<br>') + '</div>' : '');
@@ -1036,7 +1156,8 @@
             + (live ? sec('Header', sw('cfgLogoBox', 'Header', config.logoBox),
                 '<div class="cfg-field"><span>Modelo do header</span>' + seg('headerMode', config.headerMode, [['full', 'Header completo'], ['compact', 'Header compacto'], ['custom', 'Header personalizado']]) + '</div>'
                 + (config.headerMode === 'custom' ? '<div class="cfg-field"><span>Imagem do header <small>(ocupa toda a largura do topo da folha)</small></span><label class="upload">' + (img.url ? 'Trocar imagem' : 'Enviar imagem') + '<input type="file" id="cfgHdImg" accept="image/png,image/jpeg,image/webp"></label>' + (img.url ? '<small>' + e(img.name) + '</small>' : '') + '</div>' : config.headerMode === 'full'
-                    ? '<p class="cfg-hint">Faixa com título e subtítulo à esquerda e a logo do evento à direita, como na Feira. Ocupa a primeira linha da folha: sugestão de ' + fullCap + ' produtos por A4 (com mais, os cards encolhem para caber). O envio da logo fica em Editar template.</p>'
+                    ? '<div class="cfg-field"><span>Posição do título e da logo</span>' + seg('headerAlign', config.headerAlign || 'left', [['left', 'Texto à esquerda'], ['right', 'Texto à direita'], ['center', 'Centralizado']]) + '</div>'
+                    + '<p class="cfg-hint">' + (config.headerAlign === 'center' ? 'Logo do evento em cima, com o título e o subtítulo no meio. Ocupa mais altura, boa para folhas com poucos produtos.' : config.headerAlign === 'right' ? 'Logo do evento à esquerda; título e subtítulo à direita, com a faixa saindo da borda direita.' : 'Faixa com título e subtítulo à esquerda e a logo do evento à direita, como na Feira.') + ' Para subir ou descer o cabeçalho ou mudar o tamanho da logo, dê dois cliques no topo da folha, na prévia.' + ' Ocupa a primeira linha da folha: sugestão de ' + fullCap + ' produtos por A4 (com mais, os cards encolhem para caber). O envio da logo fica em Editar template.</p>'
                         + (header.textOn === false ? '<p class="cfg-hint">O texto do cabeçalho está desligado neste template (ligue em Editar template).</p>' : lab('Título', '<input id="cfgHdTitle" maxlength="60" autocomplete="off" value="' + e(header.title) + '">')
                         + lab('Subtítulo <small>(cada linha vira uma linha no cartaz)</small>', '<textarea id="cfgHdSub" rows="2" maxlength="120">' + e(header.sub) + '</textarea>')
                         + '<div class="cfg-colors">' + lab('Cor da faixa', '<input type="color" class="cfg-color" id="cfgHdStripe" value="' + header.stripe + '">') + lab('Cor do título', '<input type="color" class="cfg-color" id="cfgHdTitleColor" value="' + header.titleColor + '">') + lab('Cor do subtítulo', '<input type="color" class="cfg-color" id="cfgHdSubColor" value="' + header.subColor + '">') + '</div>')
@@ -1051,7 +1172,7 @@
                 + (config.sheetFormats !== 'a3' ? '<b>A4</b>' + num('cfgCapA4', 'Produtos por folha A4', config.capA4, 60) + num('cfgColsA4', 'Colunas no A4', config.colsA4, 8) : '')
                 + (config.sheetFormats !== 'a4' ? '<b>A3</b>' + num('cfgCapA3', 'Produtos por folha A3', resolved.capA3, 120, auto) + num('cfgColsA3', 'Colunas no A3', resolved.colsA3, 12, auto) : '') + '</div>'
                 + (config.sheetFormats === 'both' ? toggle('cfgA3Auto', 'Calcular A3 automaticamente', 'Usa 1,5× a quantidade do A4. Desligue para definir o A3 à mão.', auto) : '')
-                + (live ? '<div class="cfg-field"><span>Formato dos boxes</span>' + seg('boxShape', config.boxShape || 'rect', [['rect', 'Retângulos'], ['square', 'Quadrados']]) + '</div><p class="cfg-hint">' + (config.boxShape === 'square' ? 'Boxes quadrados perfeitos; se a altura não der, as colunas encolhem junto e sobram margens nas laterais.' : 'Retângulos que ocupam toda a largura da folha, entre as margens laterais e os espaços entre eles.') + '</p>' : '') + (live && config.boxShape !== 'square' ? '<div class="cfg-field"><span>Linhas incompletas</span>' + seg('rowFill', config.rowFill || 'equal', ROW_FILL) + '</div><p class="cfg-hint">' + (config.rowFill === 'balance' ? 'Quando a linha tem menos produtos que colunas, os boxes se esticam para ocupar a largura.' : 'Todos os boxes têm o mesmo tamanho, e a sobra da linha fica vazia.') + ' Cada marca pode ter outra escolha na lista de páginas.</p>' : '') + '<div class="cfg-field"><span>Paginação</span>' + seg('paginateBy', config.paginateBy, [['brand', 'Por marca'], ['sequence', 'Contínua']]) + '</div>'
+                + (live ? '<div class="cfg-field"><span>Formato dos boxes</span>' + seg('boxShape', config.boxShape || 'rect', [['rect', 'Retângulos'], ['square', 'Quadrados']]) + '</div><p class="cfg-hint">' + (config.boxShape === 'square' ? 'Boxes quadrados perfeitos; se a altura não der, as colunas encolhem junto e sobram margens nas laterais.' : 'Retângulos que ocupam toda a largura da folha, entre as margens laterais e os espaços entre eles.') + '</p>' : '') + (live && config.boxShape !== 'square' ? '<div class="cfg-field"><span>Linhas incompletas</span>' + seg('rowFill', config.rowFill || 'equal', ROW_FILL) + '</div><p class="cfg-hint">' + (config.rowFill === 'balance' ? 'Quando a linha tem menos produtos que colunas, os boxes se esticam para ocupar a largura.' : config.rowFill === 'center' ? 'Quando a linha tem menos produtos que colunas, os boxes mantêm o tamanho e vão para o meio.' : 'Todos os boxes têm o mesmo tamanho, e a sobra da linha fica vazia.') + ' Cada marca pode ter outra escolha na lista de páginas.</p>' : '') + '<div class="cfg-field"><span>Paginação</span>' + seg('paginateBy', config.paginateBy, [['brand', 'Por marca'], ['sequence', 'Contínua']]) + '</div>'
                 + (live && config.paginateBy === 'brand' ? '<div class="cfg-field"><span>Marcas na folha</span>' + seg('brandMode', config.brandMode || 'footer', [['footer', 'Cards no rodapé'], ['sections', 'Seções']]) + '</div><p class="cfg-hint">' + (config.brandMode === 'sections' ? 'Cada marca abre com uma faixa com a logo, e as marcas dividem a mesma folha. A faixa só aparece onde a marca começa.' : 'Cada marca tem folhas próprias, com a logo no rodapé (ligue em Rodapé).') + '</p>' : '') + (live && config.paginateBy === 'brand' && config.brandMode === 'sections' ? '<div class="cfg-field"><span>Faixa da marca</span>' + seg('bandWidth', config.bandWidth || 'row', [['row', 'Linha inteira'], ['cards', 'Largura dos cards'], ['card', 'Em cada card']]) + '</div><p class="cfg-hint">' + (config.bandWidth === 'card' ? 'Cada card leva a logo da marca em cima, e a marca seguinte continua na mesma linha. Em Equilibrar, a marca fica com as linhas só para ela.' : config.bandWidth === 'cards' ? 'A faixa fica sobre os cards da marca, e a marca seguinte entra ao lado quando cabe inteira. Vale para marcas em Cards iguais.' : 'A faixa ocupa a largura toda, e cada marca começa numa linha nova.') + '</p>' : ''))
             + (live ? sec('Box do produto', '',
                 [['title', 'Título do produto', 'cfgShowTitle', config.showTitle, lab('Tamanho da fonte <small>(padrão 11,5; vale para todos os títulos)</small>', '<input type="number" id="cfgTitleSize" min="6" max="30" step="0.5" value="' + config.titleSize + '">') + '<div class="cfg-field"><span>Alinhamento</span>' + seg('titleAlign', config.titleAlign, [['left', 'À esquerda'], ['center', 'Centralizado'], ['right', 'À direita'], ['justify', 'Justificado']]) + '</div>'],
