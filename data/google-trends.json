@@ -1,14 +1,14 @@
 {
   "version": 1,
   "geo": "BR",
-  "updatedAt": "2026-12-02T06:33:24Z",
+  "updatedAt": "2026-12-03T07:03:46Z",
   "categories": {
     "construction-power-tools": {
       "label": "Construction & Power Tools",
       "periods": {
         "7d": {
-          "collectedAt": "2026-12-02T06:17:08Z",
-          "previousCollectedAt": "2026-12-01T06:17:30Z",
+          "collectedAt": "2026-12-03T06:20:57Z",
+          "previousCollectedAt": "2026-12-02T06:17:08Z",
           "terms": [
             {
               "rank": 1,
@@ -41,39 +41,10 @@
             },
             {
               "rank": 2,
-              "term": "lavadora alta pressão",
-              "interest": 44,
-              "variation": null,
-              "previousRank": 3,
-              "matchedProducts": [
-                {
-                  "code": "68.98.020.034",
-                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.360.001",
-                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
-                },
-                {
-                  "code": "68.98.020.035",
-                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.300.100",
-                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
-                },
-                {
-                  "code": "68.98.130.019",
-                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 3,
               "term": "broca",
               "interest": 42,
               "variation": null,
-              "previousRank": 2,
+              "previousRank": 3,
               "matchedProducts": [
                 {
                   "code": "53.11.100.000",
@@ -94,6 +65,35 @@
                 {
                   "code": "53.01.130.000",
                   "name": "Broca 3 pontas para madeira, 13 mm, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "term": "lavadora alta pressão",
+              "interest": 41,
+              "variation": null,
+              "previousRank": 2,
+              "matchedProducts": [
+                {
+                  "code": "68.98.020.034",
+                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.360.001",
+                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
+                },
+                {
+                  "code": "68.98.020.035",
+                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.300.100",
+                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
+                },
+                {
+                  "code": "68.98.130.019",
+                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
                 }
               ]
             },
@@ -128,43 +128,14 @@
             },
             {
               "rank": 5,
-              "term": "lixadeira",
-              "interest": 36,
+              "term": "makita",
+              "interest": 38,
               "variation": null,
               "previousRank": 6,
-              "matchedProducts": [
-                {
-                  "code": "93.09.350.035",
-                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.036",
-                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.041",
-                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "68.97.160.090",
-                  "name": "Adaptador da lixadeira para Aspirador APV 1600, VONDER"
-                },
-                {
-                  "code": "62.99.550.034",
-                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 6,
-              "term": "makita",
-              "interest": 36,
-              "variation": null,
-              "previousRank": 5,
               "matchedProducts": []
             },
             {
-              "rank": 7,
+              "rank": 6,
               "term": "lavadora de alta pressão",
               "interest": 36,
               "variation": null,
@@ -193,9 +164,38 @@
               ]
             },
             {
+              "rank": 7,
+              "term": "lixadeira",
+              "interest": 35,
+              "variation": null,
+              "previousRank": 5,
+              "matchedProducts": [
+                {
+                  "code": "93.09.350.035",
+                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "93.09.350.036",
+                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "93.09.350.041",
+                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "68.97.160.090",
+                  "name": "Adaptador da lixadeira para Aspirador APV 1600, VONDER"
+                },
+                {
+                  "code": "62.99.550.034",
+                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
+                }
+              ]
+            },
+            {
               "rank": 8,
               "term": "martelete",
-              "interest": 28,
+              "interest": 27,
               "variation": null,
               "previousRank": 8,
               "matchedProducts": [
@@ -231,8 +231,21 @@
             },
             {
               "rank": 10,
+              "term": "regua",
+              "interest": 22,
+              "variation": null,
+              "previousRank": 12,
+              "matchedProducts": [
+                {
+                  "code": "35.95.010.000",
+                  "name": "Régua angular multiuso VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 11,
               "term": "serra circular",
-              "interest": 21,
+              "interest": 22,
               "variation": null,
               "previousRank": 10,
               "matchedProducts": [
@@ -259,11 +272,11 @@
               ]
             },
             {
-              "rank": 11,
+              "rank": 12,
               "term": "serra copo",
               "interest": 21,
               "variation": null,
-              "previousRank": 12,
+              "previousRank": 11,
               "matchedProducts": [
                 {
                   "code": "35.11.131.600",
@@ -288,19 +301,6 @@
               ]
             },
             {
-              "rank": 12,
-              "term": "regua",
-              "interest": 21,
-              "variation": null,
-              "previousRank": 11,
-              "matchedProducts": [
-                {
-                  "code": "35.95.010.000",
-                  "name": "Régua angular multiuso VONDER"
-                }
-              ]
-            },
-            {
               "rank": 13,
               "term": "dewalt",
               "interest": 20,
@@ -310,18 +310,10 @@
             },
             {
               "rank": 14,
-              "term": "cantareira",
+              "term": "cola quente",
               "interest": 17,
               "variation": null,
               "previousRank": 15,
-              "matchedProducts": []
-            },
-            {
-              "rank": 15,
-              "term": "cola quente",
-              "interest": 15,
-              "variation": null,
-              "previousRank": 14,
               "matchedProducts": [
                 {
                   "code": "16.01.012.280",
@@ -344,6 +336,14 @@
                   "name": "Cola em bastão para pistola de cola quente de 8 mm, em cartela, VONDER"
                 }
               ]
+            },
+            {
+              "rank": 15,
+              "term": "cantareira",
+              "interest": 16,
+              "variation": null,
+              "previousRank": 14,
+              "matchedProducts": []
             },
             {
               "rank": 16,
@@ -387,7 +387,7 @@
               "term": "caixa de ferramentas",
               "interest": 12,
               "variation": null,
-              "previousRank": 20,
+              "previousRank": 18,
               "matchedProducts": [
                 {
                   "code": "61.05.000.300",
@@ -414,9 +414,9 @@
             {
               "rank": 19,
               "term": "martelo",
-              "interest": 11,
+              "interest": 12,
               "variation": null,
-              "previousRank": 18,
+              "previousRank": 19,
               "matchedProducts": [
                 {
                   "code": "35.89.028.000",
@@ -445,12 +445,41 @@
               "term": "chainsaw",
               "interest": 11,
               "variation": null,
-              "previousRank": 19,
+              "previousRank": 20,
               "matchedProducts": []
             },
             {
               "rank": 21,
-              "term": "wap lavadora de alta pressão",
+              "term": "rompedor",
+              "interest": 11,
+              "variation": null,
+              "previousRank": 23,
+              "matchedProducts": [
+                {
+                  "code": "68.05.000.005",
+                  "name": "Alavanca de acionamento para o rompedor de corrente de motosserra VONDER"
+                },
+                {
+                  "code": "68.05.000.007",
+                  "name": "Bigorna para rompedor de corrente de motosserra VONDER"
+                },
+                {
+                  "code": "93.10.135.162",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "93.10.135.062",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "92.20.150.002",
+                  "name": "Escova de carvão para martelo rompedor H-1125 220 V~, AWT"
+                }
+              ]
+            },
+            {
+              "rank": 22,
+              "term": "lavadora de alta pressão wap",
               "interest": 11,
               "variation": null,
               "isNew": true,
@@ -478,11 +507,11 @@
               ]
             },
             {
-              "rank": 22,
+              "rank": 23,
               "term": "lixadeira orbital",
-              "interest": 11,
+              "interest": 10,
               "variation": null,
-              "previousRank": 23,
+              "previousRank": 22,
               "matchedProducts": [
                 {
                   "code": "93.09.350.035",
@@ -503,35 +532,6 @@
                 {
                   "code": "93.09.350.034",
                   "name": "Chave fixa para Lixadeira Roto-Orbital LRV 350B VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 23,
-              "term": "rompedor",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 22,
-              "matchedProducts": [
-                {
-                  "code": "68.05.000.005",
-                  "name": "Alavanca de acionamento para o rompedor de corrente de motosserra VONDER"
-                },
-                {
-                  "code": "68.05.000.007",
-                  "name": "Bigorna para rompedor de corrente de motosserra VONDER"
-                },
-                {
-                  "code": "93.10.135.162",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "93.10.135.062",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "92.20.150.002",
-                  "name": "Escova de carvão para martelo rompedor H-1125 220 V~, AWT"
                 }
               ]
             },
@@ -569,7 +569,7 @@
               "term": "furadeira",
               "interest": 9,
               "variation": null,
-              "isNew": true,
+              "previousRank": 25,
               "matchedProducts": [
                 {
                   "code": "35.99.014.014",
@@ -596,8 +596,8 @@
           ]
         },
         "30d": {
-          "collectedAt": "2026-12-02T06:17:14Z",
-          "previousCollectedAt": "2026-12-01T06:17:36Z",
+          "collectedAt": "2026-12-03T06:21:03Z",
+          "previousCollectedAt": "2026-12-02T06:17:14Z",
           "terms": [
             {
               "rank": 1,
@@ -631,7 +631,7 @@
             {
               "rank": 2,
               "term": "broca",
-              "interest": 43,
+              "interest": 41,
               "variation": null,
               "previousRank": 2,
               "matchedProducts": [
@@ -662,571 +662,11 @@
               "term": "makita",
               "interest": 35,
               "variation": null,
-              "previousRank": 7,
+              "previousRank": 3,
               "matchedProducts": []
             },
             {
               "rank": 4,
-              "term": "lixadeira",
-              "interest": 35,
-              "variation": null,
-              "previousRank": 3,
-              "matchedProducts": [
-                {
-                  "code": "93.09.350.035",
-                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.036",
-                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.041",
-                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "68.97.160.090",
-                  "name": "Adaptador da lixadeira para Aspirador APV 1600, VONDER"
-                },
-                {
-                  "code": "62.99.550.034",
-                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 5,
-              "term": "lavadora de pressão",
-              "interest": 34,
-              "variation": "+40%",
-              "previousRank": 8,
-              "matchedProducts": [
-                {
-                  "code": "68.98.020.034",
-                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.360.001",
-                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
-                },
-                {
-                  "code": "68.98.020.035",
-                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.300.100",
-                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
-                },
-                {
-                  "code": "68.98.130.019",
-                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 6,
-              "term": "lavadora alta pressão",
-              "interest": 33,
-              "variation": null,
-              "previousRank": 6,
-              "matchedProducts": [
-                {
-                  "code": "68.98.020.034",
-                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.360.001",
-                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
-                },
-                {
-                  "code": "68.98.020.035",
-                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.300.100",
-                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
-                },
-                {
-                  "code": "68.98.130.019",
-                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 7,
-              "term": "lavadora de alta pressão",
-              "interest": 31,
-              "variation": "+40%",
-              "previousRank": 9,
-              "matchedProducts": [
-                {
-                  "code": "68.98.020.034",
-                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.360.001",
-                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
-                },
-                {
-                  "code": "68.98.020.035",
-                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.300.100",
-                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
-                },
-                {
-                  "code": "68.98.130.019",
-                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 8,
-              "term": "martelete",
-              "interest": 27,
-              "variation": null,
-              "previousRank": 10,
-              "matchedProducts": [
-                {
-                  "code": "93.10.150.089",
-                  "name": "Escova de carvão para martelete MPD/MPV 1500, 127 V~/220 V~, VONDER"
-                },
-                {
-                  "code": "93.10.620.073",
-                  "name": "Escova de carvão para martelete MPD/MPV 620, 127 V~/220 V~, VONDER"
-                },
-                {
-                  "code": "93.20.620.000",
-                  "name": "Escova de carvão para martelete MPV 620, VONDER"
-                },
-                {
-                  "code": "93.20.810.220",
-                  "name": "Escova de carvão para martelete MPV 810, 220 V~, VONDER"
-                },
-                {
-                  "code": "93.10.840.081",
-                  "name": "Escova de carvão para martelete MPV 840, 127 V~/220 V~, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 9,
-              "term": "12 axes",
-              "interest": 26,
-              "variation": null,
-              "previousRank": 5,
-              "matchedProducts": []
-            },
-            {
-              "rank": 10,
-              "term": "regua",
-              "interest": 22,
-              "variation": null,
-              "previousRank": 11,
-              "matchedProducts": [
-                {
-                  "code": "35.95.010.000",
-                  "name": "Régua angular multiuso VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 11,
-              "term": "serra copo",
-              "interest": 22,
-              "variation": null,
-              "previousRank": 12,
-              "matchedProducts": [
-                {
-                  "code": "35.11.131.600",
-                  "name": "Serra copo 1.3/16\", em aço carbono, VONDER"
-                },
-                {
-                  "code": "35.11.158.000",
-                  "name": "Serra copo 1.5/8\", em aço carbono, VONDER"
-                },
-                {
-                  "code": "91.17.019.000",
-                  "name": "Serra copo 19 mm - 3/4\", com vídea, AWT"
-                },
-                {
-                  "code": "35.17.019.000",
-                  "name": "Serra copo 19 mm - 3/4\", com vídea, VONDER"
-                },
-                {
-                  "code": "35.17.025.000",
-                  "name": "Serra copo 25 mm - 1\", com vídea, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 12,
-              "term": "wap",
-              "interest": 21,
-              "variation": "+50%",
-              "previousRank": 14,
-              "matchedProducts": []
-            },
-            {
-              "rank": 13,
-              "term": "serra circular",
-              "interest": 21,
-              "variation": null,
-              "previousRank": 13,
-              "matchedProducts": [
-                {
-                  "code": "93.20.185.110",
-                  "name": "Escova de carvão VONDER para serra circular SC 185, 127 V~, VONDER"
-                },
-                {
-                  "code": "93.04.229.014",
-                  "name": "Escova de carvão para Serra Circular SCV 2209 VONDER"
-                },
-                {
-                  "code": "92.20.135.020",
-                  "name": "Escova de carvão para serra circular HKS 12-65 220 V~, AWT"
-                },
-                {
-                  "code": "92.20.205.010",
-                  "name": "Escova de carvão para serra circular HKS18-85 127 V~, AWT"
-                },
-                {
-                  "code": "93.20.185.220",
-                  "name": "Escova de carvão para serra circular SC 185 220 V~, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 14,
-              "term": "dewalt",
-              "interest": 20,
-              "variation": null,
-              "previousRank": 15,
-              "matchedProducts": []
-            },
-            {
-              "rank": 15,
-              "term": "cola quente",
-              "interest": 18,
-              "variation": null,
-              "previousRank": 16,
-              "matchedProducts": [
-                {
-                  "code": "16.01.012.280",
-                  "name": "Cola em bastão para pistola de cola quente de 12 mm, com 1 kg, VONDER"
-                },
-                {
-                  "code": "16.02.012.280",
-                  "name": "Cola em bastão para pistola de cola quente de 12 mm, em cartela, VONDER"
-                },
-                {
-                  "code": "16.01.008.280",
-                  "name": "Cola em bastão para pistola de cola quente de 8 mm, com 1 kg, VONDER"
-                },
-                {
-                  "code": "16.01.008.100",
-                  "name": "Cola em bastão para pistola de cola quente de 8 mm, com 1 kg, VONDER"
-                },
-                {
-                  "code": "16.02.008.100",
-                  "name": "Cola em bastão para pistola de cola quente de 8 mm, em cartela, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 16,
-              "term": "cantareira",
-              "interest": 15,
-              "variation": null,
-              "previousRank": 17,
-              "matchedProducts": []
-            },
-            {
-              "rank": 17,
-              "term": "caixa ferramentas",
-              "interest": 14,
-              "variation": null,
-              "previousRank": 19,
-              "matchedProducts": [
-                {
-                  "code": "61.05.000.300",
-                  "name": "Caixa baú para ferramentas, plástica, CBV 030 VONDER PLUS"
-                },
-                {
-                  "code": "61.15.351.211",
-                  "name": "Caixa metálica para ferramentas, tipo baú, 35,0 cm x 12,0 cm x 10,0 cm, VONDER"
-                },
-                {
-                  "code": "61.15.401.617",
-                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 40,0 cm x 16,0 cm x 17,0 cm, VONDER"
-                },
-                {
-                  "code": "61.15.501.321",
-                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 50,0 cm x 16,0 cm x 17,0 cm, VONDER"
-                },
-                {
-                  "code": "61.15.401.611",
-                  "name": "Caixa metálica para ferramentas, tipo baú, sem bandeja, 40,0 cm x 16,0 cm x 11,0 cm, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 18,
-              "term": "cut",
-              "interest": 13,
-              "variation": null,
-              "previousRank": 18,
-              "matchedProducts": []
-            },
-            {
-              "rank": 19,
-              "term": "martelo",
-              "interest": 13,
-              "variation": null,
-              "previousRank": 20,
-              "matchedProducts": [
-                {
-                  "code": "35.89.028.000",
-                  "name": "Borda de poliuretano (PU), 28 mm, com rosca 8 mm, para martelo intercambiável, VONDER"
-                },
-                {
-                  "code": "35.89.035.000",
-                  "name": "Borda de poliuretano (PU), 35 mm, com rosca de 8 mm, para martelo intercambiável, VONDER"
-                },
-                {
-                  "code": "93.10.135.162",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "93.10.135.062",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "93.10.176.581",
-                  "name": "Escova de carvão 220 V~ para martelo demolidor MDV 1765 VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 20,
-              "term": "enxada",
-              "interest": 11,
-              "variation": null,
-              "previousRank": 21,
-              "matchedProducts": [
-                {
-                  "code": "68.41.100.004",
-                  "name": "Enxada rotativa para microtrator MTV 1000, VONDER"
-                },
-                {
-                  "code": "68.41.070.004",
-                  "name": "Enxada rotativa para microtrator MTV 700, MTV 770 e MTV 775 VONDER"
-                },
-                {
-                  "code": "68.41.007.001",
-                  "name": "Enxada rotativa, jogo com 16 peças, para Motocultivador MCV 700, VONDER"
-                },
-                {
-                  "code": "43.80.580.000",
-                  "name": "Lima chata para enxada 8\" NOVE54"
-                },
-                {
-                  "code": "43.10.018.000",
-                  "name": "Lima chata para enxada 8\", VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 21,
-              "term": "caixa de ferramentas",
-              "interest": 11,
-              "variation": null,
-              "previousRank": 22,
-              "matchedProducts": [
-                {
-                  "code": "61.05.000.300",
-                  "name": "Caixa baú para ferramentas, plástica, CBV 030 VONDER PLUS"
-                },
-                {
-                  "code": "61.15.351.211",
-                  "name": "Caixa metálica para ferramentas, tipo baú, 35,0 cm x 12,0 cm x 10,0 cm, VONDER"
-                },
-                {
-                  "code": "61.15.401.617",
-                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 40,0 cm x 16,0 cm x 17,0 cm, VONDER"
-                },
-                {
-                  "code": "61.15.501.321",
-                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 50,0 cm x 16,0 cm x 17,0 cm, VONDER"
-                },
-                {
-                  "code": "61.15.401.611",
-                  "name": "Caixa metálica para ferramentas, tipo baú, sem bandeja, 40,0 cm x 16,0 cm x 11,0 cm, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 22,
-              "term": "lixadeira orbital",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 24,
-              "matchedProducts": [
-                {
-                  "code": "93.09.350.035",
-                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.036",
-                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.041",
-                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "62.99.550.034",
-                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
-                },
-                {
-                  "code": "93.09.350.034",
-                  "name": "Chave fixa para Lixadeira Roto-Orbital LRV 350B VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 23,
-              "term": "chainsaw man",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 25,
-              "matchedProducts": []
-            },
-            {
-              "rank": 24,
-              "term": "furadeira",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 23,
-              "matchedProducts": [
-                {
-                  "code": "35.99.014.014",
-                  "name": "Adaptador angular para parafusadeira/furadeira, encaixe de 1/4\", VONDER"
-                },
-                {
-                  "code": "92.06.108.000",
-                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira ABS-10,8 LI DWT"
-                },
-                {
-                  "code": "93.06.108.011",
-                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira PB 10,8,  VONDER"
-                },
-                {
-                  "code": "93.06.010.034",
-                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira PFV 010 e PBV 108, VONDER"
-                },
-                {
-                  "code": "93.06.108.000",
-                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira PFV 108 VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 25,
-              "term": "rompedor",
-              "interest": 10,
-              "variation": null,
-              "isNew": true,
-              "matchedProducts": [
-                {
-                  "code": "68.05.000.005",
-                  "name": "Alavanca de acionamento para o rompedor de corrente de motosserra VONDER"
-                },
-                {
-                  "code": "68.05.000.007",
-                  "name": "Bigorna para rompedor de corrente de motosserra VONDER"
-                },
-                {
-                  "code": "93.10.135.162",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "93.10.135.062",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "92.20.150.002",
-                  "name": "Escova de carvão para martelo rompedor H-1125 220 V~, AWT"
-                }
-              ]
-            }
-          ]
-        },
-        "90d": {
-          "collectedAt": "2026-12-02T06:17:29Z",
-          "previousCollectedAt": "2026-12-01T06:17:43Z",
-          "terms": [
-            {
-              "rank": 1,
-              "term": "serra",
-              "interest": 100,
-              "variation": null,
-              "previousRank": 1,
-              "matchedProducts": [
-                {
-                  "code": "35.65.000.125",
-                  "name": "Arco de serra 12\", regulável, AS 125, VONDER"
-                },
-                {
-                  "code": "35.65.300.100",
-                  "name": "Arco de serra multifunção, 3 em 1, VONDER"
-                },
-                {
-                  "code": "35.65.012.000",
-                  "name": "Arco de serra multifunção, jogo com 12 peças, VONDER"
-                },
-                {
-                  "code": "35.65.070.360",
-                  "name": "Arco de serra tico-tico 7\", com 5 lâminas, VONDER"
-                },
-                {
-                  "code": "35.65.000.121",
-                  "name": "Arco de serra, 12\", AS 121, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 2,
-              "term": "broca",
-              "interest": 44,
-              "variation": null,
-              "previousRank": 2,
-              "matchedProducts": [
-                {
-                  "code": "53.11.100.000",
-                  "name": "Broca 3 pontas para madeira, 10 mm, NOVE54"
-                },
-                {
-                  "code": "53.01.100.000",
-                  "name": "Broca 3 pontas para madeira, 10 mm, VONDER"
-                },
-                {
-                  "code": "53.11.120.000",
-                  "name": "Broca 3 pontas para madeira, 12 mm, NOVE54"
-                },
-                {
-                  "code": "53.01.120.000",
-                  "name": "Broca 3 pontas para madeira, 12 mm, VONDER"
-                },
-                {
-                  "code": "53.01.130.000",
-                  "name": "Broca 3 pontas para madeira, 13 mm, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 3,
               "term": "lixadeira",
               "interest": 35,
               "variation": null,
@@ -1255,27 +695,40 @@
               ]
             },
             {
-              "rank": 4,
-              "term": "makita",
+              "rank": 5,
+              "term": "lavadora alta pressão",
               "interest": 34,
               "variation": null,
-              "previousRank": 3,
-              "matchedProducts": []
-            },
-            {
-              "rank": 5,
-              "term": "12 axes",
-              "interest": 32,
-              "variation": "+48350%",
               "previousRank": 6,
-              "matchedProducts": []
+              "matchedProducts": [
+                {
+                  "code": "68.98.020.034",
+                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.360.001",
+                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
+                },
+                {
+                  "code": "68.98.020.035",
+                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.300.100",
+                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
+                },
+                {
+                  "code": "68.98.130.019",
+                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
+                }
+              ]
             },
             {
               "rank": 6,
-              "term": "lavadora alta pressão",
-              "interest": 29,
+              "term": "lavadora de pressão",
+              "interest": 32,
               "variation": null,
-              "previousRank": 7,
+              "previousRank": 5,
               "matchedProducts": [
                 {
                   "code": "68.98.020.034",
@@ -1301,10 +754,10 @@
             },
             {
               "rank": 7,
-              "term": "lavadora de pressão",
-              "interest": 28,
-              "variation": null,
-              "isNew": true,
+              "term": "lavadora de alta pressão",
+              "interest": 30,
+              "variation": "+40%",
+              "previousRank": 7,
               "matchedProducts": [
                 {
                   "code": "68.98.020.034",
@@ -1331,7 +784,7 @@
             {
               "rank": 8,
               "term": "martelete",
-              "interest": 26,
+              "interest": 27,
               "variation": null,
               "previousRank": 8,
               "matchedProducts": [
@@ -1359,39 +812,18 @@
             },
             {
               "rank": 9,
-              "term": "lavadora de alta pressão",
-              "interest": 26,
+              "term": "12 axes",
+              "interest": 22,
               "variation": null,
               "previousRank": 9,
-              "matchedProducts": [
-                {
-                  "code": "68.98.020.034",
-                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.360.001",
-                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
-                },
-                {
-                  "code": "68.98.020.035",
-                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
-                },
-                {
-                  "code": "68.99.300.100",
-                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
-                },
-                {
-                  "code": "68.98.130.019",
-                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
-                }
-              ]
+              "matchedProducts": []
             },
             {
               "rank": 10,
               "term": "regua",
               "interest": 21,
               "variation": null,
-              "previousRank": 12,
+              "previousRank": 10,
               "matchedProducts": [
                 {
                   "code": "35.95.010.000",
@@ -1404,7 +836,7 @@
               "term": "serra copo",
               "interest": 21,
               "variation": null,
-              "previousRank": 10,
+              "previousRank": 11,
               "matchedProducts": [
                 {
                   "code": "35.11.131.600",
@@ -1430,10 +862,10 @@
             },
             {
               "rank": 12,
-              "term": "dewalt",
+              "term": "wap",
               "interest": 21,
-              "variation": null,
-              "previousRank": 13,
+              "variation": "+50%",
+              "previousRank": 12,
               "matchedProducts": []
             },
             {
@@ -1441,7 +873,7 @@
               "term": "serra circular",
               "interest": 20,
               "variation": null,
-              "previousRank": 11,
+              "previousRank": 13,
               "matchedProducts": [
                 {
                   "code": "93.20.185.110",
@@ -1467,10 +899,18 @@
             },
             {
               "rank": 14,
+              "term": "dewalt",
+              "interest": 20,
+              "variation": null,
+              "previousRank": 14,
+              "matchedProducts": []
+            },
+            {
+              "rank": 15,
               "term": "cola quente",
               "interest": 18,
-              "variation": "+40%",
-              "previousRank": 14,
+              "variation": null,
+              "previousRank": 15,
               "matchedProducts": [
                 {
                   "code": "16.01.012.280",
@@ -1495,64 +935,19 @@
               ]
             },
             {
-              "rank": 15,
-              "term": "wap",
-              "interest": 16,
-              "variation": null,
-              "previousRank": 15,
-              "matchedProducts": []
-            },
-            {
               "rank": 16,
               "term": "cantareira",
-              "interest": 15,
-              "variation": "+90%",
+              "interest": 14,
+              "variation": null,
               "previousRank": 16,
               "matchedProducts": []
             },
             {
               "rank": 17,
-              "term": "martelo",
-              "interest": 14,
-              "variation": null,
-              "previousRank": 18,
-              "matchedProducts": [
-                {
-                  "code": "35.89.028.000",
-                  "name": "Borda de poliuretano (PU), 28 mm, com rosca 8 mm, para martelo intercambiável, VONDER"
-                },
-                {
-                  "code": "35.89.035.000",
-                  "name": "Borda de poliuretano (PU), 35 mm, com rosca de 8 mm, para martelo intercambiável, VONDER"
-                },
-                {
-                  "code": "93.10.135.162",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "93.10.135.062",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "93.10.176.581",
-                  "name": "Escova de carvão 220 V~ para martelo demolidor MDV 1765 VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 18,
-              "term": "cut",
+              "term": "caixa ferramentas",
               "interest": 13,
               "variation": null,
               "previousRank": 17,
-              "matchedProducts": []
-            },
-            {
-              "rank": 19,
-              "term": "caixa ferramentas",
-              "interest": 11,
-              "variation": null,
-              "previousRank": 19,
               "matchedProducts": [
                 {
                   "code": "61.05.000.300",
@@ -1577,9 +972,46 @@
               ]
             },
             {
+              "rank": 18,
+              "term": "cut",
+              "interest": 13,
+              "variation": null,
+              "previousRank": 18,
+              "matchedProducts": []
+            },
+            {
+              "rank": 19,
+              "term": "martelo",
+              "interest": 13,
+              "variation": null,
+              "previousRank": 19,
+              "matchedProducts": [
+                {
+                  "code": "35.89.028.000",
+                  "name": "Borda de poliuretano (PU), 28 mm, com rosca 8 mm, para martelo intercambiável, VONDER"
+                },
+                {
+                  "code": "35.89.035.000",
+                  "name": "Borda de poliuretano (PU), 35 mm, com rosca de 8 mm, para martelo intercambiável, VONDER"
+                },
+                {
+                  "code": "93.10.135.162",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "93.10.135.062",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "93.10.176.581",
+                  "name": "Escova de carvão 220 V~ para martelo demolidor MDV 1765 VONDER"
+                }
+              ]
+            },
+            {
               "rank": 20,
               "term": "enxada",
-              "interest": 10,
+              "interest": 11,
               "variation": null,
               "previousRank": 20,
               "matchedProducts": [
@@ -1607,47 +1039,10 @@
             },
             {
               "rank": 21,
-              "term": "rompedor",
-              "interest": 9,
+              "term": "caixa de ferramentas",
+              "interest": 10,
               "variation": null,
               "previousRank": 21,
-              "matchedProducts": [
-                {
-                  "code": "68.05.000.005",
-                  "name": "Alavanca de acionamento para o rompedor de corrente de motosserra VONDER"
-                },
-                {
-                  "code": "68.05.000.007",
-                  "name": "Bigorna para rompedor de corrente de motosserra VONDER"
-                },
-                {
-                  "code": "93.10.135.162",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "93.10.135.062",
-                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
-                },
-                {
-                  "code": "92.20.150.002",
-                  "name": "Escova de carvão para martelo rompedor H-1125 220 V~, AWT"
-                }
-              ]
-            },
-            {
-              "rank": 22,
-              "term": "chainsaw man",
-              "interest": 9,
-              "variation": null,
-              "previousRank": 22,
-              "matchedProducts": []
-            },
-            {
-              "rank": 23,
-              "term": "caixa de ferramentas",
-              "interest": 9,
-              "variation": null,
-              "previousRank": 23,
               "matchedProducts": [
                 {
                   "code": "61.05.000.300",
@@ -1672,11 +1067,40 @@
               ]
             },
             {
-              "rank": 24,
-              "term": "lixadeira orbital",
-              "interest": 8,
+              "rank": 22,
+              "term": "rompedor",
+              "interest": 10,
               "variation": null,
               "previousRank": 25,
+              "matchedProducts": [
+                {
+                  "code": "68.05.000.005",
+                  "name": "Alavanca de acionamento para o rompedor de corrente de motosserra VONDER"
+                },
+                {
+                  "code": "68.05.000.007",
+                  "name": "Bigorna para rompedor de corrente de motosserra VONDER"
+                },
+                {
+                  "code": "93.10.135.162",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "93.10.135.062",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "92.20.150.002",
+                  "name": "Escova de carvão para martelo rompedor H-1125 220 V~, AWT"
+                }
+              ]
+            },
+            {
+              "rank": 23,
+              "term": "lixadeira orbital",
+              "interest": 10,
+              "variation": null,
+              "previousRank": 22,
               "matchedProducts": [
                 {
                   "code": "93.09.350.035",
@@ -1701,18 +1125,47 @@
               ]
             },
             {
-              "rank": 25,
-              "term": "engenho",
-              "interest": 8,
+              "rank": 24,
+              "term": "furadeira",
+              "interest": 10,
               "variation": null,
               "previousRank": 24,
+              "matchedProducts": [
+                {
+                  "code": "35.99.014.014",
+                  "name": "Adaptador angular para parafusadeira/furadeira, encaixe de 1/4\", VONDER"
+                },
+                {
+                  "code": "92.06.108.000",
+                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira ABS-10,8 LI DWT"
+                },
+                {
+                  "code": "93.06.108.011",
+                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira PB 10,8,  VONDER"
+                },
+                {
+                  "code": "93.06.010.034",
+                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira PFV 010 e PBV 108, VONDER"
+                },
+                {
+                  "code": "93.06.108.000",
+                  "name": "Bateria 10,8 V, íons de lítio, para parafusadeira/furadeira PFV 108 VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 25,
+              "term": "chainsaw man",
+              "interest": 10,
+              "variation": null,
+              "previousRank": 23,
               "matchedProducts": []
             }
           ]
         },
-        "12m": {
-          "collectedAt": "2026-12-02T06:17:36Z",
-          "previousCollectedAt": "2026-12-01T06:17:50Z",
+        "90d": {
+          "collectedAt": "2026-12-03T06:21:10Z",
+          "previousCollectedAt": "2026-12-02T06:17:29Z",
           "terms": [
             {
               "rank": 1,
@@ -1774,8 +1227,555 @@
             },
             {
               "rank": 3,
+              "term": "lixadeira",
+              "interest": 36,
+              "variation": null,
+              "previousRank": 3,
+              "matchedProducts": [
+                {
+                  "code": "93.09.350.035",
+                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "93.09.350.036",
+                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "93.09.350.041",
+                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "68.97.160.090",
+                  "name": "Adaptador da lixadeira para Aspirador APV 1600, VONDER"
+                },
+                {
+                  "code": "62.99.550.034",
+                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 4,
               "term": "makita",
-              "interest": 41,
+              "interest": 35,
+              "variation": null,
+              "previousRank": 4,
+              "matchedProducts": []
+            },
+            {
+              "rank": 5,
+              "term": "axes",
+              "interest": 31,
+              "variation": "+9600%",
+              "isNew": true,
+              "matchedProducts": []
+            },
+            {
+              "rank": 6,
+              "term": "12 axes",
+              "interest": 31,
+              "variation": "+94900%",
+              "previousRank": 5,
+              "matchedProducts": []
+            },
+            {
+              "rank": 7,
+              "term": "lavadora alta pressão",
+              "interest": 29,
+              "variation": null,
+              "previousRank": 6,
+              "matchedProducts": [
+                {
+                  "code": "68.98.020.034",
+                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.360.001",
+                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
+                },
+                {
+                  "code": "68.98.020.035",
+                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.300.100",
+                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
+                },
+                {
+                  "code": "68.98.130.019",
+                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "term": "lavadora de pressão",
+              "interest": 29,
+              "variation": null,
+              "previousRank": 7,
+              "matchedProducts": [
+                {
+                  "code": "68.98.020.034",
+                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.360.001",
+                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
+                },
+                {
+                  "code": "68.98.020.035",
+                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.300.100",
+                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
+                },
+                {
+                  "code": "68.98.130.019",
+                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 9,
+              "term": "martelete",
+              "interest": 26,
+              "variation": null,
+              "previousRank": 8,
+              "matchedProducts": [
+                {
+                  "code": "93.10.150.089",
+                  "name": "Escova de carvão para martelete MPD/MPV 1500, 127 V~/220 V~, VONDER"
+                },
+                {
+                  "code": "93.10.620.073",
+                  "name": "Escova de carvão para martelete MPD/MPV 620, 127 V~/220 V~, VONDER"
+                },
+                {
+                  "code": "93.20.620.000",
+                  "name": "Escova de carvão para martelete MPV 620, VONDER"
+                },
+                {
+                  "code": "93.20.810.220",
+                  "name": "Escova de carvão para martelete MPV 810, 220 V~, VONDER"
+                },
+                {
+                  "code": "93.10.840.081",
+                  "name": "Escova de carvão para martelete MPV 840, 127 V~/220 V~, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 10,
+              "term": "lavadora de alta pressão",
+              "interest": 25,
+              "variation": null,
+              "previousRank": 9,
+              "matchedProducts": [
+                {
+                  "code": "68.98.020.034",
+                  "name": "Bico leque para lavadora de alta pressão LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.360.001",
+                  "name": "Bico turbo para lavadora a gasolina de alta pressão LGV 3600, VONDER"
+                },
+                {
+                  "code": "68.98.020.035",
+                  "name": "Bico turbo para lavadora de alta pressão, para LAV 2000 e LAV 2030I, VONDER"
+                },
+                {
+                  "code": "68.99.300.100",
+                  "name": "Bico turbo para lavadora à gasolina, alta pressão, LGV 3000, VONDER"
+                },
+                {
+                  "code": "68.98.130.019",
+                  "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 11,
+              "term": "serra copo",
+              "interest": 21,
+              "variation": null,
+              "previousRank": 11,
+              "matchedProducts": [
+                {
+                  "code": "35.11.131.600",
+                  "name": "Serra copo 1.3/16\", em aço carbono, VONDER"
+                },
+                {
+                  "code": "35.11.158.000",
+                  "name": "Serra copo 1.5/8\", em aço carbono, VONDER"
+                },
+                {
+                  "code": "91.17.019.000",
+                  "name": "Serra copo 19 mm - 3/4\", com vídea, AWT"
+                },
+                {
+                  "code": "35.17.019.000",
+                  "name": "Serra copo 19 mm - 3/4\", com vídea, VONDER"
+                },
+                {
+                  "code": "35.17.025.000",
+                  "name": "Serra copo 25 mm - 1\", com vídea, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 12,
+              "term": "serra circular",
+              "interest": 20,
+              "variation": null,
+              "previousRank": 13,
+              "matchedProducts": [
+                {
+                  "code": "93.20.185.110",
+                  "name": "Escova de carvão VONDER para serra circular SC 185, 127 V~, VONDER"
+                },
+                {
+                  "code": "93.04.229.014",
+                  "name": "Escova de carvão para Serra Circular SCV 2209 VONDER"
+                },
+                {
+                  "code": "92.20.135.020",
+                  "name": "Escova de carvão para serra circular HKS 12-65 220 V~, AWT"
+                },
+                {
+                  "code": "92.20.205.010",
+                  "name": "Escova de carvão para serra circular HKS18-85 127 V~, AWT"
+                },
+                {
+                  "code": "93.20.185.220",
+                  "name": "Escova de carvão para serra circular SC 185 220 V~, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 13,
+              "term": "regua",
+              "interest": 20,
+              "variation": null,
+              "previousRank": 10,
+              "matchedProducts": [
+                {
+                  "code": "35.95.010.000",
+                  "name": "Régua angular multiuso VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 14,
+              "term": "dewalt",
+              "interest": 20,
+              "variation": null,
+              "previousRank": 12,
+              "matchedProducts": []
+            },
+            {
+              "rank": 15,
+              "term": "cola quente",
+              "interest": 17,
+              "variation": null,
+              "previousRank": 14,
+              "matchedProducts": [
+                {
+                  "code": "16.01.012.280",
+                  "name": "Cola em bastão para pistola de cola quente de 12 mm, com 1 kg, VONDER"
+                },
+                {
+                  "code": "16.02.012.280",
+                  "name": "Cola em bastão para pistola de cola quente de 12 mm, em cartela, VONDER"
+                },
+                {
+                  "code": "16.01.008.280",
+                  "name": "Cola em bastão para pistola de cola quente de 8 mm, com 1 kg, VONDER"
+                },
+                {
+                  "code": "16.01.008.100",
+                  "name": "Cola em bastão para pistola de cola quente de 8 mm, com 1 kg, VONDER"
+                },
+                {
+                  "code": "16.02.008.100",
+                  "name": "Cola em bastão para pistola de cola quente de 8 mm, em cartela, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 16,
+              "term": "wap",
+              "interest": 16,
+              "variation": null,
+              "previousRank": 15,
+              "matchedProducts": []
+            },
+            {
+              "rank": 17,
+              "term": "martelo",
+              "interest": 14,
+              "variation": null,
+              "previousRank": 17,
+              "matchedProducts": [
+                {
+                  "code": "35.89.028.000",
+                  "name": "Borda de poliuretano (PU), 28 mm, com rosca 8 mm, para martelo intercambiável, VONDER"
+                },
+                {
+                  "code": "35.89.035.000",
+                  "name": "Borda de poliuretano (PU), 35 mm, com rosca de 8 mm, para martelo intercambiável, VONDER"
+                },
+                {
+                  "code": "93.10.135.162",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "93.10.135.062",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "93.10.176.581",
+                  "name": "Escova de carvão 220 V~ para martelo demolidor MDV 1765 VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 18,
+              "term": "cantareira",
+              "interest": 13,
+              "variation": "+70%",
+              "previousRank": 16,
+              "matchedProducts": []
+            },
+            {
+              "rank": 19,
+              "term": "cut",
+              "interest": 13,
+              "variation": null,
+              "previousRank": 18,
+              "matchedProducts": []
+            },
+            {
+              "rank": 20,
+              "term": "caixa ferramentas",
+              "interest": 11,
+              "variation": null,
+              "previousRank": 19,
+              "matchedProducts": [
+                {
+                  "code": "61.05.000.300",
+                  "name": "Caixa baú para ferramentas, plástica, CBV 030 VONDER PLUS"
+                },
+                {
+                  "code": "61.15.351.211",
+                  "name": "Caixa metálica para ferramentas, tipo baú, 35,0 cm x 12,0 cm x 10,0 cm, VONDER"
+                },
+                {
+                  "code": "61.15.401.617",
+                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 40,0 cm x 16,0 cm x 17,0 cm, VONDER"
+                },
+                {
+                  "code": "61.15.501.321",
+                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 50,0 cm x 16,0 cm x 17,0 cm, VONDER"
+                },
+                {
+                  "code": "61.15.401.611",
+                  "name": "Caixa metálica para ferramentas, tipo baú, sem bandeja, 40,0 cm x 16,0 cm x 11,0 cm, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 21,
+              "term": "enxada",
+              "interest": 10,
+              "variation": null,
+              "previousRank": 20,
+              "matchedProducts": [
+                {
+                  "code": "68.41.100.004",
+                  "name": "Enxada rotativa para microtrator MTV 1000, VONDER"
+                },
+                {
+                  "code": "68.41.070.004",
+                  "name": "Enxada rotativa para microtrator MTV 700, MTV 770 e MTV 775 VONDER"
+                },
+                {
+                  "code": "68.41.007.001",
+                  "name": "Enxada rotativa, jogo com 16 peças, para Motocultivador MCV 700, VONDER"
+                },
+                {
+                  "code": "43.80.580.000",
+                  "name": "Lima chata para enxada 8\" NOVE54"
+                },
+                {
+                  "code": "43.10.018.000",
+                  "name": "Lima chata para enxada 8\", VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 22,
+              "term": "rompedor",
+              "interest": 9,
+              "variation": null,
+              "previousRank": 21,
+              "matchedProducts": [
+                {
+                  "code": "68.05.000.005",
+                  "name": "Alavanca de acionamento para o rompedor de corrente de motosserra VONDER"
+                },
+                {
+                  "code": "68.05.000.007",
+                  "name": "Bigorna para rompedor de corrente de motosserra VONDER"
+                },
+                {
+                  "code": "93.10.135.162",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "93.10.135.062",
+                  "name": "Empunhadura completa para Martelo Rompedor MRV 1315N e MRD 1315N VONDER"
+                },
+                {
+                  "code": "92.20.150.002",
+                  "name": "Escova de carvão para martelo rompedor H-1125 220 V~, AWT"
+                }
+              ]
+            },
+            {
+              "rank": 23,
+              "term": "chainsaw man",
+              "interest": 9,
+              "variation": null,
+              "previousRank": 22,
+              "matchedProducts": []
+            },
+            {
+              "rank": 24,
+              "term": "caixa de ferramentas",
+              "interest": 9,
+              "variation": null,
+              "previousRank": 23,
+              "matchedProducts": [
+                {
+                  "code": "61.05.000.300",
+                  "name": "Caixa baú para ferramentas, plástica, CBV 030 VONDER PLUS"
+                },
+                {
+                  "code": "61.15.351.211",
+                  "name": "Caixa metálica para ferramentas, tipo baú, 35,0 cm x 12,0 cm x 10,0 cm, VONDER"
+                },
+                {
+                  "code": "61.15.401.617",
+                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 40,0 cm x 16,0 cm x 17,0 cm, VONDER"
+                },
+                {
+                  "code": "61.15.501.321",
+                  "name": "Caixa metálica para ferramentas, tipo baú, com bandeja, 50,0 cm x 16,0 cm x 17,0 cm, VONDER"
+                },
+                {
+                  "code": "61.15.401.611",
+                  "name": "Caixa metálica para ferramentas, tipo baú, sem bandeja, 40,0 cm x 16,0 cm x 11,0 cm, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 25,
+              "term": "lixadeira orbital",
+              "interest": 8,
+              "variation": null,
+              "previousRank": 24,
+              "matchedProducts": [
+                {
+                  "code": "93.09.350.035",
+                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "93.09.350.036",
+                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "93.09.350.041",
+                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "62.99.550.034",
+                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
+                },
+                {
+                  "code": "93.09.350.034",
+                  "name": "Chave fixa para Lixadeira Roto-Orbital LRV 350B VONDER"
+                }
+              ]
+            }
+          ]
+        },
+        "12m": {
+          "collectedAt": "2026-12-03T06:21:17Z",
+          "previousCollectedAt": "2026-12-02T06:17:36Z",
+          "terms": [
+            {
+              "rank": 1,
+              "term": "serra",
+              "interest": 100,
+              "variation": null,
+              "previousRank": 1,
+              "matchedProducts": [
+                {
+                  "code": "35.65.000.125",
+                  "name": "Arco de serra 12\", regulável, AS 125, VONDER"
+                },
+                {
+                  "code": "35.65.300.100",
+                  "name": "Arco de serra multifunção, 3 em 1, VONDER"
+                },
+                {
+                  "code": "35.65.012.000",
+                  "name": "Arco de serra multifunção, jogo com 12 peças, VONDER"
+                },
+                {
+                  "code": "35.65.070.360",
+                  "name": "Arco de serra tico-tico 7\", com 5 lâminas, VONDER"
+                },
+                {
+                  "code": "35.65.000.121",
+                  "name": "Arco de serra, 12\", AS 121, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "term": "broca",
+              "interest": 40,
+              "variation": null,
+              "previousRank": 2,
+              "matchedProducts": [
+                {
+                  "code": "53.11.100.000",
+                  "name": "Broca 3 pontas para madeira, 10 mm, NOVE54"
+                },
+                {
+                  "code": "53.01.100.000",
+                  "name": "Broca 3 pontas para madeira, 10 mm, VONDER"
+                },
+                {
+                  "code": "53.11.120.000",
+                  "name": "Broca 3 pontas para madeira, 12 mm, NOVE54"
+                },
+                {
+                  "code": "53.01.120.000",
+                  "name": "Broca 3 pontas para madeira, 12 mm, VONDER"
+                },
+                {
+                  "code": "53.01.130.000",
+                  "name": "Broca 3 pontas para madeira, 13 mm, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "term": "makita",
+              "interest": 38,
               "variation": null,
               "previousRank": 3,
               "matchedProducts": []
@@ -1811,8 +1811,8 @@
             },
             {
               "rank": 5,
-              "term": "lavadora alta pressão",
-              "interest": 27,
+              "term": "lavadora de pressão",
+              "interest": 26,
               "variation": null,
               "previousRank": 7,
               "matchedProducts": [
@@ -1840,39 +1840,10 @@
             },
             {
               "rank": 6,
-              "term": "martelete",
-              "interest": 27,
-              "variation": null,
-              "previousRank": 5,
-              "matchedProducts": [
-                {
-                  "code": "93.10.150.089",
-                  "name": "Escova de carvão para martelete MPD/MPV 1500, 127 V~/220 V~, VONDER"
-                },
-                {
-                  "code": "93.10.620.073",
-                  "name": "Escova de carvão para martelete MPD/MPV 620, 127 V~/220 V~, VONDER"
-                },
-                {
-                  "code": "93.20.620.000",
-                  "name": "Escova de carvão para martelete MPV 620, VONDER"
-                },
-                {
-                  "code": "93.20.810.220",
-                  "name": "Escova de carvão para martelete MPV 810, 220 V~, VONDER"
-                },
-                {
-                  "code": "93.10.840.081",
-                  "name": "Escova de carvão para martelete MPV 840, 127 V~/220 V~, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 7,
-              "term": "lavadora de pressão",
+              "term": "lavadora alta pressão",
               "interest": 26,
               "variation": null,
-              "previousRank": 6,
+              "previousRank": 5,
               "matchedProducts": [
                 {
                   "code": "68.98.020.034",
@@ -1893,6 +1864,35 @@
                 {
                   "code": "68.98.130.019",
                   "name": "Lança leque para lavadora de alta pressão LAV 1300 e LAV 1600, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "term": "martelete",
+              "interest": 26,
+              "variation": null,
+              "previousRank": 6,
+              "matchedProducts": [
+                {
+                  "code": "93.10.150.089",
+                  "name": "Escova de carvão para martelete MPD/MPV 1500, 127 V~/220 V~, VONDER"
+                },
+                {
+                  "code": "93.10.620.073",
+                  "name": "Escova de carvão para martelete MPD/MPV 620, 127 V~/220 V~, VONDER"
+                },
+                {
+                  "code": "93.20.620.000",
+                  "name": "Escova de carvão para martelete MPV 620, VONDER"
+                },
+                {
+                  "code": "93.20.810.220",
+                  "name": "Escova de carvão para martelete MPV 810, 220 V~, VONDER"
+                },
+                {
+                  "code": "93.10.840.081",
+                  "name": "Escova de carvão para martelete MPV 840, 127 V~/220 V~, VONDER"
                 }
               ]
             },
@@ -1927,18 +1927,10 @@
             },
             {
               "rank": 9,
-              "term": "dewalt",
-              "interest": 21,
-              "variation": null,
-              "previousRank": 11,
-              "matchedProducts": []
-            },
-            {
-              "rank": 10,
               "term": "regua",
               "interest": 21,
               "variation": null,
-              "previousRank": 9,
+              "previousRank": 10,
               "matchedProducts": [
                 {
                   "code": "35.95.010.000",
@@ -1947,40 +1939,11 @@
               ]
             },
             {
-              "rank": 11,
-              "term": "serra copo",
+              "rank": 10,
+              "term": "serra circular",
               "interest": 21,
               "variation": null,
               "previousRank": 12,
-              "matchedProducts": [
-                {
-                  "code": "35.11.131.600",
-                  "name": "Serra copo 1.3/16\", em aço carbono, VONDER"
-                },
-                {
-                  "code": "35.11.158.000",
-                  "name": "Serra copo 1.5/8\", em aço carbono, VONDER"
-                },
-                {
-                  "code": "91.17.019.000",
-                  "name": "Serra copo 19 mm - 3/4\", com vídea, AWT"
-                },
-                {
-                  "code": "35.17.019.000",
-                  "name": "Serra copo 19 mm - 3/4\", com vídea, VONDER"
-                },
-                {
-                  "code": "35.17.025.000",
-                  "name": "Serra copo 25 mm - 1\", com vídea, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 12,
-              "term": "serra circular",
-              "interest": 20,
-              "variation": null,
-              "previousRank": 10,
               "matchedProducts": [
                 {
                   "code": "93.20.185.110",
@@ -2005,23 +1968,52 @@
               ]
             },
             {
+              "rank": 11,
+              "term": "dewalt",
+              "interest": 21,
+              "variation": null,
+              "previousRank": 9,
+              "matchedProducts": []
+            },
+            {
+              "rank": 12,
+              "term": "serra copo",
+              "interest": 20,
+              "variation": null,
+              "previousRank": 11,
+              "matchedProducts": [
+                {
+                  "code": "35.11.131.600",
+                  "name": "Serra copo 1.3/16\", em aço carbono, VONDER"
+                },
+                {
+                  "code": "35.11.158.000",
+                  "name": "Serra copo 1.5/8\", em aço carbono, VONDER"
+                },
+                {
+                  "code": "91.17.019.000",
+                  "name": "Serra copo 19 mm - 3/4\", com vídea, AWT"
+                },
+                {
+                  "code": "35.17.019.000",
+                  "name": "Serra copo 19 mm - 3/4\", com vídea, VONDER"
+                },
+                {
+                  "code": "35.17.025.000",
+                  "name": "Serra copo 25 mm - 1\", com vídea, VONDER"
+                }
+              ]
+            },
+            {
               "rank": 13,
               "term": "wap",
-              "interest": 16,
+              "interest": 14,
               "variation": null,
               "previousRank": 13,
               "matchedProducts": []
             },
             {
               "rank": 14,
-              "term": "chainsaw man",
-              "interest": 14,
-              "variation": null,
-              "previousRank": 14,
-              "matchedProducts": []
-            },
-            {
-              "rank": 15,
               "term": "cola quente",
               "interest": 13,
               "variation": null,
@@ -2050,9 +2042,25 @@
               ]
             },
             {
-              "rank": 16,
-              "term": "martelo",
+              "rank": 15,
+              "term": "chainsaw man",
               "interest": 13,
+              "variation": null,
+              "previousRank": 14,
+              "matchedProducts": []
+            },
+            {
+              "rank": 16,
+              "term": "cut",
+              "interest": 13,
+              "variation": null,
+              "previousRank": 17,
+              "matchedProducts": []
+            },
+            {
+              "rank": 17,
+              "term": "martelo",
+              "interest": 12,
               "variation": null,
               "previousRank": 16,
               "matchedProducts": [
@@ -2077,14 +2085,6 @@
                   "name": "Escova de carvão 220 V~ para martelo demolidor MDV 1765 VONDER"
                 }
               ]
-            },
-            {
-              "rank": 17,
-              "term": "cut",
-              "interest": 13,
-              "variation": null,
-              "previousRank": 17,
-              "matchedProducts": []
             },
             {
               "rank": 18,
@@ -2126,9 +2126,9 @@
             {
               "rank": 20,
               "term": "rompedor",
-              "interest": 11,
+              "interest": 10,
               "variation": null,
-              "previousRank": 21,
+              "previousRank": 20,
               "matchedProducts": [
                 {
                   "code": "68.05.000.005",
@@ -2157,7 +2157,7 @@
               "term": "caixa de ferramentas",
               "interest": 10,
               "variation": null,
-              "previousRank": 20,
+              "previousRank": 21,
               "matchedProducts": [
                 {
                   "code": "61.05.000.300",
@@ -2186,7 +2186,7 @@
               "term": "lixadeira orbital",
               "interest": 9,
               "variation": null,
-              "previousRank": 23,
+              "previousRank": 22,
               "matchedProducts": [
                 {
                   "code": "93.09.350.035",
@@ -2212,10 +2212,23 @@
             },
             {
               "rank": 23,
-              "term": "serra fita",
+              "term": "régua",
               "interest": 9,
               "variation": null,
               "previousRank": 24,
+              "matchedProducts": [
+                {
+                  "code": "35.95.010.000",
+                  "name": "Régua angular multiuso VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 24,
+              "term": "serra fita",
+              "interest": 8,
+              "variation": null,
+              "previousRank": 23,
               "matchedProducts": [
                 {
                   "code": "60.01.090.127",
@@ -2236,19 +2249,6 @@
                 {
                   "code": "11.55.050.000",
                   "name": "Aplicador de fita, 50 mm, metálico, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 24,
-              "term": "régua",
-              "interest": 9,
-              "variation": null,
-              "previousRank": 22,
-              "matchedProducts": [
-                {
-                  "code": "35.95.010.000",
-                  "name": "Régua angular multiuso VONDER"
                 }
               ]
             },
@@ -2666,8 +2666,8 @@
           ]
         },
         "30d": {
-          "collectedAt": "2026-12-02T06:17:49Z",
-          "previousCollectedAt": "2026-12-01T06:18:03Z",
+          "collectedAt": "2026-12-03T06:22:27Z",
+          "previousCollectedAt": "2026-12-02T06:17:49Z",
           "terms": [
             {
               "rank": 1,
@@ -2689,7 +2689,7 @@
             {
               "rank": 2,
               "term": "ar condicionado inverter",
-              "interest": 22,
+              "interest": 23,
               "variation": null,
               "previousRank": 2,
               "matchedProducts": [
@@ -2727,7 +2727,7 @@
             {
               "rank": 4,
               "term": "ar-condicionado",
-              "interest": 14,
+              "interest": 13,
               "variation": null,
               "previousRank": 4,
               "matchedProducts": [
@@ -2746,7 +2746,7 @@
               "term": "ar condicionado 12000 btus",
               "interest": 13,
               "variation": null,
-              "previousRank": 6,
+              "previousRank": 5,
               "matchedProducts": [
                 {
                   "code": "68.47.012.000",
@@ -2767,7 +2767,7 @@
               "term": "ar condicionado 9000",
               "interest": 13,
               "variation": null,
-              "previousRank": 5,
+              "previousRank": 6,
               "matchedProducts": [
                 {
                   "code": "65.10.003.009",
@@ -2799,8 +2799,8 @@
               "rank": 9,
               "term": "ar condicionado 9000 btus",
               "interest": 10,
-              "variation": "+110%",
-              "previousRank": 10,
+              "variation": null,
+              "previousRank": 9,
               "matchedProducts": [
                 {
                   "code": "65.10.003.009",
@@ -2817,7 +2817,7 @@
               "term": "porcelanato",
               "interest": 9,
               "variation": null,
-              "previousRank": 9,
+              "previousRank": 10,
               "matchedProducts": [
                 {
                   "code": "53.90.010.090",
@@ -2862,7 +2862,7 @@
               "rank": 12,
               "term": "ar condicionado lg",
               "interest": 9,
-              "variation": null,
+              "variation": "+110%",
               "previousRank": 12,
               "matchedProducts": [
                 {
@@ -2913,22 +2913,14 @@
               "term": "climatizador",
               "interest": 7,
               "variation": null,
-              "previousRank": 17,
+              "previousRank": 16,
               "matchedProducts": []
             },
             {
               "rank": 17,
-              "term": "travesseiro",
-              "interest": 7,
-              "variation": null,
-              "previousRank": 19,
-              "matchedProducts": []
-            },
-            {
-              "rank": 18,
               "term": "ar condicionado janela",
-              "interest": 6,
-              "variation": "+130%",
+              "interest": 7,
+              "variation": "+140%",
               "previousRank": 18,
               "matchedProducts": [
                 {
@@ -2942,11 +2934,11 @@
               ]
             },
             {
-              "rank": 19,
+              "rank": 18,
               "term": "telha",
               "interest": 6,
               "variation": null,
-              "previousRank": 16,
+              "previousRank": 19,
               "matchedProducts": [
                 {
                   "code": "53.44.064.011",
@@ -2971,6 +2963,14 @@
               ]
             },
             {
+              "rank": 19,
+              "term": "travesseiro",
+              "interest": 6,
+              "variation": null,
+              "previousRank": 17,
+              "matchedProducts": []
+            },
+            {
               "rank": 20,
               "term": "leroy",
               "interest": 6,
@@ -2982,7 +2982,7 @@
               "rank": 21,
               "term": "ar condicionado portatil",
               "interest": 6,
-              "variation": "+160%",
+              "variation": "+170%",
               "previousRank": 21,
               "matchedProducts": [
                 {
@@ -3047,38 +3047,26 @@
             },
             {
               "rank": 25,
-              "term": "ar condicionado quente e frio",
-              "interest": 4,
-              "variation": "+150%",
+              "term": "gree ar condicionado",
+              "interest": 5,
+              "variation": null,
               "isNew": true,
               "matchedProducts": [
                 {
-                  "code": "16.01.012.280",
-                  "name": "Cola em bastão para pistola de cola quente de 12 mm, com 1 kg, VONDER"
+                  "code": "65.10.003.009",
+                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
                 },
                 {
-                  "code": "16.02.012.280",
-                  "name": "Cola em bastão para pistola de cola quente de 12 mm, em cartela, VONDER"
-                },
-                {
-                  "code": "16.01.008.280",
-                  "name": "Cola em bastão para pistola de cola quente de 8 mm, com 1 kg, VONDER"
-                },
-                {
-                  "code": "16.01.008.100",
-                  "name": "Cola em bastão para pistola de cola quente de 8 mm, com 1 kg, VONDER"
-                },
-                {
-                  "code": "16.02.008.100",
-                  "name": "Cola em bastão para pistola de cola quente de 8 mm, em cartela, VONDER"
+                  "code": "65.10.134.000",
+                  "name": "Manifold para ar-condicionado automotivo, VONDER"
                 }
               ]
             }
           ]
         },
         "90d": {
-          "collectedAt": "2026-12-02T06:17:56Z",
-          "previousCollectedAt": "2026-12-01T06:18:10Z",
+          "collectedAt": "2026-12-03T06:22:34Z",
+          "previousCollectedAt": "2026-12-02T06:17:56Z",
           "terms": [
             {
               "rank": 1,
@@ -3117,7 +3105,7 @@
             {
               "rank": 3,
               "term": "ar-condicionado",
-              "interest": 21,
+              "interest": 20,
               "variation": null,
               "previousRank": 3,
               "matchedProducts": [
@@ -3133,18 +3121,10 @@
             },
             {
               "rank": 4,
-              "term": "portão",
+              "term": "ar condicionado 12000",
               "interest": 16,
               "variation": null,
               "previousRank": 5,
-              "matchedProducts": []
-            },
-            {
-              "rank": 5,
-              "term": "ar condicionado 12000",
-              "interest": 16,
-              "variation": "+90%",
-              "previousRank": 4,
               "matchedProducts": [
                 {
                   "code": "68.47.012.000",
@@ -3161,9 +3141,17 @@
               ]
             },
             {
+              "rank": 5,
+              "term": "portão",
+              "interest": 16,
+              "variation": null,
+              "previousRank": 4,
+              "matchedProducts": []
+            },
+            {
               "rank": 6,
               "term": "porcelanato",
-              "interest": 14,
+              "interest": 13,
               "variation": null,
               "previousRank": 6,
               "matchedProducts": [
@@ -3191,10 +3179,18 @@
             },
             {
               "rank": 7,
-              "term": "ar condicionado 12000 btus",
+              "term": "teto",
               "interest": 13,
+              "variation": null,
+              "previousRank": 8,
+              "matchedProducts": []
+            },
+            {
+              "rank": 8,
+              "term": "ar condicionado 12000 btus",
+              "interest": 12,
               "variation": "+110%",
-              "previousRank": 9,
+              "previousRank": 7,
               "matchedProducts": [
                 {
                   "code": "68.47.012.000",
@@ -3211,27 +3207,11 @@
               ]
             },
             {
-              "rank": 8,
-              "term": "teto",
-              "interest": 13,
-              "variation": null,
-              "previousRank": 7,
-              "matchedProducts": []
-            },
-            {
               "rank": 9,
-              "term": "churrasqueira",
-              "interest": 12,
-              "variation": null,
-              "previousRank": 11,
-              "matchedProducts": []
-            },
-            {
-              "rank": 10,
               "term": "ar condicionado 9000",
               "interest": 12,
               "variation": null,
-              "previousRank": 8,
+              "previousRank": 10,
               "matchedProducts": [
                 {
                   "code": "65.10.003.009",
@@ -3244,11 +3224,44 @@
               ]
             },
             {
-              "rank": 11,
-              "term": "telha",
-              "interest": 10,
+              "rank": 10,
+              "term": "midea",
+              "interest": 12,
               "variation": null,
+              "isNew": true,
+              "matchedProducts": []
+            },
+            {
+              "rank": 11,
+              "term": "churrasqueira",
+              "interest": 11,
+              "variation": null,
+              "previousRank": 9,
+              "matchedProducts": []
+            },
+            {
+              "rank": 12,
+              "term": "ar condicionado 9000 btus",
+              "interest": 9,
+              "variation": "+110%",
               "previousRank": 12,
+              "matchedProducts": [
+                {
+                  "code": "65.10.003.009",
+                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
+                },
+                {
+                  "code": "65.10.134.000",
+                  "name": "Manifold para ar-condicionado automotivo, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 13,
+              "term": "telha",
+              "interest": 9,
+              "variation": null,
+              "previousRank": 11,
               "matchedProducts": [
                 {
                   "code": "53.44.064.011",
@@ -3273,50 +3286,16 @@
               ]
             },
             {
-              "rank": 12,
-              "term": "ar condicionado 9000 btus",
-              "interest": 9,
-              "variation": "+100%",
-              "previousRank": 13,
-              "matchedProducts": [
-                {
-                  "code": "65.10.003.009",
-                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
-                },
-                {
-                  "code": "65.10.134.000",
-                  "name": "Manifold para ar-condicionado automotivo, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 13,
+              "rank": 14,
               "term": "travesseiro",
               "interest": 9,
               "variation": null,
-              "previousRank": 15,
+              "previousRank": 13,
               "matchedProducts": []
             },
             {
-              "rank": 14,
-              "term": "ar condicionado lg",
-              "interest": 9,
-              "variation": null,
-              "previousRank": 16,
-              "matchedProducts": [
-                {
-                  "code": "65.10.003.009",
-                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
-                },
-                {
-                  "code": "65.10.134.000",
-                  "name": "Manifold para ar-condicionado automotivo, VONDER"
-                }
-              ]
-            },
-            {
               "rank": 15,
-              "term": "ar condicionado split",
+              "term": "ar condicionado lg",
               "interest": 8,
               "variation": null,
               "previousRank": 14,
@@ -3333,45 +3312,74 @@
             },
             {
               "rank": 16,
-              "term": "climatizador",
+              "term": "ar condicionado split",
               "interest": 8,
-              "variation": "+130%",
-              "previousRank": 17,
-              "matchedProducts": []
+              "variation": null,
+              "previousRank": 15,
+              "matchedProducts": [
+                {
+                  "code": "65.10.003.009",
+                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
+                },
+                {
+                  "code": "65.10.134.000",
+                  "name": "Manifold para ar-condicionado automotivo, VONDER"
+                }
+              ]
             },
             {
               "rank": 17,
               "term": "leroy",
               "interest": 8,
               "variation": null,
-              "previousRank": 18,
+              "previousRank": 17,
               "matchedProducts": []
             },
             {
               "rank": 18,
-              "term": "isopor",
+              "term": "climatizador",
               "interest": 8,
-              "variation": null,
-              "previousRank": 19,
+              "variation": "+120%",
+              "previousRank": 16,
+              "matchedProducts": []
+            },
+            {
+              "rank": 19,
+              "term": "ar condicionado midea",
+              "interest": 7,
+              "variation": "+110%",
+              "isNew": true,
               "matchedProducts": [
                 {
-                  "code": "74.65.006.003",
-                  "name": "Cortador de espuma e isopor, 6 W, USB, CEV 060 VONDER"
+                  "code": "65.10.003.009",
+                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
+                },
+                {
+                  "code": "65.10.134.000",
+                  "name": "Manifold para ar-condicionado automotivo, VONDER"
                 }
               ]
             },
             {
-              "rank": 19,
-              "term": "leroy merlin",
-              "interest": 7,
+              "rank": 20,
+              "term": "aquecedor",
+              "interest": 6,
               "variation": null,
               "previousRank": 21,
               "matchedProducts": []
             },
             {
-              "rank": 20,
+              "rank": 21,
+              "term": "leroy merlin",
+              "interest": 6,
+              "variation": null,
+              "previousRank": 19,
+              "matchedProducts": []
+            },
+            {
+              "rank": 22,
               "term": "macaco",
-              "interest": 7,
+              "interest": 6,
               "variation": null,
               "previousRank": 20,
               "matchedProducts": [
@@ -3398,19 +3406,11 @@
               ]
             },
             {
-              "rank": 21,
-              "term": "aquecedor",
-              "interest": 6,
-              "variation": null,
-              "previousRank": 22,
-              "matchedProducts": []
-            },
-            {
-              "rank": 22,
+              "rank": 23,
               "term": "ar condicionado janela",
               "interest": 6,
-              "variation": "+120%",
-              "previousRank": 23,
+              "variation": "+130%",
+              "previousRank": 22,
               "matchedProducts": [
                 {
                   "code": "65.10.003.009",
@@ -3423,48 +3423,19 @@
               ]
             },
             {
-              "rank": 23,
-              "term": "verniz",
-              "interest": 6,
-              "variation": null,
-              "isNew": true,
-              "matchedProducts": []
-            },
-            {
               "rank": 24,
-              "term": "lixadeira",
+              "term": "verniz",
               "interest": 5,
               "variation": null,
-              "isNew": true,
-              "matchedProducts": [
-                {
-                  "code": "93.09.350.035",
-                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.036",
-                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "93.09.350.041",
-                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
-                },
-                {
-                  "code": "68.97.160.090",
-                  "name": "Adaptador da lixadeira para Aspirador APV 1600, VONDER"
-                },
-                {
-                  "code": "62.99.550.034",
-                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
-                }
-              ]
+              "previousRank": 23,
+              "matchedProducts": []
             },
             {
               "rank": 25,
               "term": "ar condicionado portatil",
               "interest": 5,
               "variation": "+160%",
-              "previousRank": 24,
+              "previousRank": 25,
               "matchedProducts": [
                 {
                   "code": "68.47.010.000",
@@ -3491,8 +3462,8 @@
           ]
         },
         "12m": {
-          "collectedAt": "2026-12-02T06:18:04Z",
-          "previousCollectedAt": "2026-12-01T06:18:18Z",
+          "collectedAt": "2026-12-03T06:22:42Z",
+          "previousCollectedAt": "2026-12-02T06:18:04Z",
           "terms": [
             {
               "rank": 1,
@@ -3514,7 +3485,7 @@
             {
               "rank": 2,
               "term": "betão",
-              "interest": 22,
+              "interest": 23,
               "variation": null,
               "previousRank": 2,
               "matchedProducts": []
@@ -3522,7 +3493,7 @@
             {
               "rank": 3,
               "term": "ar-condicionado",
-              "interest": 21,
+              "interest": 22,
               "variation": null,
               "previousRank": 3,
               "matchedProducts": [
@@ -3556,9 +3527,9 @@
             {
               "rank": 5,
               "term": "porcelanato",
-              "interest": 15,
+              "interest": 16,
               "variation": null,
-              "previousRank": 6,
+              "previousRank": 5,
               "matchedProducts": [
                 {
                   "code": "53.90.010.090",
@@ -3584,14 +3555,6 @@
             },
             {
               "rank": 6,
-              "term": "teto",
-              "interest": 15,
-              "variation": null,
-              "previousRank": 8,
-              "matchedProducts": []
-            },
-            {
-              "rank": 7,
               "term": "ar condicionado 12000",
               "interest": 14,
               "variation": null,
@@ -3612,19 +3575,27 @@
               ]
             },
             {
-              "rank": 8,
-              "term": "betao",
-              "interest": 13,
+              "rank": 7,
+              "term": "teto",
+              "interest": 14,
               "variation": null,
-              "previousRank": 10,
+              "previousRank": 6,
+              "matchedProducts": []
+            },
+            {
+              "rank": 8,
+              "term": "churrasqueira",
+              "interest": 14,
+              "variation": null,
+              "previousRank": 9,
               "matchedProducts": []
             },
             {
               "rank": 9,
-              "term": "churrasqueira",
+              "term": "betao",
               "interest": 13,
               "variation": null,
-              "previousRank": 9,
+              "previousRank": 8,
               "matchedProducts": []
             },
             {
@@ -3632,40 +3603,23 @@
               "term": "betão bet",
               "interest": 12,
               "variation": null,
-              "previousRank": 11,
+              "previousRank": 10,
               "matchedProducts": []
             },
             {
               "rank": 11,
               "term": "aquecedor",
-              "interest": 11,
+              "interest": 12,
               "variation": null,
-              "previousRank": 12,
+              "previousRank": 11,
               "matchedProducts": []
             },
             {
               "rank": 12,
-              "term": "ar condicionado 9000",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 14,
-              "matchedProducts": [
-                {
-                  "code": "65.10.003.009",
-                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
-                },
-                {
-                  "code": "65.10.134.000",
-                  "name": "Manifold para ar-condicionado automotivo, VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 13,
               "term": "ar condicionado 12000 btus",
-              "interest": 10,
+              "interest": 11,
               "variation": null,
-              "previousRank": 15,
+              "previousRank": 13,
               "matchedProducts": [
                 {
                   "code": "68.47.012.000",
@@ -3682,11 +3636,28 @@
               ]
             },
             {
+              "rank": 13,
+              "term": "ar condicionado 9000",
+              "interest": 10,
+              "variation": null,
+              "previousRank": 12,
+              "matchedProducts": [
+                {
+                  "code": "65.10.003.009",
+                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
+                },
+                {
+                  "code": "65.10.134.000",
+                  "name": "Manifold para ar-condicionado automotivo, VONDER"
+                }
+              ]
+            },
+            {
               "rank": 14,
               "term": "telha",
               "interest": 10,
               "variation": null,
-              "previousRank": 13,
+              "previousRank": 14,
               "matchedProducts": [
                 {
                   "code": "53.44.064.011",
@@ -3712,7 +3683,7 @@
             },
             {
               "rank": 15,
-              "term": "leroy",
+              "term": "travesseiro",
               "interest": 9,
               "variation": null,
               "previousRank": 16,
@@ -3720,10 +3691,10 @@
             },
             {
               "rank": 16,
-              "term": "travesseiro",
-              "interest": 8,
+              "term": "leroy",
+              "interest": 9,
               "variation": null,
-              "previousRank": 17,
+              "previousRank": 15,
               "matchedProducts": []
             },
             {
@@ -3731,7 +3702,7 @@
               "term": "ar condicionado lg",
               "interest": 8,
               "variation": null,
-              "previousRank": 19,
+              "previousRank": 17,
               "matchedProducts": [
                 {
                   "code": "65.10.003.009",
@@ -3777,7 +3748,7 @@
               "term": "ar condicionado split",
               "interest": 8,
               "variation": null,
-              "previousRank": 20,
+              "previousRank": 19,
               "matchedProducts": [
                 {
                   "code": "65.10.003.009",
@@ -3792,9 +3763,9 @@
             {
               "rank": 20,
               "term": "ar condicionado 9000 btus",
-              "interest": 7,
+              "interest": 8,
               "variation": null,
-              "previousRank": 21,
+              "previousRank": 20,
               "matchedProducts": [
                 {
                   "code": "65.10.003.009",
@@ -3808,26 +3779,10 @@
             },
             {
               "rank": 21,
-              "term": "leroy merlin",
-              "interest": 7,
-              "variation": null,
-              "previousRank": 22,
-              "matchedProducts": []
-            },
-            {
-              "rank": 22,
-              "term": "climatizador",
-              "interest": 7,
-              "variation": null,
-              "previousRank": 23,
-              "matchedProducts": []
-            },
-            {
-              "rank": 23,
               "term": "textura",
               "interest": 7,
               "variation": null,
-              "previousRank": 24,
+              "previousRank": 23,
               "matchedProducts": [
                 {
                   "code": "62.20.083.000",
@@ -3836,11 +3791,27 @@
               ]
             },
             {
+              "rank": 22,
+              "term": "leroy merlin",
+              "interest": 7,
+              "variation": null,
+              "previousRank": 21,
+              "matchedProducts": []
+            },
+            {
+              "rank": 23,
+              "term": "climatizador",
+              "interest": 7,
+              "variation": null,
+              "previousRank": 22,
+              "matchedProducts": []
+            },
+            {
               "rank": 24,
               "term": "ar condicionado portatil",
               "interest": 6,
               "variation": null,
-              "previousRank": 25,
+              "previousRank": 24,
               "matchedProducts": [
                 {
                   "code": "68.47.010.000",
@@ -3866,18 +3837,30 @@
             },
             {
               "rank": 25,
-              "term": "ar condicionado janela",
+              "term": "lixadeira",
               "interest": 6,
               "variation": null,
               "isNew": true,
               "matchedProducts": [
                 {
-                  "code": "65.10.003.009",
-                  "name": "Conjunto saca conexões de ar-condicionado automotivo VONDER"
+                  "code": "93.09.350.035",
+                  "name": "Adaptador 1 para Lixadeira Roto-Orbital LRV 350B VONDER"
                 },
                 {
-                  "code": "65.10.134.000",
-                  "name": "Manifold para ar-condicionado automotivo, VONDER"
+                  "code": "93.09.350.036",
+                  "name": "Adaptador 2 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "93.09.350.041",
+                  "name": "Adaptador 3 para Lixadeira Roto-Orbital LRV 350B VONDER"
+                },
+                {
+                  "code": "68.97.160.090",
+                  "name": "Adaptador da lixadeira para Aspirador APV 1600, VONDER"
+                },
+                {
+                  "code": "62.99.550.034",
+                  "name": "Base 5\" para lixadeira roto-orbital, VONDER"
                 }
               ]
             }
@@ -3889,8 +3872,8 @@
       "label": "Yard & Patio",
       "periods": {
         "7d": {
-          "collectedAt": "2026-12-02T06:18:10Z",
-          "previousCollectedAt": "2026-11-30T06:18:52Z",
+          "collectedAt": "2026-12-03T06:22:48Z",
+          "previousCollectedAt": "2026-12-02T06:18:10Z",
           "terms": [
             {
               "rank": 1,
@@ -3941,7 +3924,7 @@
             {
               "rank": 3,
               "term": "cadeira de praia",
-              "interest": 56,
+              "interest": 53,
               "variation": null,
               "previousRank": 3,
               "matchedProducts": [
@@ -3958,7 +3941,7 @@
             {
               "rank": 4,
               "term": "rocadeira",
-              "interest": 31,
+              "interest": 30,
               "variation": null,
               "previousRank": 4,
               "matchedProducts": [
@@ -3987,25 +3970,25 @@
             {
               "rank": 5,
               "term": "deck",
-              "interest": 31,
+              "interest": 26,
               "variation": null,
               "previousRank": 5,
               "matchedProducts": []
             },
             {
               "rank": 6,
-              "term": "guarda sol",
+              "term": "mor",
               "interest": 25,
               "variation": null,
-              "previousRank": 6,
+              "previousRank": 8,
               "matchedProducts": []
             },
             {
               "rank": 7,
               "term": "cortador de grama",
-              "interest": 25,
+              "interest": 24,
               "variation": null,
-              "previousRank": 8,
+              "previousRank": 7,
               "matchedProducts": [
                 {
                   "code": "68.99.175.000",
@@ -4031,18 +4014,26 @@
             },
             {
               "rank": 8,
-              "term": "mor",
-              "interest": 25,
+              "term": "guarda sol",
+              "interest": 23,
               "variation": null,
-              "previousRank": 7,
+              "previousRank": 6,
               "matchedProducts": []
             },
             {
               "rank": 9,
-              "term": "roçadeira stihl",
+              "term": "gazebo",
               "interest": 20,
               "variation": null,
               "previousRank": 10,
+              "matchedProducts": []
+            },
+            {
+              "rank": 10,
+              "term": "roçadeira stihl",
+              "interest": 19,
+              "variation": null,
+              "previousRank": 9,
               "matchedProducts": [
                 {
                   "code": "68.05.427.105",
@@ -4067,14 +4058,6 @@
               ]
             },
             {
-              "rank": 10,
-              "term": "gazebo",
-              "interest": 20,
-              "variation": null,
-              "previousRank": 9,
-              "matchedProducts": []
-            },
-            {
               "rank": 11,
               "term": "tenda",
               "interest": 18,
@@ -4085,7 +4068,7 @@
             {
               "rank": 12,
               "term": "patio",
-              "interest": 18,
+              "interest": 16,
               "variation": null,
               "previousRank": 12,
               "matchedProducts": []
@@ -4093,17 +4076,46 @@
             {
               "rank": 13,
               "term": "table",
-              "interest": 16,
+              "interest": 14,
               "variation": null,
-              "previousRank": 14,
+              "previousRank": 13,
               "matchedProducts": []
             },
             {
               "rank": 14,
-              "term": "cadeira mor",
+              "term": "vassoura",
               "interest": 14,
               "variation": null,
-              "previousRank": 13,
+              "isNew": true,
+              "matchedProducts": [
+                {
+                  "code": "31.29.047.504",
+                  "name": "Vassoura metálica para grama, 18 arame, regulável, preta, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.047.404",
+                  "name": "Vassoura metálica para grama, 18 arames, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.040.404",
+                  "name": "Vassoura metálica para grama, 18 palhetas, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.040.504",
+                  "name": "Vassoura metálica para grama, 18 palhetas, regulável, vermelha, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.020.300",
+                  "name": "Vassoura metálica para grama, 22 arames, amarela, com cabo, VD 203, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 15,
+              "term": "cadeira mor",
+              "interest": 13,
+              "variation": null,
+              "previousRank": 14,
               "matchedProducts": [
                 {
                   "code": "35.40.170.000",
@@ -4116,17 +4128,17 @@
               ]
             },
             {
-              "rank": 15,
+              "rank": 16,
               "term": "swing",
-              "interest": 14,
+              "interest": 13,
               "variation": null,
               "previousRank": 15,
               "matchedProducts": []
             },
             {
-              "rank": 16,
+              "rank": 17,
               "term": "aparador de grama",
-              "interest": 12,
+              "interest": 11,
               "variation": null,
               "previousRank": 16,
               "matchedProducts": [
@@ -4153,7 +4165,7 @@
               ]
             },
             {
-              "rank": 17,
+              "rank": 18,
               "term": "ombrelone",
               "interest": 11,
               "variation": null,
@@ -4161,15 +4173,15 @@
               "matchedProducts": []
             },
             {
-              "rank": 18,
+              "rank": 19,
               "term": "espreguiçadeira",
-              "interest": 10,
+              "interest": 9,
               "variation": null,
               "previousRank": 18,
               "matchedProducts": []
             },
             {
-              "rank": 19,
+              "rank": 20,
               "term": "roçadeira a gasolina",
               "interest": 9,
               "variation": null,
@@ -4198,19 +4210,19 @@
               ]
             },
             {
-              "rank": 20,
+              "rank": 21,
               "term": "umbrella",
-              "interest": 9,
-              "variation": "+50%",
-              "previousRank": 21,
+              "interest": 8,
+              "variation": null,
+              "previousRank": 20,
               "matchedProducts": []
             },
             {
-              "rank": 21,
+              "rank": 22,
               "term": "cadeira praia mor",
               "interest": 8,
               "variation": null,
-              "previousRank": 22,
+              "previousRank": 21,
               "matchedProducts": [
                 {
                   "code": "35.40.170.000",
@@ -4223,19 +4235,11 @@
               ]
             },
             {
-              "rank": 22,
-              "term": "poço",
-              "interest": 8,
-              "variation": null,
-              "previousRank": 23,
-              "matchedProducts": []
-            },
-            {
               "rank": 23,
               "term": "maquina cortar grama",
               "interest": 8,
               "variation": null,
-              "previousRank": 24,
+              "previousRank": 23,
               "matchedProducts": [
                 {
                   "code": "68.99.021.184",
@@ -4261,34 +4265,25 @@
             },
             {
               "rank": 24,
-              "term": "guarda sol praia",
+              "term": "poço",
               "interest": 8,
               "variation": null,
-              "previousRank": 20,
+              "previousRank": 22,
               "matchedProducts": []
             },
             {
               "rank": 25,
-              "term": "cadeira de praia mor",
-              "interest": 7,
+              "term": "guarda sol praia",
+              "interest": 8,
               "variation": null,
-              "isNew": true,
-              "matchedProducts": [
-                {
-                  "code": "35.40.170.000",
-                  "name": "Cadeira plástica dobrável, branca VONDER"
-                },
-                {
-                  "code": "35.40.170.170",
-                  "name": "Cadeira plástica dobrável, preta VONDER"
-                }
-              ]
+              "previousRank": 24,
+              "matchedProducts": []
             }
           ]
         },
         "30d": {
-          "collectedAt": "2026-12-02T06:18:17Z",
-          "previousCollectedAt": "2026-12-01T06:19:27Z",
+          "collectedAt": "2026-12-03T06:22:54Z",
+          "previousCollectedAt": "2026-12-02T06:18:17Z",
           "terms": [
             {
               "rank": 1,
@@ -4322,8 +4317,8 @@
             {
               "rank": 2,
               "term": "cadeira praia",
-              "interest": 55,
-              "variation": "+70%",
+              "interest": 53,
+              "variation": "+60%",
               "previousRank": 2,
               "matchedProducts": [
                 {
@@ -4339,8 +4334,8 @@
             {
               "rank": 3,
               "term": "cadeira de praia",
-              "interest": 48,
-              "variation": null,
+              "interest": 47,
+              "variation": "+60%",
               "previousRank": 3,
               "matchedProducts": [
                 {
@@ -4356,15 +4351,23 @@
             {
               "rank": 4,
               "term": "deck",
-              "interest": 30,
+              "interest": 31,
               "variation": null,
               "previousRank": 4,
               "matchedProducts": []
             },
             {
               "rank": 5,
+              "term": "stihl",
+              "interest": 29,
+              "variation": null,
+              "isNew": true,
+              "matchedProducts": []
+            },
+            {
+              "rank": 6,
               "term": "rocadeira",
-              "interest": 30,
+              "interest": 29,
               "variation": null,
               "previousRank": 5,
               "matchedProducts": [
@@ -4391,7 +4394,7 @@
               ]
             },
             {
-              "rank": 6,
+              "rank": 7,
               "term": "guarda sol",
               "interest": 25,
               "variation": null,
@@ -4399,7 +4402,7 @@
               "matchedProducts": []
             },
             {
-              "rank": 7,
+              "rank": 8,
               "term": "cortador de grama",
               "interest": 22,
               "variation": null,
@@ -4428,25 +4431,17 @@
               ]
             },
             {
-              "rank": 8,
+              "rank": 9,
               "term": "mor",
-              "interest": 21,
+              "interest": 20,
               "variation": "+80%",
               "previousRank": 8,
               "matchedProducts": []
             },
             {
-              "rank": 9,
-              "term": "gazebo",
-              "interest": 20,
-              "variation": null,
-              "previousRank": 9,
-              "matchedProducts": []
-            },
-            {
               "rank": 10,
               "term": "roçadeira stihl",
-              "interest": 20,
+              "interest": 19,
               "variation": null,
               "previousRank": 10,
               "matchedProducts": [
@@ -4474,6 +4469,14 @@
             },
             {
               "rank": 11,
+              "term": "gazebo",
+              "interest": 19,
+              "variation": null,
+              "previousRank": 9,
+              "matchedProducts": []
+            },
+            {
+              "rank": 12,
               "term": "tenda",
               "interest": 19,
               "variation": null,
@@ -4481,7 +4484,15 @@
               "matchedProducts": []
             },
             {
-              "rank": 12,
+              "rank": 13,
+              "term": "swing",
+              "interest": 17,
+              "variation": null,
+              "previousRank": 13,
+              "matchedProducts": []
+            },
+            {
+              "rank": 14,
               "term": "patio",
               "interest": 17,
               "variation": null,
@@ -4489,25 +4500,25 @@
               "matchedProducts": []
             },
             {
-              "rank": 13,
-              "term": "swing",
-              "interest": 16,
-              "variation": null,
-              "previousRank": 13,
-              "matchedProducts": []
-            },
-            {
-              "rank": 14,
+              "rank": 15,
               "term": "table",
-              "interest": 13,
+              "interest": 12,
               "variation": null,
               "previousRank": 14,
               "matchedProducts": []
             },
             {
-              "rank": 15,
+              "rank": 16,
+              "term": "ombrelone",
+              "interest": 11,
+              "variation": null,
+              "previousRank": 17,
+              "matchedProducts": []
+            },
+            {
+              "rank": 17,
               "term": "aparador de grama",
-              "interest": 12,
+              "interest": 11,
               "variation": null,
               "previousRank": 15,
               "matchedProducts": [
@@ -4534,11 +4545,11 @@
               ]
             },
             {
-              "rank": 16,
+              "rank": 18,
               "term": "cadeira mor",
               "interest": 11,
-              "variation": "+90%",
-              "previousRank": 17,
+              "variation": "+80%",
+              "previousRank": 16,
               "matchedProducts": [
                 {
                   "code": "35.40.170.000",
@@ -4551,15 +4562,7 @@
               ]
             },
             {
-              "rank": 17,
-              "term": "ombrelone",
-              "interest": 11,
-              "variation": null,
-              "previousRank": 16,
-              "matchedProducts": []
-            },
-            {
-              "rank": 18,
+              "rank": 19,
               "term": "espreguiçadeira",
               "interest": 10,
               "variation": null,
@@ -4567,16 +4570,8 @@
               "matchedProducts": []
             },
             {
-              "rank": 19,
-              "term": "poço",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 20,
-              "matchedProducts": []
-            },
-            {
               "rank": 20,
-              "term": "guarda sol praia",
+              "term": "poço",
               "interest": 9,
               "variation": null,
               "previousRank": 19,
@@ -4584,6 +4579,14 @@
             },
             {
               "rank": 21,
+              "term": "guarda sol praia",
+              "interest": 9,
+              "variation": null,
+              "previousRank": 20,
+              "matchedProducts": []
+            },
+            {
+              "rank": 22,
               "term": "roçadeira a gasolina",
               "interest": 9,
               "variation": null,
@@ -4612,7 +4615,7 @@
               ]
             },
             {
-              "rank": 22,
+              "rank": 23,
               "term": "roçadeira toyama",
               "interest": 7,
               "variation": null,
@@ -4641,19 +4644,11 @@
               ]
             },
             {
-              "rank": 23,
-              "term": "tenda praia",
-              "interest": 7,
-              "variation": null,
-              "previousRank": 24,
-              "matchedProducts": []
-            },
-            {
               "rank": 24,
-              "term": "tenda 3x3",
+              "term": "sabo",
               "interest": 6,
               "variation": null,
-              "previousRank": 23,
+              "isNew": true,
               "matchedProducts": []
             },
             {
@@ -4688,8 +4683,8 @@
           ]
         },
         "90d": {
-          "collectedAt": "2026-12-02T06:18:23Z",
-          "previousCollectedAt": "2026-12-01T06:19:34Z",
+          "collectedAt": "2026-12-03T06:23:01Z",
+          "previousCollectedAt": "2026-12-02T06:18:23Z",
           "terms": [
             {
               "rank": 1,
@@ -4723,7 +4718,7 @@
             {
               "rank": 2,
               "term": "cadeira praia",
-              "interest": 45,
+              "interest": 46,
               "variation": null,
               "previousRank": 2,
               "matchedProducts": [
@@ -4740,7 +4735,7 @@
             {
               "rank": 3,
               "term": "cadeira de praia",
-              "interest": 37,
+              "interest": 38,
               "variation": null,
               "previousRank": 3,
               "matchedProducts": [
@@ -4757,7 +4752,7 @@
             {
               "rank": 4,
               "term": "deck",
-              "interest": 36,
+              "interest": 37,
               "variation": null,
               "previousRank": 4,
               "matchedProducts": []
@@ -4796,7 +4791,7 @@
               "term": "cortador de grama",
               "interest": 19,
               "variation": null,
-              "previousRank": 8,
+              "previousRank": 6,
               "matchedProducts": [
                 {
                   "code": "68.99.175.000",
@@ -4822,18 +4817,10 @@
             },
             {
               "rank": 7,
-              "term": "patio",
-              "interest": 19,
-              "variation": null,
-              "previousRank": 7,
-              "matchedProducts": []
-            },
-            {
-              "rank": 8,
               "term": "roçadeira stihl",
               "interest": 19,
               "variation": null,
-              "previousRank": 6,
+              "previousRank": 8,
               "matchedProducts": [
                 {
                   "code": "68.05.427.105",
@@ -4858,10 +4845,18 @@
               ]
             },
             {
+              "rank": 8,
+              "term": "patio",
+              "interest": 19,
+              "variation": null,
+              "previousRank": 7,
+              "matchedProducts": []
+            },
+            {
               "rank": 9,
               "term": "guarda sol",
               "interest": 19,
-              "variation": "+90%",
+              "variation": "+80%",
               "previousRank": 9,
               "matchedProducts": []
             },
@@ -4875,14 +4870,43 @@
             },
             {
               "rank": 11,
+              "term": "vassoura",
+              "interest": 18,
+              "variation": null,
+              "isNew": true,
+              "matchedProducts": [
+                {
+                  "code": "31.29.047.504",
+                  "name": "Vassoura metálica para grama, 18 arame, regulável, preta, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.047.404",
+                  "name": "Vassoura metálica para grama, 18 arames, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.040.404",
+                  "name": "Vassoura metálica para grama, 18 palhetas, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.040.504",
+                  "name": "Vassoura metálica para grama, 18 palhetas, regulável, vermelha, com cabo, NOVE54"
+                },
+                {
+                  "code": "31.29.020.300",
+                  "name": "Vassoura metálica para grama, 22 arames, amarela, com cabo, VD 203, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 12,
               "term": "tenda",
-              "interest": 16,
+              "interest": 17,
               "variation": null,
               "previousRank": 11,
               "matchedProducts": []
             },
             {
-              "rank": 12,
+              "rank": 13,
               "term": "gazebo",
               "interest": 16,
               "variation": null,
@@ -4890,7 +4914,7 @@
               "matchedProducts": []
             },
             {
-              "rank": 13,
+              "rank": 14,
               "term": "table",
               "interest": 12,
               "variation": null,
@@ -4898,11 +4922,19 @@
               "matchedProducts": []
             },
             {
-              "rank": 14,
+              "rank": 15,
+              "term": "ombrelone",
+              "interest": 10,
+              "variation": null,
+              "previousRank": 15,
+              "matchedProducts": []
+            },
+            {
+              "rank": 16,
               "term": "aparador de grama",
               "interest": 10,
               "variation": null,
-              "previousRank": 16,
+              "previousRank": 14,
               "matchedProducts": [
                 {
                   "code": "68.17.100.110",
@@ -4927,23 +4959,15 @@
               ]
             },
             {
-              "rank": 15,
-              "term": "ombrelone",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 14,
-              "matchedProducts": []
-            },
-            {
-              "rank": 16,
+              "rank": 17,
               "term": "grass",
               "interest": 10,
               "variation": null,
-              "previousRank": 15,
+              "previousRank": 16,
               "matchedProducts": []
             },
             {
-              "rank": 17,
+              "rank": 18,
               "term": "decks",
               "interest": 10,
               "variation": null,
@@ -4951,7 +4975,7 @@
               "matchedProducts": []
             },
             {
-              "rank": 18,
+              "rank": 19,
               "term": "poço",
               "interest": 9,
               "variation": null,
@@ -4959,7 +4983,7 @@
               "matchedProducts": []
             },
             {
-              "rank": 19,
+              "rank": 20,
               "term": "espreguiçadeira",
               "interest": 9,
               "variation": null,
@@ -4967,7 +4991,7 @@
               "matchedProducts": []
             },
             {
-              "rank": 20,
+              "rank": 21,
               "term": "cadeira mor",
               "interest": 8,
               "variation": "+100%",
@@ -4984,7 +5008,7 @@
               ]
             },
             {
-              "rank": 21,
+              "rank": 22,
               "term": "roçadeira a gasolina",
               "interest": 8,
               "variation": null,
@@ -5013,19 +5037,11 @@
               ]
             },
             {
-              "rank": 22,
+              "rank": 23,
               "term": "sabo",
               "interest": 7,
               "variation": null,
               "previousRank": 22,
-              "matchedProducts": []
-            },
-            {
-              "rank": 23,
-              "term": "guarda sol praia",
-              "interest": 7,
-              "variation": "+130%",
-              "previousRank": 23,
               "matchedProducts": []
             },
             {
@@ -5059,17 +5075,17 @@
             },
             {
               "rank": 25,
-              "term": "tenda 3x3",
-              "interest": 6,
-              "variation": null,
-              "previousRank": 25,
+              "term": "guarda sol praia",
+              "interest": 7,
+              "variation": "+120%",
+              "previousRank": 23,
               "matchedProducts": []
             }
           ]
         },
         "12m": {
-          "collectedAt": "2026-12-02T06:18:30Z",
-          "previousCollectedAt": "2026-12-01T06:19:50Z",
+          "collectedAt": "2026-12-03T06:23:08Z",
+          "previousCollectedAt": "2026-12-02T06:18:30Z",
           "terms": [
             {
               "rank": 1,
@@ -5103,9 +5119,9 @@
             {
               "rank": 2,
               "term": "cadeira praia",
-              "interest": 37,
+              "interest": 38,
               "variation": null,
-              "previousRank": 3,
+              "previousRank": 2,
               "matchedProducts": [
                 {
                   "code": "35.40.170.000",
@@ -5119,16 +5135,8 @@
             },
             {
               "rank": 3,
-              "term": "deck",
-              "interest": 35,
-              "variation": null,
-              "previousRank": 5,
-              "matchedProducts": []
-            },
-            {
-              "rank": 4,
               "term": "cadeira de praia",
-              "interest": 35,
+              "interest": 34,
               "variation": null,
               "previousRank": 4,
               "matchedProducts": [
@@ -5143,11 +5151,19 @@
               ]
             },
             {
+              "rank": 4,
+              "term": "deck",
+              "interest": 33,
+              "variation": null,
+              "previousRank": 3,
+              "matchedProducts": []
+            },
+            {
               "rank": 5,
               "term": "stihl",
               "interest": 32,
               "variation": null,
-              "isNew": true,
+              "previousRank": 5,
               "matchedProducts": []
             },
             {
@@ -5210,16 +5226,8 @@
             },
             {
               "rank": 8,
-              "term": "guarda sol",
-              "interest": 18,
-              "variation": null,
-              "previousRank": 8,
-              "matchedProducts": []
-            },
-            {
-              "rank": 9,
               "term": "cortador de grama",
-              "interest": 18,
+              "interest": 19,
               "variation": null,
               "previousRank": 9,
               "matchedProducts": [
@@ -5246,31 +5254,31 @@
               ]
             },
             {
+              "rank": 9,
+              "term": "guarda sol",
+              "interest": 18,
+              "variation": null,
+              "previousRank": 8,
+              "matchedProducts": []
+            },
+            {
               "rank": 10,
-              "term": "swing",
-              "interest": 17,
+              "term": "patio",
+              "interest": 16,
               "variation": null,
               "previousRank": 11,
               "matchedProducts": []
             },
             {
               "rank": 11,
-              "term": "patio",
-              "interest": 17,
+              "term": "swing",
+              "interest": 16,
               "variation": null,
               "previousRank": 10,
               "matchedProducts": []
             },
             {
               "rank": 12,
-              "term": "tenda",
-              "interest": 15,
-              "variation": null,
-              "previousRank": 12,
-              "matchedProducts": []
-            },
-            {
-              "rank": 13,
               "term": "gazebo",
               "interest": 14,
               "variation": null,
@@ -5278,9 +5286,17 @@
               "matchedProducts": []
             },
             {
+              "rank": 13,
+              "term": "tenda",
+              "interest": 14,
+              "variation": null,
+              "previousRank": 12,
+              "matchedProducts": []
+            },
+            {
               "rank": 14,
               "term": "table",
-              "interest": 11,
+              "interest": 12,
               "variation": null,
               "previousRank": 14,
               "matchedProducts": []
@@ -5296,9 +5312,9 @@
             {
               "rank": 16,
               "term": "aparador de grama",
-              "interest": 9,
+              "interest": 8,
               "variation": null,
-              "previousRank": 17,
+              "previousRank": 16,
               "matchedProducts": [
                 {
                   "code": "68.17.100.110",
@@ -5327,7 +5343,7 @@
               "term": "ombrelone",
               "interest": 8,
               "variation": null,
-              "previousRank": 16,
+              "previousRank": 17,
               "matchedProducts": []
             },
             {
@@ -5363,24 +5379,16 @@
               "rank": 19,
               "term": "poço",
               "interest": 7,
-              "variation": null,
-              "previousRank": 21,
-              "matchedProducts": []
-            },
-            {
-              "rank": 20,
-              "term": "espreguiçadeira",
-              "interest": 7,
-              "variation": null,
+              "variation": "+40%",
               "previousRank": 19,
               "matchedProducts": []
             },
             {
-              "rank": 21,
+              "rank": 20,
               "term": "roçadeira toyama",
-              "interest": 6,
+              "interest": 7,
               "variation": null,
-              "previousRank": 20,
+              "previousRank": 21,
               "matchedProducts": [
                 {
                   "code": "68.05.427.105",
@@ -5405,11 +5413,27 @@
               ]
             },
             {
+              "rank": 21,
+              "term": "espreguiçadeira",
+              "interest": 7,
+              "variation": null,
+              "previousRank": 20,
+              "matchedProducts": []
+            },
+            {
               "rank": 22,
-              "term": "cadeira mor",
+              "term": "sabo",
               "interest": 6,
               "variation": null,
               "previousRank": 24,
+              "matchedProducts": []
+            },
+            {
+              "rank": 23,
+              "term": "cadeira mor",
+              "interest": 6,
+              "variation": null,
+              "previousRank": 22,
               "matchedProducts": [
                 {
                   "code": "35.40.170.000",
@@ -5422,11 +5446,19 @@
               ]
             },
             {
-              "rank": 23,
+              "rank": 24,
+              "term": "guarda sol praia",
+              "interest": 6,
+              "variation": null,
+              "previousRank": 25,
+              "matchedProducts": []
+            },
+            {
+              "rank": 25,
               "term": "máquina de cortar grama",
               "interest": 6,
               "variation": null,
-              "isNew": true,
+              "previousRank": 23,
               "matchedProducts": [
                 {
                   "code": "68.99.021.184",
@@ -5449,22 +5481,6 @@
                   "name": "Lâmina/faca para máquina de cortar grama, 22\", MGV 226T, VONDER"
                 }
               ]
-            },
-            {
-              "rank": 24,
-              "term": "sabo",
-              "interest": 6,
-              "variation": null,
-              "previousRank": 23,
-              "matchedProducts": []
-            },
-            {
-              "rank": 25,
-              "term": "guarda sol praia",
-              "interest": 6,
-              "variation": null,
-              "previousRank": 25,
-              "matchedProducts": []
             }
           ]
         }
@@ -10671,8 +10687,8 @@
           ]
         },
         "30d": {
-          "collectedAt": "2026-12-02T06:16:48Z",
-          "previousCollectedAt": "2026-12-01T06:17:10Z",
+          "collectedAt": "2026-12-03T06:20:26Z",
+          "previousCollectedAt": "2026-12-02T06:16:48Z",
           "terms": [
             {
               "rank": 1,
@@ -10706,7 +10722,7 @@
             {
               "rank": 2,
               "term": "mangueira",
-              "interest": 49,
+              "interest": 51,
               "variation": null,
               "previousRank": 2,
               "matchedProducts": [
@@ -10735,7 +10751,7 @@
             {
               "rank": 3,
               "term": "gerador",
-              "interest": 43,
+              "interest": 45,
               "variation": null,
               "previousRank": 3,
               "matchedProducts": []
@@ -10743,7 +10759,7 @@
             {
               "rank": 4,
               "term": "valvula",
-              "interest": 39,
+              "interest": 41,
               "variation": null,
               "previousRank": 4,
               "matchedProducts": [
@@ -10772,7 +10788,7 @@
             {
               "rank": 5,
               "term": "máquina",
-              "interest": 28,
+              "interest": 27,
               "variation": null,
               "previousRank": 5,
               "matchedProducts": [
@@ -10800,37 +10816,8 @@
             },
             {
               "rank": 6,
-              "term": "pressão",
-              "interest": 26,
-              "variation": null,
-              "previousRank": 6,
-              "matchedProducts": [
-                {
-                  "code": "36.62.001.100",
-                  "name": "Alicate de pressão, 10\", mordente curvo longo, VONDER PLUS"
-                },
-                {
-                  "code": "36.62.000.700",
-                  "name": "Alicate de pressão, 10\", mordente curvo, NOVE54"
-                },
-                {
-                  "code": "36.62.110.000",
-                  "name": "Alicate de pressão, 10\", mordente curvo, VONDER PLUS"
-                },
-                {
-                  "code": "36.62.000.110",
-                  "name": "Alicate de pressão, 10\", mordente triangular, VONDER PLUS"
-                },
-                {
-                  "code": "36.62.700.600",
-                  "name": "Alicate de pressão, 10\", tipo \"U\", VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 7,
               "term": "rolamento",
-              "interest": 26,
+              "interest": 25,
               "variation": null,
               "previousRank": 7,
               "matchedProducts": [
@@ -10853,6 +10840,35 @@
                 {
                   "code": "53.14.100.018",
                   "name": "Fresa com dentes de metal duro, quebra-canto com rolamento, 18,0 mm VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "term": "pressão",
+              "interest": 25,
+              "variation": null,
+              "previousRank": 6,
+              "matchedProducts": [
+                {
+                  "code": "36.62.001.100",
+                  "name": "Alicate de pressão, 10\", mordente curvo longo, VONDER PLUS"
+                },
+                {
+                  "code": "36.62.000.700",
+                  "name": "Alicate de pressão, 10\", mordente curvo, NOVE54"
+                },
+                {
+                  "code": "36.62.110.000",
+                  "name": "Alicate de pressão, 10\", mordente curvo, VONDER PLUS"
+                },
+                {
+                  "code": "36.62.000.110",
+                  "name": "Alicate de pressão, 10\", mordente triangular, VONDER PLUS"
+                },
+                {
+                  "code": "36.62.700.600",
+                  "name": "Alicate de pressão, 10\", tipo \"U\", VONDER"
                 }
               ]
             },
@@ -10888,7 +10904,7 @@
             {
               "rank": 9,
               "term": "maquina",
-              "interest": 14,
+              "interest": 15,
               "variation": null,
               "previousRank": 9,
               "matchedProducts": [
@@ -10917,7 +10933,7 @@
             {
               "rank": 10,
               "term": "caixa de direção",
-              "interest": 13,
+              "interest": 14,
               "variation": null,
               "previousRank": 10,
               "matchedProducts": [
@@ -10974,10 +10990,18 @@
             },
             {
               "rank": 12,
-              "term": "polia",
+              "term": "gru",
               "interest": 10,
               "variation": null,
               "previousRank": 13,
+              "matchedProducts": []
+            },
+            {
+              "rank": 13,
+              "term": "polia",
+              "interest": 10,
+              "variation": null,
+              "previousRank": 12,
               "matchedProducts": [
                 {
                   "code": "36.51.210.000",
@@ -11002,18 +11026,10 @@
               ]
             },
             {
-              "rank": 13,
-              "term": "gru",
-              "interest": 10,
-              "variation": null,
-              "previousRank": 12,
-              "matchedProducts": []
-            },
-            {
               "rank": 14,
               "term": "s25",
               "interest": 9,
-              "variation": null,
+              "variation": "+40%",
               "previousRank": 14,
               "matchedProducts": []
             },
@@ -11028,16 +11044,24 @@
             {
               "rank": 16,
               "term": "gerador de energia",
-              "interest": 7,
-              "variation": "+90%",
+              "interest": 8,
+              "variation": "+100%",
               "previousRank": 16,
               "matchedProducts": []
             },
             {
               "rank": 17,
+              "term": "engrenagem",
+              "interest": 7,
+              "variation": null,
+              "previousRank": 18,
+              "matchedProducts": []
+            },
+            {
+              "rank": 18,
               "term": "filtro de barro",
               "interest": 7,
-              "variation": "+50%",
+              "variation": "+40%",
               "previousRank": 17,
               "matchedProducts": [
                 {
@@ -11061,14 +11085,6 @@
                   "name": "Filtro HEPA para Aspirador APV 1350 TURBO VONDER"
                 }
               ]
-            },
-            {
-              "rank": 18,
-              "term": "engrenagem",
-              "interest": 7,
-              "variation": null,
-              "previousRank": 18,
-              "matchedProducts": []
             },
             {
               "rank": 19,
@@ -11110,7 +11126,7 @@
             {
               "rank": 21,
               "term": "bomba d'água",
-              "interest": 7,
+              "interest": 6,
               "variation": null,
               "previousRank": 21,
               "matchedProducts": [
@@ -11255,8 +11271,8 @@
           ]
         },
         "90d": {
-          "collectedAt": "2026-12-02T06:16:55Z",
-          "previousCollectedAt": "2026-12-01T06:17:17Z",
+          "collectedAt": "2026-12-03T06:20:33Z",
+          "previousCollectedAt": "2026-12-02T06:16:55Z",
           "terms": [
             {
               "rank": 1,
@@ -11290,7 +11306,7 @@
             {
               "rank": 2,
               "term": "mangueira",
-              "interest": 52,
+              "interest": 51,
               "variation": null,
               "previousRank": 2,
               "matchedProducts": [
@@ -11319,7 +11335,7 @@
             {
               "rank": 3,
               "term": "valvula",
-              "interest": 40,
+              "interest": 41,
               "variation": null,
               "previousRank": 3,
               "matchedProducts": [
@@ -11356,7 +11372,7 @@
             {
               "rank": 5,
               "term": "máquina",
-              "interest": 32,
+              "interest": 33,
               "variation": null,
               "previousRank": 5,
               "matchedProducts": [
@@ -11384,35 +11400,6 @@
             },
             {
               "rank": 6,
-              "term": "pressão",
-              "interest": 28,
-              "variation": null,
-              "previousRank": 6,
-              "matchedProducts": [
-                {
-                  "code": "36.62.001.100",
-                  "name": "Alicate de pressão, 10\", mordente curvo longo, VONDER PLUS"
-                },
-                {
-                  "code": "36.62.000.700",
-                  "name": "Alicate de pressão, 10\", mordente curvo, NOVE54"
-                },
-                {
-                  "code": "36.62.110.000",
-                  "name": "Alicate de pressão, 10\", mordente curvo, VONDER PLUS"
-                },
-                {
-                  "code": "36.62.000.110",
-                  "name": "Alicate de pressão, 10\", mordente triangular, VONDER PLUS"
-                },
-                {
-                  "code": "36.62.700.600",
-                  "name": "Alicate de pressão, 10\", tipo \"U\", VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 7,
               "term": "rolamento",
               "interest": 27,
               "variation": null,
@@ -11441,9 +11428,38 @@
               ]
             },
             {
+              "rank": 7,
+              "term": "pressão",
+              "interest": 27,
+              "variation": null,
+              "previousRank": 6,
+              "matchedProducts": [
+                {
+                  "code": "36.62.001.100",
+                  "name": "Alicate de pressão, 10\", mordente curvo longo, VONDER PLUS"
+                },
+                {
+                  "code": "36.62.000.700",
+                  "name": "Alicate de pressão, 10\", mordente curvo, NOVE54"
+                },
+                {
+                  "code": "36.62.110.000",
+                  "name": "Alicate de pressão, 10\", mordente curvo, VONDER PLUS"
+                },
+                {
+                  "code": "36.62.000.110",
+                  "name": "Alicate de pressão, 10\", mordente triangular, VONDER PLUS"
+                },
+                {
+                  "code": "36.62.700.600",
+                  "name": "Alicate de pressão, 10\", tipo \"U\", VONDER"
+                }
+              ]
+            },
+            {
               "rank": 8,
               "term": "tanque",
-              "interest": 21,
+              "interest": 20,
               "variation": null,
               "previousRank": 8,
               "matchedProducts": [
@@ -11471,47 +11487,10 @@
             },
             {
               "rank": 9,
-              "term": "retentor",
-              "interest": 15,
+              "term": "caixa de direção",
+              "interest": 16,
               "variation": null,
               "previousRank": 11,
-              "matchedProducts": []
-            },
-            {
-              "rank": 10,
-              "term": "maquina",
-              "interest": 15,
-              "variation": null,
-              "previousRank": 9,
-              "matchedProducts": [
-                {
-                  "code": "93.24.120.001",
-                  "name": "Bateria 12,0 V, íons de lítio, para máquina de assentar piso MAP 120 e MAP 125, VONDER"
-                },
-                {
-                  "code": "93.16.013.139",
-                  "name": "Bateria íons de lítio, 18 V, 5 Ah, para Máquina para Arquear Fita MAF 160 e MAF 190 VONDER"
-                },
-                {
-                  "code": "62.20.111.111",
-                  "name": "Bico leque 111, abertura de 5 cm a 10 cm, espessura 0,28 mm, para máquina Airless VONDER"
-                },
-                {
-                  "code": "62.20.011.115",
-                  "name": "Bico leque 115, abertura de 5 cm a 10 cm, espessura 0,38 mm, para máquina Airless VONDER"
-                },
-                {
-                  "code": "62.20.111.211",
-                  "name": "Bico leque 211, abertura de 10 cm a 15 cm, espessura 0,28 mm, para máquina Airless VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 11,
-              "term": "caixa de direção",
-              "interest": 15,
-              "variation": null,
-              "previousRank": 10,
               "matchedProducts": [
                 {
                   "code": "65.10.274.212",
@@ -11536,9 +11515,46 @@
               ]
             },
             {
+              "rank": 10,
+              "term": "retentor",
+              "interest": 15,
+              "variation": null,
+              "previousRank": 9,
+              "matchedProducts": []
+            },
+            {
+              "rank": 11,
+              "term": "maquina",
+              "interest": 15,
+              "variation": null,
+              "previousRank": 10,
+              "matchedProducts": [
+                {
+                  "code": "93.24.120.001",
+                  "name": "Bateria 12,0 V, íons de lítio, para máquina de assentar piso MAP 120 e MAP 125, VONDER"
+                },
+                {
+                  "code": "93.16.013.139",
+                  "name": "Bateria íons de lítio, 18 V, 5 Ah, para Máquina para Arquear Fita MAF 160 e MAF 190 VONDER"
+                },
+                {
+                  "code": "62.20.111.111",
+                  "name": "Bico leque 111, abertura de 5 cm a 10 cm, espessura 0,28 mm, para máquina Airless VONDER"
+                },
+                {
+                  "code": "62.20.011.115",
+                  "name": "Bico leque 115, abertura de 5 cm a 10 cm, espessura 0,38 mm, para máquina Airless VONDER"
+                },
+                {
+                  "code": "62.20.111.211",
+                  "name": "Bico leque 211, abertura de 10 cm a 15 cm, espessura 0,28 mm, para máquina Airless VONDER"
+                }
+              ]
+            },
+            {
               "rank": 12,
               "term": "parafuso",
-              "interest": 14,
+              "interest": 13,
               "variation": null,
               "previousRank": 12,
               "matchedProducts": [
@@ -11595,7 +11611,7 @@
             },
             {
               "rank": 14,
-              "term": "escavadeira",
+              "term": "gru",
               "interest": 10,
               "variation": null,
               "previousRank": 15,
@@ -11603,7 +11619,7 @@
             },
             {
               "rank": 15,
-              "term": "gru",
+              "term": "escavadeira",
               "interest": 10,
               "variation": null,
               "previousRank": 14,
@@ -11612,7 +11628,7 @@
             {
               "rank": 16,
               "term": "s25",
-              "interest": 9,
+              "interest": 8,
               "variation": null,
               "previousRank": 16,
               "matchedProducts": []
@@ -11622,7 +11638,7 @@
               "term": "bomba d'água",
               "interest": 7,
               "variation": null,
-              "previousRank": 18,
+              "previousRank": 17,
               "matchedProducts": [
                 {
                   "code": "36.62.100.101",
@@ -11651,7 +11667,7 @@
               "term": "betoneira",
               "interest": 7,
               "variation": null,
-              "previousRank": 17,
+              "previousRank": 18,
               "matchedProducts": []
             },
             {
@@ -11659,7 +11675,7 @@
               "term": "flange",
               "interest": 6,
               "variation": null,
-              "previousRank": 20,
+              "previousRank": 19,
               "matchedProducts": [
                 {
                   "code": "35.99.000.053",
@@ -11685,39 +11701,10 @@
             },
             {
               "rank": 20,
-              "term": "filtro de barro",
-              "interest": 6,
-              "variation": null,
-              "previousRank": 21,
-              "matchedProducts": [
-                {
-                  "code": "65.10.000.009",
-                  "name": "Alicate para filtro de combustível, VONDER"
-                },
-                {
-                  "code": "35.73.004.100",
-                  "name": "Chave de correia para filtro de óleo, NOVE54"
-                },
-                {
-                  "code": "35.73.115.900",
-                  "name": "Chave de correia para filtro de óleo, VONDER"
-                },
-                {
-                  "code": "68.97.120.003",
-                  "name": "Filtro HEPA para Aspirador APV 1200, VONDER"
-                },
-                {
-                  "code": "68.97.135.003",
-                  "name": "Filtro HEPA para Aspirador APV 1350 TURBO VONDER"
-                }
-              ]
-            },
-            {
-              "rank": 21,
               "term": "torno",
               "interest": 6,
               "variation": null,
-              "previousRank": 19,
+              "previousRank": 21,
               "matchedProducts": [
                 {
                   "code": "36.94.000.060",
@@ -11738,6 +11725,35 @@
                 {
                   "code": "30.94.030.000",
                   "name": "Torno de bancada fixo, n° 3, em ferro fundido nodular, VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 21,
+              "term": "filtro de barro",
+              "interest": 6,
+              "variation": null,
+              "previousRank": 20,
+              "matchedProducts": [
+                {
+                  "code": "65.10.000.009",
+                  "name": "Alicate para filtro de combustível, VONDER"
+                },
+                {
+                  "code": "35.73.004.100",
+                  "name": "Chave de correia para filtro de óleo, NOVE54"
+                },
+                {
+                  "code": "35.73.115.900",
+                  "name": "Chave de correia para filtro de óleo, VONDER"
+                },
+                {
+                  "code": "68.97.120.003",
+                  "name": "Filtro HEPA para Aspirador APV 1200, VONDER"
+                },
+                {
+                  "code": "68.97.135.003",
+                  "name": "Filtro HEPA para Aspirador APV 1350 TURBO VONDER"
                 }
               ]
             },
@@ -11773,32 +11789,32 @@
             {
               "rank": 23,
               "term": "retroescavadeira",
-              "interest": 6,
+              "interest": 5,
+              "variation": null,
+              "previousRank": 23,
+              "matchedProducts": []
+            },
+            {
+              "rank": 24,
+              "term": "virabrequim",
+              "interest": 5,
               "variation": null,
               "isNew": true,
               "matchedProducts": []
             },
             {
-              "rank": 24,
+              "rank": 25,
               "term": "gerador de energia",
               "interest": 5,
-              "variation": "+80%",
-              "previousRank": 25,
-              "matchedProducts": []
-            },
-            {
-              "rank": 25,
-              "term": "maquininha",
-              "interest": 5,
-              "variation": null,
+              "variation": "+90%",
               "previousRank": 24,
               "matchedProducts": []
             }
           ]
         },
         "12m": {
-          "collectedAt": "2026-12-02T06:17:01Z",
-          "previousCollectedAt": "2026-12-01T06:17:23Z",
+          "collectedAt": "2026-12-03T06:20:40Z",
+          "previousCollectedAt": "2026-12-02T06:17:01Z",
           "terms": [
             {
               "rank": 1,
@@ -11832,7 +11848,7 @@
             {
               "rank": 2,
               "term": "mangueira",
-              "interest": 52,
+              "interest": 51,
               "variation": null,
               "previousRank": 2,
               "matchedProducts": [
@@ -11860,16 +11876,8 @@
             },
             {
               "rank": 3,
-              "term": "gerador",
-              "interest": 36,
-              "variation": null,
-              "previousRank": 3,
-              "matchedProducts": []
-            },
-            {
-              "rank": 4,
               "term": "máquina",
-              "interest": 36,
+              "interest": 35,
               "variation": null,
               "previousRank": 4,
               "matchedProducts": [
@@ -11894,6 +11902,14 @@
                   "name": "Bico leque 211, abertura de 10 cm a 15 cm, espessura 0,28 mm, para máquina Airless VONDER"
                 }
               ]
+            },
+            {
+              "rank": 4,
+              "term": "gerador",
+              "interest": 35,
+              "variation": null,
+              "previousRank": 3,
+              "matchedProducts": []
             },
             {
               "rank": 5,
@@ -12002,7 +12018,7 @@
             {
               "rank": 9,
               "term": "caixa de direção",
-              "interest": 15,
+              "interest": 16,
               "variation": null,
               "previousRank": 9,
               "matchedProducts": [
@@ -12060,7 +12076,7 @@
             {
               "rank": 11,
               "term": "parafuso",
-              "interest": 14,
+              "interest": 13,
               "variation": null,
               "previousRank": 11,
               "matchedProducts": [
@@ -12089,7 +12105,7 @@
             {
               "rank": 12,
               "term": "polia",
-              "interest": 12,
+              "interest": 11,
               "variation": null,
               "previousRank": 12,
               "matchedProducts": [
@@ -12125,18 +12141,18 @@
             },
             {
               "rank": 14,
-              "term": "gru",
-              "interest": 10,
-              "variation": "+40%",
-              "previousRank": 14,
-              "matchedProducts": []
-            },
-            {
-              "rank": 15,
               "term": "s25",
               "interest": 9,
               "variation": null,
               "previousRank": 15,
+              "matchedProducts": []
+            },
+            {
+              "rank": 15,
+              "term": "gru",
+              "interest": 9,
+              "variation": null,
+              "previousRank": 14,
               "matchedProducts": []
             },
             {
@@ -12170,26 +12186,10 @@
             },
             {
               "rank": 17,
-              "term": "engrenagem",
-              "interest": 8,
-              "variation": null,
-              "previousRank": 17,
-              "matchedProducts": []
-            },
-            {
-              "rank": 18,
-              "term": "betoneira",
+              "term": "filtro de barro",
               "interest": 8,
               "variation": null,
               "previousRank": 19,
-              "matchedProducts": []
-            },
-            {
-              "rank": 19,
-              "term": "filtro de barro",
-              "interest": 7,
-              "variation": null,
-              "previousRank": 18,
               "matchedProducts": [
                 {
                   "code": "65.10.000.009",
@@ -12214,11 +12214,27 @@
               ]
             },
             {
+              "rank": 18,
+              "term": "engrenagem",
+              "interest": 8,
+              "variation": null,
+              "previousRank": 17,
+              "matchedProducts": []
+            },
+            {
+              "rank": 19,
+              "term": "betoneira",
+              "interest": 7,
+              "variation": null,
+              "previousRank": 18,
+              "matchedProducts": []
+            },
+            {
               "rank": 20,
               "term": "retenção",
               "interest": 7,
               "variation": null,
-              "previousRank": 22,
+              "previousRank": 20,
               "matchedProducts": [
                 {
                   "code": "36.62.002.004",
@@ -12228,6 +12244,35 @@
             },
             {
               "rank": 21,
+              "term": "flange",
+              "interest": 6,
+              "variation": null,
+              "previousRank": 23,
+              "matchedProducts": [
+                {
+                  "code": "35.99.000.053",
+                  "name": "Flange adaptadora para lixadeiras e esmerilhadeira de 4.1/2\", VONDER"
+                },
+                {
+                  "code": "93.03.114.001",
+                  "name": "Flange externa para Esmerilhadeira EAV 1140 VONDER"
+                },
+                {
+                  "code": "93.03.300.001",
+                  "name": "Flange externa para Esmerilhadeira EAV 3009 VONDER"
+                },
+                {
+                  "code": "93.03.754.001",
+                  "name": "Flange externa para Esmerilhadeira EAV 754 VONDER"
+                },
+                {
+                  "code": "93.03.180.801",
+                  "name": "Flange externa para Esmerilhadeira IEAV 1808 VONDER"
+                }
+              ]
+            },
+            {
+              "rank": 22,
               "term": "torno",
               "interest": 6,
               "variation": null,
@@ -12256,48 +12301,19 @@
               ]
             },
             {
-              "rank": 22,
+              "rank": 23,
               "term": "maquininha",
               "interest": 6,
               "variation": null,
-              "previousRank": 24,
+              "previousRank": 22,
               "matchedProducts": []
-            },
-            {
-              "rank": 23,
-              "term": "flange",
-              "interest": 6,
-              "variation": null,
-              "previousRank": 20,
-              "matchedProducts": [
-                {
-                  "code": "35.99.000.053",
-                  "name": "Flange adaptadora para lixadeiras e esmerilhadeira de 4.1/2\", VONDER"
-                },
-                {
-                  "code": "93.03.114.001",
-                  "name": "Flange externa para Esmerilhadeira EAV 1140 VONDER"
-                },
-                {
-                  "code": "93.03.300.001",
-                  "name": "Flange externa para Esmerilhadeira EAV 3009 VONDER"
-                },
-                {
-                  "code": "93.03.754.001",
-                  "name": "Flange externa para Esmerilhadeira EAV 754 VONDER"
-                },
-                {
-                  "code": "93.03.180.801",
-                  "name": "Flange externa para Esmerilhadeira IEAV 1808 VONDER"
-                }
-              ]
             },
             {
               "rank": 24,
               "term": "bomba de agua",
               "interest": 6,
               "variation": null,
-              "previousRank": 23,
+              "previousRank": 24,
               "matchedProducts": [
                 {
                   "code": "36.62.100.101",
