@@ -71,9 +71,11 @@ def google_falso(pedido, timeout=0):
     if 'mybusinessaccountmanagement' in url:
         return Resposta({'accounts': [{'name': 'accounts/1'}], 'nextPageToken': 'c2'} if 'pageToken' not in consulta else {'accounts': [{'name': 'accounts/2'}]})
     if 'businessinformation' in url:
+        # como o Google: campo que não existe em Location no readMask responde HTTP 400
+        assert set(consulta['readMask'][0].split(',')) <= {'name', 'title', 'storefrontAddress', 'categories', 'phoneNumbers', 'metadata'}, 'readMask com campo desconhecido'
         if 'accounts/2' in url:
             return Resposta({'locations': [{'name': 'locations/7', 'title': 'Loja da conta 2'}]})
-        return Resposta({'locations': [{'name': 'locations/9', 'title': 'Loja', 'metadata': {'mapsUri': 'https://maps.google.com/?cid=123 '}, 'storefrontAddress': {'administrativeArea': 'sp ', 'locality': 'Campinas', 'sublocality': 'Centro', 'postalCode': '13010-000', 'addressLines': ['Rua Teste, 100', 'Sala 2']}, 'primaryCategory': {'displayName': 'Loja de ferramentas'}, 'phoneNumbers': {'primaryPhone': '(19) 3000-1000'}}], 'nextPageToken': 'f2'} if 'pageToken' not in consulta else {'locations': [{'name': 'locations/8', 'title': 'Loja B'}]})
+        return Resposta({'locations': [{'name': 'locations/9', 'title': 'Loja', 'metadata': {'mapsUri': 'https://maps.google.com/?cid=123 '}, 'storefrontAddress': {'administrativeArea': 'sp ', 'locality': 'Campinas', 'sublocality': 'Centro', 'postalCode': '13010-000', 'addressLines': ['Rua Teste, 100', 'Sala 2']}, 'categories': {'primaryCategory': {'displayName': 'Loja de ferramentas'}}, 'phoneNumbers': {'primaryPhone': '(19) 3000-1000'}}], 'nextPageToken': 'f2'} if 'pageToken' not in consulta else {'locations': [{'name': 'locations/8', 'title': 'Loja B'}]})
     if '/locations/9/' not in url:  # só a ficha 9 tem avaliações no teste
         return Resposta({'totalReviewCount': 0})
     return Resposta(paginas[consulta.get('pageToken', [''])[0]])

@@ -141,9 +141,9 @@ def listar_fichas(auth):
     Lista incompleta seria perigosa (o --completo apagaria os blocos das fichas que faltam), por isso segue todas as páginas."""
     fichas = []
     for conta in paginas('https://mybusinessaccountmanagement.googleapis.com/v1/accounts', 'accounts', auth, pageSize=20):
-        for ficha in paginas(f'https://mybusinessbusinessinformation.googleapis.com/v1/{conta["name"]}/locations', 'locations', auth, readMask='name,title,storefrontAddress,primaryCategory,phoneNumbers,metadata', pageSize=100):
+        for ficha in paginas(f'https://mybusinessbusinessinformation.googleapis.com/v1/{conta["name"]}/locations', 'locations', auth, readMask='name,title,storefrontAddress,categories,phoneNumbers,metadata', pageSize=100):
             fichas.append({'conta': conta['name'], 'id': ficha['name'].split('/')[-1], 'title': ficha.get('title', '(sem título)'), **endereco_de(ficha),
-                           'categoria': ((ficha.get('primaryCategory') or {}).get('displayName') or '').strip(), 'telefone': ((ficha.get('phoneNumbers') or {}).get('primaryPhone') or '').strip(),
+                           'categoria': (((ficha.get('categories') or {}).get('primaryCategory') or {}).get('displayName') or '').strip(), 'telefone': ((ficha.get('phoneNumbers') or {}).get('primaryPhone') or '').strip(),
                            'mapsUri': ((ficha.get('metadata') or {}).get('mapsUri') or '').strip()})
     return fichas
 
