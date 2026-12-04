@@ -47,6 +47,7 @@ export function agendaDoMomento(agora) {
     '7:0': 'backup-portalstore.yml',
     '7:30': 'limpar-artes-salvas.yml',
     '8:0': 'verificar-credenciais.yml',
+    '10:0': 'sync-google-avaliacoes.yml', // 07:00 em São Paulo; coleta incremental (só o que mudou)
     '11:40': 'reconstruir-historico.yml',
     '12:40': 'reconstruir-historico-facebook.yml'
   };

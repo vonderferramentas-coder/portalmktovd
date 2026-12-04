@@ -8,7 +8,7 @@ name: Sincronizar avaliações do Google
 #   completo=true  carga inicial / reconciliação: relê tudo e reconstrói os blocos (também detecta avaliação apagada);
 #   nenhum         incremental: só as avaliações novas ou alteradas desde a última coleta.
 # O repositório é público e o log também: o script só imprime totais, nunca nome de avaliador, texto nem ID.
-# Sem cron próprio: o disparo agendado é do Worker do Cloudflare (cloudflare-agendador.js), ainda não ligado a este workflow.
+# Sem cron próprio: o Worker do Cloudflare (cloudflare-agendador.js) dispara o modo incremental todo dia às 07:00 de São Paulo.
 
 on:
   workflow_dispatch:
