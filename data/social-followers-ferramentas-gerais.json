@@ -15267,6 +15267,14 @@
       "followers": {
         "Instagram": 200755,
         "Facebook": 49520
+      },
+      "insights": {
+        "Instagram": {
+          "follows": 282,
+          "unfollows": 49,
+          "net": 233,
+          "reach": 19009
+        }
       }
     },
     {
@@ -15284,5 +15292,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-05T03:06:43Z"
+  "updatedAt": "2026-12-05T11:41:56Z"
 }
