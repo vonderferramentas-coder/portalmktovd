@@ -2280,7 +2280,7 @@ button:disabled {
 .cfg-col { color: var(--cg-muted); font-size: 12px; font-weight: 600; }
 .cfg-sheet b { font-size: 13px; }
 .cfg-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.cfg-toggle span { display: grid; gap: 2px; font-size: 13px; }
+.cfg-toggle > span { display: grid; gap: 2px; font-size: 13px; } /* só o rótulo; o texto da dica (.cg-tip-text) não pode virar grid */
 .cfg-toggle small { color: var(--cg-muted); font-size: 12px; }
 .cfg-switch { appearance: none; flex: none; width: 38px; height: 22px; margin: 0; border-radius: 11px; background: var(--cg-dash); cursor: pointer; position: relative; transition: background .25s ease; }
 .cfg-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .25s ease; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
