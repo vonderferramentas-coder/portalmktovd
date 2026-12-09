@@ -54,7 +54,10 @@
         if (result.conflict) throw Object.assign(new Error('Este trabalho foi alterado ou excluído em outra sessão.'), { conflict: true });
         let entry;
         try { await changeIndex(items => { const old = items.find(item => item.id === key); entry = { ...(old || {}), ...(extra || {}), id: key, title, count, createdAt: (old && old.createdAt) || now, updatedAt: now, updatedBy: by }; return [JSON.parse(JSON.stringify(entry)), ...items.filter(item => item.id !== key)]; }); } /* o Firestore recusa valor undefined */
-        catch (error) { if (!id) await SyncBackend.remove(itemKey(key)).catch(() => {}); throw error; } // não deixa documento órfão fora da lista
+        catch (error) {
+          if (!id) { await SyncBackend.remove(itemKey(key)).catch(() => {}); throw error; } // não deixa documento órfão fora da lista
+          entry = { ...(extra || {}), id: key, title, count, updatedAt: now, updatedBy: by }; // o conteúdo já está na versão nova: devolve a versão para o próximo salvamento não dar falso conflito; a lista se corrige no próximo salvamento
+        }
         return { id: key, version: result.updated_at || 0, entry };
       },
       async rename(id, title) { await changeIndex(items => items.map(item => item.id === id ? { ...item, title } : item)); },
@@ -120,7 +123,7 @@
       const list = items.filter(item => fold(item.title).includes(fold(query)));
       root.innerHTML = (items.length > 5 ? '<div class="sl-tools"><input type="search" class="sl-search" placeholder="Buscar ' + esc(noun) + '…" aria-label="Buscar ' + esc(noun) + '"></div>' : '')
         + (list.length ? '<div class="sl-grid">' + list.map(item => '<article class="sl-card"><button type="button" class="sl-kebab" data-menu="' + esc(item.id) + '" aria-haspopup="menu" aria-label="Mais ações de ' + esc(item.title) + '" title="Mais ações">' + KEBAB + '</button><h3>' + esc(item.title) + '</h3><div class="sl-meta">'
-          + (opts.meta ? opts.meta(item) : []).map(line => '<span>' + line + '</span>').join('') + '<span>Atualizado em ' + esc(new Date(item.updatedAt).toLocaleString('pt-BR')) + (item.updatedBy ? ' por ' + esc(item.updatedBy) : '') + '</span></div><div class="sl-open"><button type="button" class="btn small" data-open="' + esc(item.id) + '">Abrir</button></div></article>').join('') + '</div>'
+          + (opts.meta ? opts.meta(item) : []).map(line => '<span>' + esc(line) + '</span>').join('') + '<span>Atualizado em ' + esc(new Date(item.updatedAt).toLocaleString('pt-BR')) + (item.updatedBy ? ' por ' + esc(item.updatedBy) : '') + '</span></div><div class="sl-open"><button type="button" class="btn small" data-open="' + esc(item.id) + '">Abrir</button></div></article>').join('') + '</div>'
           : '<p class="sl-empty">' + (items.length ? 'Nenhum ' + esc(noun) + ' encontrado para essa busca.' : esc(opts.emptyText || 'Nada salvo ainda.')) + '</p>');
       const search = root.querySelector('.sl-search');
       if (search) { search.value = query; search.oninput = () => { query = search.value; render(); const again = root.querySelector('.sl-search'); again.focus(); again.setSelectionRange(query.length, query.length); }; }
