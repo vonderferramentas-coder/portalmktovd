@@ -3113,7 +3113,7 @@ button:disabled {
 /* aba de layout no popup: sem cartão dentro do cartão; blocos com subtítulo, dois seletores por linha, ajuda em "i" */
 #configBody .cfg-sec--plain { border: 0; background: none; }
 #configBody .cfg-sec--plain > summary { display: none; }
-#configBody .cfg-sec--plain .cfg-body { gap: 28px; padding: 0; }
+#configBody .cfg-sec--plain > .cfg-body { gap: 12px; padding: 0; }
 .cfg-grp { display: grid; gap: 14px; padding-top: 20px; border-top: 1px solid var(--cg-line); }
 .cfg-grp:first-child { padding-top: 0; border-top: 0; }
 .cfg-grp > h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--cg-ink); text-transform: none; letter-spacing: 0; }
@@ -3125,3 +3125,11 @@ button:disabled {
 .cg-tm-reset[hidden] { display: none; }
 
 .cfg-row2 > .cfg-field > span:first-child { min-height: 20px; }
+/* Box do produto: dropdowns de campo com respiro (o conteúdo ficava colado no cabeçalho) */
+#configBody .cfg-fld > summary, #configBody .cfg-fld-flat { min-height: 52px; padding: 0 16px; }
+#configBody .cfg-fld > .cfg-body, #configBody .cfg-fld::details-content > .cfg-body { gap: 16px; padding: 4px 16px 18px; }
+.cfg-fld > summary b, .cfg-fld-flat b { display: flex; align-items: center; gap: 8px; }
+.cfg-toggle > span { display: flex; align-items: center; gap: 8px; }
+.cfg-grp > .cfg-toggle { padding: 4px 0; }
+
+.cfg-lbl { display: flex; align-items: center; gap: 8px; }
