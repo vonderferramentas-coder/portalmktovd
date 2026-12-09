@@ -803,7 +803,7 @@ button:disabled {
 }
 .cg-metrics {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); /* os 7 indicadores numa linha só quando cabem */;
     gap: 10px;
 }
 .cg-metrics > div {
@@ -3141,3 +3141,7 @@ button:disabled {
 #templateModalBody .cg-template-groups:empty { display: none; }
 /* a barra de rolagem some nas etapas curtas e a página dava um pulo para o lado: reserva o espaço sempre */
 html { scrollbar-gutter: stable; }
+/* Resumo mais compacto e rótulo "Agrupar por" em uma linha só */
+.cg-metrics > div { min-height: 64px; }
+.cg-metrics strong { font-size: 22px; line-height: 1.1; }
+.cg-groupby { white-space: nowrap; align-items: center; }
