@@ -61,7 +61,7 @@
 
             </div>
             <div class="cg-step" id="stepTemplate" data-step-panel="template" hidden>
-                <p class="cg-step-lead">Escolha o fundo do evento e ajuste o layout do cartaz. Quando terminar, siga para <strong>Montar cartazes</strong>.</p>
+                <p class="cg-step-lead">Escolha o template do evento. Para mudar o visual ou o layout dele (cabeçalho, divisões, folha, boxes, rodapé), clique no lápis do template. Depois siga para <strong>Montar cartazes</strong>.</p>
             <details class="box cg-fold cg-templates" id="templatesFold">
                 <summary>
                     <h2>Template do cartaz</h2>
@@ -70,15 +70,6 @@
                     <svg class="cg-fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="cg-template-sets" id="templateSets"></div>
-            </details>
-            <details class="box cg-fold cg-config" id="configFold">
-                <summary>
-                    <h2>Configurações do cartaz</h2>
-                    <span class="cg-tip"><button type="button" class="cg-tip-btn" aria-label="Como funcionam as configurações" aria-describedby="configTip">i</button>
-                        <span class="cg-tip-text" id="configTip" role="tooltip"><strong>Configurações do template vigente</strong><span class="cg-tip-p"><b>Produtos por folha:</b> quantos boxes cabem em cada A4. O A3 é calculado automaticamente (×1,5), mas pode ser ajustado à mão.</span><span class="cg-tip-p"><b>Colunas:</b> quantas colunas tem a grade; as linhas são calculadas.</span><span class="cg-tip-p">Ao mudar um valor, as páginas já importadas são refeitas e os títulos, fotos e códigos que você editou são mantidos.</span></span></span>
-                    <svg class="cg-fold-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </summary>
-                <div class="cg-config-body" id="configBody"></div>
             </details>
                 <div class="cg-step-next" id="stepNext" hidden><span>Template vigente: <strong id="goWorkTemplate"></strong></span><button type="button" id="goWork">Continuar para montar os cartazes →</button></div>
             </div>
@@ -129,7 +120,7 @@
             <dialog class="cg-dialog" id="brandLogoDialog" aria-labelledby="brandLogoDialogTitle"><form method="dialog"><button value="cancel" class="cg-dialog-close" aria-label="Fechar">&times;</button><h2 id="brandLogoDialogTitle">Escolher logo</h2><p>Escolha a versão que será usada nos cartazes desta marca.</p><div class="brand-logo-options" id="brandLogoOptions"></div><label class="upload brand-logo-upload">Enviar logo (SVG ou PNG)<input id="brandLogoUpload" type="file" accept="image/svg+xml,image/png"></label><div class="cg-dialog-actions"><button value="cancel">Cancelar</button><button type="button" id="brandLogoSave" autofocus>Salvar</button></div></form></dialog>
             <div id="toast" class="toast" hidden></div>
             <dialog class="cg-dialog export-progress-dialog" id="exportProgressDialog" aria-labelledby="exportProgressTitle"><div class="export-progress-body"><h2 id="exportProgressTitle">Gerando cartazes</h2><p id="exportProgressText" aria-live="polite">Preparando exportação…</p><progress id="exportProgressBar" max="100" value="0">0%</progress><div class="export-progress-meta"><span id="exportProgressCount">0 páginas concluídas</span><strong id="exportProgressPercent">0%</strong></div><button type="button" id="exportCancel">Cancelar exportação</button></div></dialog>
-            <div class="modal-backdrop" id="templateModalBackdrop" aria-hidden="true"><section class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle"><div class="modal-header"><div class="modal-header-title"><h2 id="templateModalTitle">Editar template</h2></div><div class="modal-header-actions"><button type="button" class="modal-close" id="templateModalClose" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="modal-body" id="templateModalBody"></div><div class="modal-footer"><button type="button" class="btn ghost" id="templateModalCancel">Cancelar</button><button type="button" class="btn" id="templateModalSave">Salvar</button></div></section></div>
+            <div class="modal-backdrop" id="templateModalBackdrop" aria-hidden="true"><section class="modal modal--wide cg-tm" role="dialog" aria-modal="true" aria-labelledby="templateModalTitle"><div class="modal-header"><div class="modal-header-title"><h2 id="templateModalTitle">Editar template</h2></div><div class="modal-header-actions"><button type="button" class="modal-close" id="templateModalClose" aria-label="Fechar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class="cg-tm-tabs" id="tmTabs" role="group" aria-label="Seções do template"></div><div class="modal-body" id="tmScroll"><div id="templateModalBody"></div><div id="tmLayout" hidden><p class="cg-config-note" id="tmLayoutNote" hidden></p><p class="cg-tm-hint" id="tmLayoutHint" hidden>Produtos por folha e colunas refazem as páginas já importadas; títulos, fotos e códigos que você editou são mantidos. Em "Calcular A3 automaticamente", o A3 usa 1,5× o A4.</p><div class="cg-config-body" id="configBody"></div></div></div><div class="modal-footer"><button type="button" class="btn ghost" id="templateModalCancel">Cancelar</button><button type="button" class="btn" id="templateModalSave">Salvar</button></div></section></div>
         </main>
     </div>
     <script src="portal-shell.js"></script>

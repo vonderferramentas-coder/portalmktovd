@@ -2910,3 +2910,84 @@ button:disabled {
 .cg-step-next[hidden] {
     display: none;
 }
+
+/* Popup único do template (lápis): abas Aparência, Cabeçalho, Divisões, Folha e grade, Box do produto e Rodapé */
+.cg-tm {
+    max-width: min(1120px, 100%);
+    height: min(90vh, 880px);
+}
+.cg-tm-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 4px;
+    padding: 0 18px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+}
+.cg-tm-tab {
+    margin-bottom: -1px;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+}
+.cg-tm-tab:hover {
+    color: var(--text);
+}
+.cg-tm-tab[aria-pressed="true"] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+.cg-tm-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+#templateModalBody[data-tab="look"] [data-tm-group="header-text"],
+#templateModalBody[data-tab="header"] [data-tm-group="look"],
+#templateModalBody[data-tab="other"] .cg-template-groups {
+    display: none;
+}
+#templateModalBody .cg-template-groups {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+#templateModalBody[data-tab="header"] .cg-template-groups {
+    grid-template-columns: minmax(0, 560px);
+}
+#tmLayout {
+    margin-top: 18px;
+}
+.cg-tm-hint {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+#tmLayout[hidden],
+.cg-config-body[hidden],
+.cfg-sec[hidden] {
+    display: none;
+}
+#configBody .cg-config-note,
+#configBody #cfgApply,
+#configBody #cfgDiscard,
+#configBody .cfg-dirty,
+#configBody .cfg-sec > summary > svg,
+#configBody .cfg-sec h3 i {
+    display: none;
+}
+#configBody .cfg-sec > summary {
+    cursor: default;
+}
+@media (max-width: 760px) {
+    .cg-tm {
+        height: 100%;
+    }
+}

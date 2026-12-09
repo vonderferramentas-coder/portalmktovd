@@ -201,18 +201,11 @@
         document.querySelectorAll('[data-step-panel]').forEach(panel => panel.hidden = panel.dataset.stepPanel !== name);
         document.querySelectorAll('.cg-flow-step').forEach(step => { let index = STEPS.indexOf(step.dataset.step); step.classList.toggle('is-active', index === at); step.classList.toggle('is-complete', index < at); step.toggleAttribute('aria-current', index === at); if (index === at) step.setAttribute('aria-current', 'step'); });
         $('stepNext').hidden = !S.pages.length; $('goWorkTemplate').textContent = S.templateSets[S.activeTemplate]?.name || '';
-        if (name === 'template' && !templateFoldsOpened) { templateFoldsOpened = true; $('templatesFold').open = true; } /* as configurações ficam recolhidas: o caminho comum é só escolher o template */ /* abrir dispara a montagem dos cards de template */
+        if (name === 'template' && !templateFoldsOpened) { templateFoldsOpened = true; $('templatesFold').open = true; } /* abrir dispara a montagem dos cards de template */
         if (name === 'work' && redraw && S.pages.length) draw(); /* a prévia só mede direito com o painel visível */
         if (redraw) window.scrollTo({ top: 0 });
     }
-    /* saindo do Template com ajustes não aplicados: pergunta, para a pessoa não perder o que mexeu */
-    async function goTo(name) {
-        if (!$('stepTemplate').hidden && name !== 'template' && cfgDraft && cfgIsDirty()) {
-            if (!(await SavedLibrary.ask({ title: 'Ajustes ainda não aplicados', text: 'Você mudou os ajustes do cartaz e não aplicou. Aplicar agora e continuar?', ok: 'Aplicar e continuar', cancel: 'Ficar aqui' }))) return;
-            $('cfgApply').click();
-        }
-        showStep(name, true);
-    }
+    const goTo = name => showStep(name, true);
     function initFlow() {
         /* imprimir, exportar, desfazer e salvar usam a prévia: de outra etapa, voltam antes para a de montagem */
         document.querySelector('.print-actions').addEventListener('click', event => { if (S.pages.length && $('stepWork').hidden && event.target.closest('button')) showStep('work', true); }, true);
@@ -1132,6 +1125,7 @@
     function configIsDefault(tid) { let a = S.templateSets[tid].config, b = defaultConfig(tid); return Object.keys(b).every(key => JSON.stringify(a[key]) === JSON.stringify(b[key])); }
     function saveConfig(tid) { queueShared(tid + '-config', configIsDefault(tid) ? null : S.templateSets[tid].config); if (tid === S.activeTemplate) applyConfig(); }
     const tplBase = {};
+    let cfgApplyNow = null; /* aplica o rascunho do painel (o mesmo do botão Aplicar); o popup chama no Salvar */
     let cfgDraft = null; /* rascunho do painel: { tid, base, config, header }; só vira configuração do template em "Aplicar" */
     const cfgIsDirty = () => { let set = cfgDraft && S.templateSets[cfgDraft.tid]; return !!set && (JSON.stringify(cfgDraft.config) !== JSON.stringify(set.config) || JSON.stringify(cfgDraft.header) !== JSON.stringify(set.header) || (cfgDraft.img && JSON.stringify(cfgDraft.img) !== JSON.stringify(hdrImgOf(set)))); };
     let cfgOpen = new Set(); /* seções abertas (todas fechadas por padrão); o painel redesenha a cada mudança */
@@ -1186,10 +1180,7 @@
                 '<div class="cfg-field"><span>Modelo do header</span>' + seg('headerMode', config.headerMode, [['full', 'Header completo'], ['compact', 'Header compacto'], ['custom', 'Header personalizado']]) + '</div>'
                 + (config.headerMode === 'custom' ? '<div class="cfg-field"><span>Imagem do header <small>(ocupa toda a largura do topo da folha)</small></span><label class="upload">' + (img.url ? 'Trocar imagem' : 'Enviar imagem') + '<input type="file" id="cfgHdImg" accept="image/png,image/jpeg,image/webp"></label>' + (img.url ? '<small>' + e(img.name) + '</small>' : '') + '</div>' : config.headerMode === 'full'
                     ? '<div class="cfg-field"><span>Posição do título e da logo</span>' + seg('headerAlign', config.headerAlign || 'left', [['left', 'Texto à esquerda'], ['right', 'Texto à direita'], ['center', 'Centralizado']]) + '</div>'
-                    + '<p class="cfg-hint">' + (config.headerAlign === 'center' ? 'Logo do evento em cima, com o título e o subtítulo no meio. Ocupa mais altura, boa para folhas com poucos produtos.' : config.headerAlign === 'right' ? 'Logo do evento à esquerda; título e subtítulo à direita, com a faixa saindo da borda direita.' : 'Faixa com título e subtítulo à esquerda e a logo do evento à direita, como na Feira.') + ' Para subir ou descer o cabeçalho ou mudar o tamanho da logo, dê dois cliques no topo da folha, na prévia.' + ' Ocupa a primeira linha da folha: sugestão de ' + fullCap + ' produtos por A4 (com mais, os cards encolhem para caber). O envio da logo fica em Editar template.</p>'
-                        + (header.textOn === false ? '<p class="cfg-hint">O texto do cabeçalho está desligado neste template (ligue em Editar template).</p>' : lab('Título', '<input id="cfgHdTitle" maxlength="60" autocomplete="off" value="' + e(header.title) + '">')
-                        + lab('Subtítulo <small>(cada linha vira uma linha no cartaz)</small>', '<textarea id="cfgHdSub" rows="2" maxlength="120">' + e(header.sub) + '</textarea>')
-                        + '<div class="cfg-colors">' + lab('Cor da faixa', '<input type="color" class="cfg-color" id="cfgHdStripe" value="' + header.stripe + '">') + lab('Cor do título', '<input type="color" class="cfg-color" id="cfgHdTitleColor" value="' + header.titleColor + '">') + lab('Cor do subtítulo', '<input type="color" class="cfg-color" id="cfgHdSubColor" value="' + header.subColor + '">') + '</div>')
+                    + '<p class="cfg-hint">' + (config.headerAlign === 'center' ? 'Logo do evento em cima, com o título e o subtítulo no meio. Ocupa mais altura, boa para folhas com poucos produtos.' : config.headerAlign === 'right' ? 'Logo do evento à esquerda; título e subtítulo à direita, com a faixa saindo da borda direita.' : 'Faixa com título e subtítulo à esquerda e a logo do evento à direita, como na Feira.') + ' Para subir ou descer o cabeçalho ou mudar o tamanho da logo, dê dois cliques no topo da folha, na prévia.' + ' Ocupa a primeira linha da folha: sugestão de ' + fullCap + ' produtos por A4 (com mais, os cards encolhem para caber). O texto e as cores do cabeçalho ficam no topo desta aba; o envio da logo, na aba Aparência.</p>'
                     : '<p class="cfg-hint">Logo do evento e aviso num único box, no espaço de um card: até ' + compactCap + ' produtos por A4.</p>'
                     + '<div class="cfg-field"><span>Posição do header</span>' + seg('headerCorner', config.headerCorner, [['tl', 'Superior esquerdo'], ['tr', 'Superior direito'], ['bl', 'Inferior esquerdo'], ['br', 'Inferior direito']], 'cfg-seg-2') + '</div>'
                     + field('attnTitle', 'Título do aviso', 'cfgAttnTitleOn', config.attentionTitleOn !== false, lab('Título', '<input id="cfgAttentionTitle" maxlength="40" value="' + e(config.attentionTitle) + '">', 'grow'))
@@ -1250,17 +1241,18 @@
         on('cfgTableSize', 'tableSize', input => Math.min(14, Math.max(4, +input.value || 7))); on('cfgTitleSize', 'titleSize', input => Math.min(30, Math.max(6, +input.value || 11.5))); on('cfgOutlineWidth', 'cardOutlineWidth', input => Math.min(4, Math.max(.25, +input.value || .75))); on('cfgOutlineColor', 'cardOutlineColor', input => input.value); on('cfgButtonText', 'buttonText', input => t(input.value) || CartazPagination.DEFAULT_CONFIG.buttonText); on('cfgButtonColor', 'buttonColor', input => input.value);
         body.querySelectorAll('[data-division]').forEach(input => input.onchange = () => { let used = divisionsFor(config).map(d => d.id); config.divisions = DIVISIONS.map(d => d.id).filter(id => id === input.dataset.division ? input.checked : used.includes(id)); commit(); });
         body.querySelectorAll('[data-division-color]').forEach(input => input.onchange = () => { config.divisionColors = { ...config.divisionColors, [input.dataset.divisionColor]: input.value }; commit(); });
-        body.querySelector('#cfgReset').onclick = () => { draft.config = defaultConfig(tid); commit(); };
+        body.querySelector('#cfgReset').onclick = async () => { if (modalDraft && !(await SavedLibrary.ask({ title: 'Restaurar o layout padrão?', text: 'Todas as abas de layout (divisões, folha e grade, box do produto, rodapé) voltam ao padrão. Só vale depois de Salvar.', ok: 'Restaurar', cancel: 'Cancelar' }))) return; draft.config = defaultConfig(tid); commit(); };
         body.querySelector('#cfgDiscard').onclick = () => { cfgDraft = null; renderConfigBox(); };
-        body.querySelector('#cfgApply').onclick = () => {
+        const applyDraft = quiet => {
             let headerChanged = JSON.stringify(header) !== JSON.stringify(set.header), configChanged = JSON.stringify(config) !== JSON.stringify(set.config);
             if (headerChanged) { set.header = { ...header }; saveTemplatePiece(tid, 'header', headerIsDefaultValue(set.header) ? null : { ...set.header }); applyTemplates(); }
             if (draft.img && JSON.stringify(draft.img) !== JSON.stringify(hdrImgOf(set))) { set.hdrImg = draft.img.url; set.hdrImgName = draft.img.name; set.hdrImgRatio = draft.img.ratio; saveTemplatePiece(tid, 'hdrimg', set.hdrImg ? { name: set.hdrImgName, url: set.hdrImg, ratio: set.hdrImgRatio } : null); applyTemplates(); }
             if (configChanged) { set.config = JSON.parse(JSON.stringify(config)); draft.base = set.config; saveConfig(tid); }
-            delete tplBase[tid]; renderConfigBox(); toast('Configurações aplicadas à folha.');
+            delete tplBase[tid]; renderConfigBox(); if (!quiet) toast('Configurações aplicadas à folha.');
         };
+        cfgApplyNow = applyDraft; body.querySelector('#cfgApply').onclick = () => applyDraft();
         refresh();
-        let fold = $('configFold'); if (fold && !fold.dataset.dirtyHook) { fold.dataset.dirtyHook = '1'; fold.addEventListener('toggle', () => { if (!fold.open && cfgDraft && cfgIsDirty()) toast('O painel tem alterações ainda não aplicadas.'); }); }
+        if (modalDraft) applyModalTab(); /* dentro do popup: mostra só a seção da aba atual */
     }
     function createTemplate() {
         let id = 'custom-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -1286,10 +1278,10 @@
         return '<div class="cg-template-modal-head"><input type="text" class="cg-template-name-input" maxlength="40" autocomplete="off" id="tmName" value="' + e(d.name) + '">'
             + '<label class="cg-template-active"><input type="checkbox" id="tmActive"' + (d.active ? ' checked' : '') + (vigenteAgora ? ' disabled' : '') + '>' + (vigenteAgora ? 'Este é o template vigente' : 'Usar como vigente na prévia e exportação') + '</label></div>'
             + '<div class="cg-template-groups">'
-            + '<div class="cg-template-group"><h3>Fundo</h3><div class="cfg-seg" role="group">' + [['image', 'Imagem'], ['color', 'Cor sólida']].map(([value, label]) => '<button type="button" data-bg-mode="' + value + '" aria-pressed="' + ((d.header.bgMode === 'color') === (value === 'color')) + '">' + label + '</button>').join('') + '</div>'
+            + '<div class="cg-template-group" data-tm-group="look"><h3>Fundo</h3><div class="cfg-seg" role="group">' + [['image', 'Imagem'], ['color', 'Cor sólida']].map(([value, label]) => '<button type="button" data-bg-mode="' + value + '" aria-pressed="' + ((d.header.bgMode === 'color') === (value === 'color')) + '">' + label + '</button>').join('') + '</div>'
             + (d.header.bgMode === 'color' ? '<label class="cg-header-colors">Cor do fundo<input type="color" data-bg-color value="' + e(d.header.bgColor) + '"></label>' : '<div class="cg-template-slots">' + templateSlotHtml('A4', d) + templateSlotHtml('A3', d) + '</div>') + '</div>'
-            + '<div class="cg-template-group"><div class="cfg-toggle"><span><b>Logo</b></span><input type="checkbox" class="cfg-switch" id="tmLogoOn" aria-label="Logo"' + (d.header.logoOn !== false ? ' checked' : '') + '></div>' + (d.header.logoOn !== false ? logoSlotHtml(d) : '') + '</div>'
-            + '<div class="cg-template-group"><div class="cfg-toggle"><span><b>Texto do cabeçalho</b></span><input type="checkbox" class="cfg-switch" id="tmTextOn" aria-label="Texto do cabeçalho"' + (d.header.textOn !== false ? ' checked' : '') + '></div>' + (d.header.textOn !== false ? headerFieldsHtml(d.header) : '') + '</div>'
+            + '<div class="cg-template-group" data-tm-group="look"><div class="cfg-toggle"><span><b>Logo</b></span><input type="checkbox" class="cfg-switch" id="tmLogoOn" aria-label="Logo"' + (d.header.logoOn !== false ? ' checked' : '') + '></div>' + (d.header.logoOn !== false ? logoSlotHtml(d) : '') + '</div>'
+            + '<div class="cg-template-group" data-tm-group="header-text"><div class="cfg-toggle"><span><b>Texto do cabeçalho</b></span><input type="checkbox" class="cfg-switch" id="tmTextOn" aria-label="Texto do cabeçalho"' + (d.header.textOn !== false ? ' checked' : '') + '></div>' + (d.header.textOn !== false ? headerFieldsHtml(d.header) : '') + '</div>'
             + '</div>';
     }
     function renderTemplateModalBody() {
@@ -1301,31 +1293,73 @@
         /* campos desligados (logo, texto) nem são desenhados: bind ignora o que não existe */
         let bind = (selector, handler) => { let el = body.querySelector(selector); if (el) el.onchange = el.oninput = handler; };
         bind('[data-logo-file]', event => { let file = event.target.files[0]; event.target.value = ''; processLogoFile(file, result => { modalDraft.logo = result.url; modalDraft.logoName = result.name; renderTemplateModalBody(); }); });
-        bind('[data-header-title]', event => { modalDraft.header.title = event.target.value; });
-        bind('[data-header-sub]', event => { modalDraft.header.sub = event.target.value; });
-        bind('[data-header-stripe]', event => { modalDraft.header.stripe = event.target.value; });
-        bind('[data-header-title-color]', event => { modalDraft.header.titleColor = event.target.value; });
-        bind('[data-header-sub-color]', event => { modalDraft.header.subColor = event.target.value; });
-        bind('[data-bg-color]', event => { modalDraft.header.bgColor = event.target.value; });
-        body.querySelectorAll('[data-bg-mode]').forEach(button => button.onclick = () => { modalDraft.header.bgMode = button.dataset.bgMode; renderTemplateModalBody(); });
-        bind('#tmLogoOn', event => { modalDraft.header.logoOn = event.target.checked; renderTemplateModalBody(); });
-        bind('#tmTextOn', event => { modalDraft.header.textOn = event.target.checked; renderTemplateModalBody(); });
+        bind('[data-header-title]', event => { modalDraft.header.title = event.target.value; headerEdited(); });
+        bind('[data-header-sub]', event => { modalDraft.header.sub = event.target.value; headerEdited(); });
+        bind('[data-header-stripe]', event => { modalDraft.header.stripe = event.target.value; headerEdited(); });
+        bind('[data-header-title-color]', event => { modalDraft.header.titleColor = event.target.value; headerEdited(); });
+        bind('[data-header-sub-color]', event => { modalDraft.header.subColor = event.target.value; headerEdited(); });
+        bind('[data-bg-color]', event => { modalDraft.header.bgColor = event.target.value; headerEdited(); });
+        body.querySelectorAll('[data-bg-mode]').forEach(button => button.onclick = () => { modalDraft.header.bgMode = button.dataset.bgMode; headerEdited(); renderTemplateModalBody(); });
+        bind('#tmLogoOn', event => { modalDraft.header.logoOn = event.target.checked; headerEdited(); renderTemplateModalBody(); });
+        bind('#tmTextOn', event => { modalDraft.header.textOn = event.target.checked; headerEdited(); renderTemplateModalBody(); });
+        body.dataset.tab = modalTabKey();
     }
     async function openTemplateModal(tid, isNew) {
         await ensureHeavy(tid); let set = S.templateSets[tid];
         modalDraft = { tid, isNew: !!isNew, name: set.name, A4: set.A4, A3: set.A3, A4Name: set.A4Name, A3Name: set.A3Name, logo: set.logo, logoName: set.logoName, header: { ...set.header }, active: S.activeTemplate === tid };
         $('templateModalTitle').textContent = isNew ? 'Novo template' : 'Editar ' + set.name;
-        renderTemplateModalBody();
+        modalTab = 'look'; cfgDraft = null; renderTemplateModalBody();
         $('templateModalBackdrop').style.display = 'flex';
+        if (modalIsVigente()) renderConfigBox(); /* o painel de layout é do template vigente; as abas dependem das seções que ele desenha */
+        renderModalTabs(); $('tmScroll').scrollTop = 0;
+    }
+    /* Abas do popup. Aparência e o texto do Cabeçalho editam o rascunho do template (modalDraft); o modelo do Cabeçalho, Divisões, Folha e grade,
+       Box do produto e Rodapé são as seções do painel de configurações (#configBody), que só existe para o template vigente. O texto do cabeçalho tem
+       uma só fonte (o modalDraft): ele é copiado para o rascunho do painel ao trocar de aba, antes de aplicar e enquanto se digita. */
+    let modalTab = 'look';
+    const modalIsVigente = () => !!modalDraft && !modalDraft.isNew && modalDraft.tid === S.activeTemplate;
+    const modalTabKey = () => modalTab === 'look' ? 'look' : modalTab === 'header' ? 'header' : 'other';
+    function syncCfgHeaderFromModal() {
+        if (!modalDraft || !cfgDraft || cfgDraft.tid !== modalDraft.tid) return;
+        let header = cfgDraft.header; Object.keys(header).forEach(key => delete header[key]); Object.assign(header, modalDraft.header); /* no mesmo objeto: o painel guarda referência a ele */
+    }
+    function headerEdited() { clearTimeout(headerEdited.timer); headerEdited.timer = setTimeout(() => { if (modalIsVigente() && cfgDraft) { syncCfgHeaderFromModal(); renderConfigBox(); } }, 250); }
+    function renderModalTabs() {
+        let tabs = [['look', 'Aparência'], ['header', 'Cabeçalho']];
+        if (modalIsVigente()) [...$('configBody').querySelectorAll('details.cfg-sec')].map(d => d.dataset.sec).filter(title => title !== 'Header').forEach(title => tabs.push([title, title]));
+        else tabs.push(['layout', 'Layout do cartaz']);
+        if (!tabs.some(([id]) => id === modalTab)) modalTab = 'look';
+        $('tmTabs').innerHTML = tabs.map(([id, label]) => '<button type="button" class="cg-tm-tab" data-tm-tab="' + e(id) + '" aria-pressed="' + (id === modalTab) + '">' + e(label) + '</button>').join('');
+        $('tmTabs').querySelectorAll('[data-tm-tab]').forEach(button => button.onclick = () => showModalTab(button.dataset.tmTab));
+        applyModalTab();
+    }
+    function applyModalTab() {
+        if (!modalDraft) return;
+        let vigente = modalIsVigente(), body = $('configBody'), any = false;
+        $('templateModalBody').dataset.tab = modalTabKey();
+        $('tmTabs').querySelectorAll('[data-tm-tab]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tmTab === modalTab)));
+        if (vigente) body.querySelectorAll('details.cfg-sec').forEach(d => { let show = d.dataset.sec === (modalTab === 'header' ? 'Header' : modalTab); d.hidden = !show; if (show) { any = true; d.open = true; d.querySelector(':scope > summary').onclick = event => { if (!event.target.closest('input')) event.preventDefault(); }; } }); /* a seção da aba fica sempre aberta */
+        body.hidden = !(vigente && any);
+        $('tmLayoutHint').hidden = body.hidden || modalTab !== 'Folha e grade';
+        $('tmLayoutNote').hidden = vigente || modalTab !== 'layout';
+        if (!vigente) $('tmLayoutNote').textContent = modalDraft.isNew ? 'Salve o template primeiro. Depois abra o lápis de novo para ajustar divisões, folha, boxes e rodapé.' : 'Estes ajustes valem só para o template vigente. Marque "Usar como vigente" e salve; depois abra o lápis de novo para ajustá-los.';
+        $('tmLayout').hidden = modalTab === 'look' || (!vigente && modalTab === 'header');
+    }
+    function showModalTab(tab) {
+        clearTimeout(headerEdited.timer); syncCfgHeaderFromModal(); modalTab = tab; applyModalTab();
+        if (modalIsVigente()) renderConfigBox(); /* redesenha com o painel já visível: a miniatura mede a largura dele */
+        applyModalTab(); $('tmScroll').scrollTop = 0;
     }
     /* Fechar sem salvar um template recém-criado (via "+ Novo template") descarta o rascunho por
        completo - ele só passa a existir de verdade (card na galeria, sincronizado com o portalStore)
        depois de "Salvar" (ver saveTemplateModal, que zera isNew antes de chamar closeTemplateModal). */
     function closeTemplateModal() {
         if (modalDraft && modalDraft.isNew) delete S.templateSets[modalDraft.tid];
-        $('templateModalBackdrop').style.display = 'none'; modalDraft = null;
+        $('templateModalBackdrop').style.display = 'none'; modalDraft = null; clearTimeout(headerEdited.timer);
+        cfgDraft = null; /* ajustes não salvos de layout são descartados, como o resto do popup; o painel se redesenha na próxima abertura */
     }
     function saveTemplateModal() {
+        if (modalIsVigente() && cfgDraft && cfgDraft.tid === modalDraft.tid) { syncCfgHeaderFromModal(); renderConfigBox(); if (cfgIsDirty() && cfgApplyNow) cfgApplyNow(true); } /* um só Salvar: aplica antes os ajustes de layout */
         let d = modalDraft, tid = d.tid, set = S.templateSets[tid];
         if (d.isNew) { d.isNew = false; customTemplateIds.push(tid); try { localStorage.setItem(TPL_KEY + CUSTOM_IDS_KEY, JSON.stringify(customTemplateIds)); } catch (_) { } queueShared(CUSTOM_IDS_KEY, customTemplateIds); }
         set.name = t(d.name) || defaultTemplateName(tid); queueShared(tid + '-name', set.name === defaultTemplateName(tid) ? null : set.name);

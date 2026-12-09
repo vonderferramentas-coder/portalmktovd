@@ -27,8 +27,7 @@ PortalTour.register('gerador-cartazes', {
         { target: '.cg-hero', title: 'Comece por aqui', text: 'O ponto de partida: envie a planilha tratada ou adicione um item na mão.' },
         { target: '#gridLibrary', title: 'Já criados', text: 'Ou abra uma planilha que a equipe já salvou, para continuar de onde parou.' },
         goStep('template', 'Clique em "Template".'),
-        { target: '#templatesFold', title: 'Template do cartaz', text: 'O fundo e o visual do cartaz por evento. Há um passeio só sobre template e configurações.' },
-        { target: '#configFold', title: 'Configurações do cartaz', text: 'Quantos produtos cabem por folha e como cada caixa é montada.' },
+        { target: '#templatesFold', title: 'Template do cartaz', text: 'O fundo e o visual do cartaz por evento. O lápis de cada template abre um popup com todas as opções dele. Há um passeio só sobre isso.' },
         { target: '.print-actions', title: 'Imprimir e exportar', text: 'Depois de importar, estes botões imprimem ou geram PDF e JPG de todas as marcas ou só das que você escolher.' },
         { target: '#tourHelpBtn', title: 'Pronto', text: 'Clique em "Como usar" para fazer os outros passeios.' }
       ]
@@ -51,14 +50,13 @@ PortalTour.register('gerador-cartazes', {
     },
     {
       id: 'cartazes-template-config',
-      title: 'Template e configurações',
-      summary: 'Trocar o fundo do evento e ajustar o layout do cartaz.',
+      title: 'Template e layout',
+      summary: 'Trocar o fundo do evento e ajustar o cabeçalho, a folha, os boxes e o rodapé.',
       steps: [
         goStep('template', 'Clique em "Template".'),
         { target: '#templatesFold summary', click: true, when: foldClosed('templatesFold'), done: () => document.getElementById('templatesFold').open, title: 'Abrir o template', text: 'Clique em "Template do cartaz" para abrir a seção.' },
         { target: '#templateSets', title: 'Template por evento', text: 'Cada evento tem um fundo para A4 e outro para A3. Escolha qual está vigente; o cartaz usa sempre o vigente. Passe o mouse no "i" do título para ver o formato dos arquivos.' },
-        { target: '#configFold summary', click: true, when: foldClosed('configFold'), done: () => document.getElementById('configFold').open, title: 'Abrir as configurações', text: 'Clique em "Configurações do cartaz".' },
-        { target: '#configBody', title: 'Configurações do template vigente', text: 'Quantos produtos cabem por folha e como cada caixa é montada. Elas valem para o template vigente e entram nas páginas geradas a partir de agora.' },
+        { target: '[data-template-edit]', title: 'Lápis: editar tudo do template', text: 'Abre um popup com abas: Aparência (nome, fundo e logo), Cabeçalho, Divisões, Folha e grade, Box do produto e Rodapé. Um só botão Salvar grava tudo. As abas de layout valem para o template vigente.', danger: 'Salvar muda o template para toda a equipe.' },
         { target: '#goWork', title: 'Continuar', text: 'Depois de importar, a tela leva você ao template. Escolhido o fundo, este botão segue para montar os cartazes.' },
         { title: 'Pronto', text: 'Mudou o template ou a configuração? Siga para "Montar cartazes" e confira as páginas na prévia antes de imprimir.' }
       ]
