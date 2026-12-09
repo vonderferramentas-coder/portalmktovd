@@ -1132,9 +1132,10 @@
     let divisionsOpen = false; /* o painel redesenha a cada mudança; lembra se o dropdown de divisões estava aberto */
     /* Prévia do painel: o mesmo liveCard/logoBoxHtml da folha, com um produto fictício e a configuração em edição (ainda não gravada) */
     const PREVIEW_PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100"><rect width="80" height="100" fill="#e9edef"/><path d="M22 70 40 28l18 42z" fill="#b6c0c6"/><circle cx="40" cy="22" r="8" fill="#c9d1d6"/></svg>');
-    function cfgPreviewHtml(config, hd, img) {
-        let keep = S.config, keepDivision = S.curDivision;
+    function cfgPreviewHtml(config, hd, img, logo, bare) {
+        let keep = S.config, keepDivision = S.curDivision, keepLogo = S.logo;
         try {
+            if (logo !== undefined) S.logo = logo; /* o popup mostra a logo do rascunho, não a do template vigente */
             S.config = { ...keep, ...config }; let division = divisionsFor(config)[0] || null; S.curDivision = division;
             let group = { title: 'Produto de exemplo', minQty: '2', link: 'https://exemplo.com.br/produto', rows: ['A', 'B', 'C'].map((model, i) => ({ desc: 'Modelo ' + model, code: '60 01 10' + i + ' 000', fg: '', ovd: '', principal: '7891234567895' })) },
                 mode = config.logoBox ? config.headerMode : 'none', corner = config.headerCorner || 'tl', ph = '<div class="lb-ph-box"></div>', at = (col, row) => 'grid-column:' + col + ';grid-row:' + row;
@@ -1150,12 +1151,12 @@
                 else if (width === 'cards' && r === 1) bands.push({ row, brand: names[0], col: cols[0] - 1, span: cols.length });
                 else cols.forEach((col, i) => bands.push({ row, brand: names[width === 'card' ? r - 1 : 1 + i], col: col - 1, span: 1 })); });
             else if (config.paginateBy === 'brand' && config.footerLogo !== false) bands.push({ row: 2, brand: names[0], center: true }); /* folhas próprias: a logo da marca no rodapé */
-            let card = liveCard({ group, col: free[0][0] - 1, gridRow: free[0][1] - 1, span: 1, photoSrc: PREVIEW_PHOTO }, 0, 0).replace(/style="grid-column:[^"]*"/, 'style="' + at(free[0][0], rowOf(free[0][1])) + '"');
+            let card = bare ? '<div class="lb-ph-box" style="' + at(free[0][0], rowOf(free[0][1])) + '"></div>' : liveCard({ group, col: free[0][0] - 1, gridRow: free[0][1] - 1, span: 1, photoSrc: PREVIEW_PHOTO }, 0, 0).replace(/style="grid-column:[^"]*"/, 'style="' + at(free[0][0], rowOf(free[0][1])) + '"');
             let header = mode === 'custom' ? '<div class="cfg-pv-img" style="grid-column:1/-1;grid-row:1">' + (img && img.url ? '<img src="' + e(img.url) + '" alt="">' : '<em>Imagem do header</em>') + '</div>' : mode === 'full' ? '<div class="cfg-pv-head is-' + (config.headerAlign || 'left') + '" style="grid-column:1/-1;grid-row:1">' + (hd.textOn === false ? '<div></div>' : '<div style="color:' + (hd.subColor || HEADER_DEFAULT.subColor) + '"><strong style="background:' + (hd.stripe || HEADER_DEFAULT.stripe) + ';color:' + (hd.titleColor || HEADER_DEFAULT.titleColor) + '">' + e(hd.title || HEADER_DEFAULT.title) + '</strong><span>' + e(hd.sub).replace(/\n/g, '<br>') + '</span></div>') + (hd.logoOn === false ? '' : S.logo ? '<img src="' + e(S.logo) + '" alt="">' : '<em>Logo do evento</em>') + '</div>'
                 : mode === 'compact' ? logoBoxHtml({ corner, cols: 2, rows: sections ? 4 : 2, bands: sections ? bands : [] }) : '';
             return (division && config.showStrip !== false ? '<div class="lb-strip" style="background:' + divisionColor(division) + '"></div>' : '') + header + card + free.slice(1).map(c => '<div class="lb-ph-box" style="' + at(c[0], rowOf(c[1])) + '"></div>').join('') + bands.map(band => bandHtml(null, band)).join('')
                 + (config.legalEnabled && t(config.legalText) ? '<div class="sheet-legal">' + e(config.legalText).replace(/\n/g, '<br>') + '</div>' : '');
-        } finally { S.config = keep; S.curDivision = keepDivision; }
+        } finally { S.config = keep; S.curDivision = keepDivision; S.logo = keepLogo; }
     }
     function renderConfigBox() {
         let body = $('configBody'); if (!body) return; let tid = S.activeTemplate, set = S.templateSets[tid], draft = cfgDraft = (cfgDraft && cfgDraft.tid === tid && cfgDraft.base === set.config ? cfgDraft : { tid, base: set.config, config: JSON.parse(JSON.stringify(set.config)), header: { ...set.header }, img: null /* null = não mexeu; a imagem do template pode chegar depois (ensureHeavy) */ }), config = draft.config, img = draft.img || hdrImgOf(set), header = draft.header, resolved = CartazPagination.resolve(config), auto = !!config.a3Auto, live = config.layout === 'liveshop', qr = config.codeType === 'qr', marked = divisionsFor(config).map(d => d.id) /* as marcadas ou, sem nenhuma, as da planilha */;
@@ -1213,17 +1214,11 @@
                 toggle('cfgFooterLogo', 'Logo da marca', '', config.footerLogo)
                 + toggle('cfgLegalOn', 'Texto legal', 'Fonte pequena, centralizada no rodapé.', config.legalEnabled)
                 + (config.legalEnabled ? '<textarea id="cfgLegal" rows="3" maxlength="600" aria-label="Texto legal">' + e(config.legalText) + '</textarea>' : '')) : '')
-            + '</div>' + (live ? '<aside class="cfg-preview"><h4>Prévia do card</h4><div class="cfg-pv" id="cfgPreview" aria-hidden="true"></div><p class="cfg-hint">Exemplo com dados fictícios; muda conforme você edita.</p></aside>' : '') + '</div><div class="cg-config-actions"><button type="button" class="secondary" id="cfgDiscard" disabled>Descartar</button><button type="button" class="secondary" id="cfgReset"' + (Object.keys(defaultConfig(tid)).every(key => JSON.stringify(config[key]) === JSON.stringify(defaultConfig(tid)[key])) ? ' disabled' : '') + '>Restaurar</button><button type="button" id="cfgApply" disabled>Aplicar</button><span class="cfg-dirty" id="cfgDirty" hidden>Alterações ainda não aplicadas à folha</span></div>';
+            + '</div></div><div class="cg-config-actions"><button type="button" class="secondary" id="cfgDiscard" disabled>Descartar</button><button type="button" class="secondary" id="cfgReset"' + (Object.keys(defaultConfig(tid)).every(key => JSON.stringify(config[key]) === JSON.stringify(defaultConfig(tid)[key])) ? ' disabled' : '') + '>Restaurar</button><button type="button" id="cfgApply" disabled>Aplicar</button><span class="cfg-dirty" id="cfgDirty" hidden>Alterações ainda não aplicadas à folha</span></div>';
         body.querySelectorAll('details.cfg-sec, details.cfg-fld').forEach(d => d.addEventListener('toggle', () => cfgOpen[d.open ? 'add' : 'delete'](d.dataset.sec)));
         /* a prévia é uma miniatura fiel: o card tem o tamanho real que terá na folha A4 desta configuração (colunas e linhas) e o conjunto é reduzido para caber no painel */
         let refresh = () => { let dirty = cfgIsDirty(); body.querySelector('#cfgApply').disabled = body.querySelector('#cfgDiscard').disabled = !dirty; body.querySelector('#cfgDirty').hidden = !dirty; };
-        let paint = () => {
-            let pv = body.querySelector('#cfgPreview'); if (!pv) return;
-            let sheet = CartazPagination.resolve(config), cols = sheet.colsA4, rowsA4 = Math.ceil((sheet.capA4 + (config.logoBox && config.headerMode === 'compact' ? 1 : 0)) / cols), w = Math.round((794 - 60 - 8 * (cols - 1)) / cols), h = Math.round(config.boxShape === 'square' ? Math.min(w, 935 / rowsA4) : w / LIVE_BASE_W > 1.3 ? Math.min(935 / rowsA4, w * LIVE_RATIO_TALL) : 935 / rowsA4);
-            pv.style.zoom = ''; pv.style.setProperty('--pw', w + 'px'); pv.style.setProperty('--ph', h + 'px'); pv.innerHTML = cfgPreviewHtml(config, header, draft.img || hdrImgOf(set)); pv.querySelectorAll('[data-logo]').forEach(sizeLogo); pv.classList.toggle('card-bands', config.paginateBy === 'brand' && config.brandMode === 'sections' && config.bandWidth === 'card');
-            let card = pv.querySelector('.card.lb'); if (card) { card.style.setProperty('--u', cardScale(card, 1)); fitButton(card); }
-            pv.style.zoom = Math.min(1, 362 / (2 * w + 28)).toFixed(3);
-        }; paint();
+        let paint = () => { if (modalDraft) paintModalPreview(); }; /* a prévia é uma coluna fixa do popup (paintModalPreview) */ paint();
         body.querySelector('.cfg-drop')?.addEventListener('toggle', event => { divisionsOpen = event.target.open; });
         body.querySelectorAll('[data-seg]').forEach(button => button.onclick = () => { let wasFull = config.headerMode !== 'compact'; /* completo e personalizado ocupam a faixa de cima: mesma sugestão de produtos */ config[button.dataset.seg] = button.dataset.value; if (button.dataset.seg === 'sheetFormats' && button.dataset.value === 'a3' && config.a3Auto) { config.a3Auto = false; config.capA3 = resolved.capA3; config.colsA3 = resolved.colsA3; } /* só A3: os números do A3 passam a ser seus */
             if (config.showCodeBox && config.codeType === 'barcode' && config.codePos === 'corner') { config.showDesc = false; config.showCode = true; config.tableStyle = 'list'; } /* essa combinação só comporta o Código em lista simples */
@@ -1302,7 +1297,7 @@
         body.querySelectorAll('[data-bg-mode]').forEach(button => button.onclick = () => { modalDraft.header.bgMode = button.dataset.bgMode; headerEdited(); renderTemplateModalBody(); });
         bind('#tmLogoOn', event => { modalDraft.header.logoOn = event.target.checked; headerEdited(); renderTemplateModalBody(); });
         bind('#tmTextOn', event => { modalDraft.header.textOn = event.target.checked; headerEdited(); renderTemplateModalBody(); });
-        body.dataset.tab = modalTabKey();
+        body.dataset.tab = modalTabKey(); paintModalPreview();
     }
     async function openTemplateModal(tid, isNew) {
         await ensureHeavy(tid); let set = S.templateSets[tid];
@@ -1311,7 +1306,22 @@
         modalTab = 'look'; cfgDraft = null; renderTemplateModalBody();
         $('templateModalBackdrop').style.display = 'flex';
         if (modalIsVigente()) renderConfigBox(); /* o painel de layout é do template vigente; as abas dependem das seções que ele desenha */
-        renderModalTabs(); $('tmScroll').scrollTop = 0;
+        renderModalTabs(); paintModalPreview(); $('tmMain').scrollTop = 0;
+    }
+    /* Prévia fixa do popup (coluna à direita, em todas as abas): o fundo, a logo e o texto do cabeçalho vêm do rascunho do template; o layout, do rascunho do painel (template vigente) ou da configuração salva. */
+    let previewQueued = false;
+    function paintModalPreview() { if (previewQueued) return; previewQueued = true; requestAnimationFrame(() => { previewQueued = false; paintModalPreviewNow(); }); } /* um desenho por quadro, mesmo arrastando o seletor de cor ou digitando */
+    function paintModalPreviewNow() {
+        let pv = $('cfgPreview'); if (!pv || !modalDraft) return;
+        let tid = modalDraft.tid, set = S.templateSets[tid], useDraft = modalIsVigente() && cfgDraft && cfgDraft.tid === tid, config = useDraft ? cfgDraft.config : set.config, hd = modalDraft.header, img = useDraft && cfgDraft.img ? cfgDraft.img : hdrImgOf(set);
+        try {
+            let sheet = CartazPagination.resolve(config), cols = sheet.colsA4, rowsA4 = Math.ceil((sheet.capA4 + (config.logoBox && config.headerMode === 'compact' ? 1 : 0)) / cols), w = Math.round((794 - 60 - 8 * (cols - 1)) / cols), h = Math.round(config.boxShape === 'square' ? Math.min(w, 935 / rowsA4) : w / LIVE_BASE_W > 1.3 ? Math.min(935 / rowsA4, w * LIVE_RATIO_TALL) : 935 / rowsA4);
+            pv.style.zoom = ''; pv.style.setProperty('--pw', w + 'px'); pv.style.setProperty('--ph', h + 'px'); let live = config.layout === 'liveshop'; $('tmPreviewHint').textContent = live ? 'Exemplo com dados fictícios; muda conforme você edita.' : 'Mostra o fundo, a logo e o cabeçalho. O desenho do card depende do layout do template.';
+            pv.innerHTML = cfgPreviewHtml(live ? config : { ...config, logoBox: true, headerMode: 'full' }, hd, img, modalDraft.logo, !live); pv.querySelectorAll('[data-logo]').forEach(sizeLogo); pv.classList.toggle('card-bands', live && config.paginateBy === 'brand' && config.brandMode === 'sections' && config.bandWidth === 'card');
+            pv.style.background = hd.bgMode === 'color' ? hd.bgColor : modalDraft.A4 ? 'center / cover url("' + String(modalDraft.A4).replace(/["\\\n]/g, c => '\\' + c) + '")' : '';
+            let card = pv.querySelector('.card.lb'); if (card) { card.style.setProperty('--u', cardScale(card, 1)); fitButton(card); }
+            pv.style.zoom = Math.min(1, 350 / (2 * w + 28)).toFixed(3);
+        } catch (error) { pv.innerHTML = '<p class="cfg-hint">Prévia indisponível para este layout.</p>'; }
     }
     /* Abas do popup. Aparência e o texto do Cabeçalho editam o rascunho do template (modalDraft); o modelo do Cabeçalho, Divisões, Folha e grade,
        Box do produto e Rodapé são as seções do painel de configurações (#configBody), que só existe para o template vigente. O texto do cabeçalho tem
@@ -1323,7 +1333,7 @@
         if (!modalDraft || !cfgDraft || cfgDraft.tid !== modalDraft.tid) return;
         let header = cfgDraft.header; Object.keys(header).forEach(key => delete header[key]); Object.assign(header, modalDraft.header); /* no mesmo objeto: o painel guarda referência a ele */
     }
-    function headerEdited() { clearTimeout(headerEdited.timer); headerEdited.timer = setTimeout(() => { if (modalIsVigente() && cfgDraft) { syncCfgHeaderFromModal(); renderConfigBox(); } }, 250); }
+    const headerEdited = () => paintModalPreview(); /* a cópia para o painel de layout acontece ao trocar de aba e ao salvar */
     function renderModalTabs() {
         let tabs = [['look', 'Aparência'], ['header', 'Cabeçalho']];
         if (modalIsVigente()) [...$('configBody').querySelectorAll('details.cfg-sec')].map(d => d.dataset.sec).filter(title => title !== 'Header').forEach(title => tabs.push([title, title]));
@@ -1346,16 +1356,16 @@
         $('tmLayout').hidden = modalTab === 'look' || (!vigente && modalTab === 'header');
     }
     function showModalTab(tab) {
-        clearTimeout(headerEdited.timer); syncCfgHeaderFromModal(); modalTab = tab; applyModalTab();
+        syncCfgHeaderFromModal(); modalTab = tab; applyModalTab();
         if (modalIsVigente()) renderConfigBox(); /* redesenha com o painel já visível: a miniatura mede a largura dele */
-        applyModalTab(); $('tmScroll').scrollTop = 0;
+        applyModalTab(); paintModalPreview(); $('tmMain').scrollTop = 0;
     }
     /* Fechar sem salvar um template recém-criado (via "+ Novo template") descarta o rascunho por
        completo - ele só passa a existir de verdade (card na galeria, sincronizado com o portalStore)
        depois de "Salvar" (ver saveTemplateModal, que zera isNew antes de chamar closeTemplateModal). */
     function closeTemplateModal() {
         if (modalDraft && modalDraft.isNew) delete S.templateSets[modalDraft.tid];
-        $('templateModalBackdrop').style.display = 'none'; modalDraft = null; clearTimeout(headerEdited.timer);
+        $('templateModalBackdrop').style.display = 'none'; modalDraft = null;
         cfgDraft = null; /* ajustes não salvos de layout são descartados, como o resto do popup; o painel se redesenha na próxima abertura */
     }
     function saveTemplateModal() {
