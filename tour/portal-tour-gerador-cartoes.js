@@ -47,6 +47,8 @@ PortalTour.register('gerador-cartoes', {
         { target: '#deleteSelected', title: 'Excluir selecionados', text: 'Remove os cartões marcados. Uma janela pede a confirmação.', danger: 'Excluir apaga os cartões marcados e não dá para desfazer.' },
         { target: '#addRecord', title: 'Adicionar cartão', text: 'Inclui mais um cartão em branco na lista.' },
         { target: '#fieldName', interact: true, title: 'Nome completo', text: 'O nome como deve sair no cartão. O que você digita aparece na prévia ao lado.' },
+        { target: '#fieldShowName', title: 'Ocultar nome ou cargo', text: 'Só no cartão da FG. O check ao lado do campo tira o nome (ou o cargo) do cartão físico e do digital, e nada muda de lugar. Desmarcado, o campo deixa de ser exigido na revisão.' },
+        { target: '#fieldShowQr', title: 'QR Code do cartão', text: 'Só no cartão da FG. Desmarque para o cartão sair sem QR Code, no físico e no digital. A escolha vale só para o cartão aberto; sem o QR, endereço e telefones ganham a largura toda.' },
         { target: '#fieldPhone', interact: true, title: 'Celular', text: 'DDD mais 9 números (ou 8, se for ramal). O formato é ajustado e conferido na hora.' },
         { target: '#fieldEmail', interact: true, title: 'E-mail', text: 'O e-mail corporativo da pessoa.' },
         { target: '.bc-locked-note', title: 'Elementos protegidos', text: 'Fundo, logo, cores e elementos gráficos da marca não mudam nesta tela. Assim todo cartão sai dentro do padrão.' },

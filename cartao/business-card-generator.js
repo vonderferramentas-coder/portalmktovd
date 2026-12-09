@@ -126,6 +126,10 @@
   var H = canvas.height;
   var renderToken = 0;
   var images = {};
+  // Cartão da FG: nome, cargo e QR Code podem ser ocultados em cada cartão. Registro salvo antes disso não
+  // tem os campos, e "não definido" vale como mostrar.
+  var SHOW_FIELDS = { showQr: $("fieldShowQr"), showName: $("fieldShowName"), showRole: $("fieldShowRole") };
+  var shown = function (r, key) { return template.style !== "fg" || !r || r[key] !== false; };
   var fields = {
     logoVariant: $("fieldLogoVariant"),
     name: $("fieldName"),
@@ -165,6 +169,9 @@
       email: clean(obj.email),
       website: clean(obj.website),
       logoVariant: obj.logoVariant === "fg-ico" ? "fg-ico" : "fg",
+      showQr: obj.showQr !== false,
+      showName: obj.showName !== false,
+      showRole: obj.showRole !== false,
       selected: false,
       reviewed: false,
       approved: false,
@@ -336,6 +343,9 @@
       fields[key].disabled = !r;
       fields[key].value = r ? r[key] || "" : "";
     });
+    Object.keys(SHOW_FIELDS).forEach(function (key) { SHOW_FIELDS[key].disabled = !r; SHOW_FIELDS[key].checked = shown(r, key); });
+    fields.name.disabled = !r || !shown(r, "showName");
+    fields.role.disabled = !r || !shown(r, "showRole");
     $("editorTitle").textContent = r ? (r.name || "Cartão sem nome") : "Selecione um cartão";
     renderNameBoldPicker(r);
     renderPhoneValidations(!!(r && r.reviewed));
@@ -724,8 +734,8 @@
     var issues = [];
     r.landline = formatPhone(r.landline, "landline");
     r.phone = formatPhone(r.phone, "mobile");
-    if (!r.name) issues.push({ blocking: true, message: "Nome completo não informado." });
-    if (!r.role) issues.push({ blocking: true, message: "Cargo não informado." });
+    if (!r.name && shown(r, "showName")) issues.push({ blocking: true, message: "Nome completo não informado." });
+    if (!r.role && shown(r, "showRole")) issues.push({ blocking: true, message: "Cargo não informado." });
     var landlineCheck = validatePhone(r.landline, "landline", false);
     // Se o Telefone já cadastra o único número do cartão (ex.: planilha com coluna única "FONE"),
     // o Celular deixa de ser obrigatório.
@@ -735,7 +745,8 @@
     if (!r.email) issues.push({ blocking: true, message: "E-mail não informado." });
     if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) issues.push({ blocking: true, message: "Confira o formato do e-mail." });
     if (r.website && !/[.]/.test(r.website)) issues.push({ blocking: false, message: "Confira o endereço do site: não foi encontrado um domínio completo." });
-    var scan = (r.name + " " + r.role + " " + r.address).toLowerCase();
+    var shownName = shown(r, "showName") ? r.name : "", shownRole = shown(r, "showRole") ? r.role : "";
+    var scan = (shownName + " " + shownRole + " " + r.address).toLowerCase();
     // Palavras comuns em nome, cargo e endereço de cartão de visitas que costumam ser digitadas
     // sem acento. Cada entrada só dispara quando a forma exata sem acento aparece - se a pessoa já
     // escreveu certo, o regex não bate e nada é sugerido.
@@ -744,7 +755,7 @@
     });
     // Palavra repetida em sequência (ex.: "da da", "Rua Rua") - erro comum de copiar/colar.
     var dupSeen = {};
-    var dupSource = [r.name, r.role, r.address].join(" ");
+    var dupSource = [shownName, shownRole, r.address].join(" ");
     var dupMatch;
     DUP_WORD_RE.lastIndex = 0;
     while ((dupMatch = DUP_WORD_RE.exec(dupSource))) {
@@ -763,7 +774,7 @@
     var roleWords = [];
     var roleWordRe = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g;
     var roleMatch;
-    while ((roleMatch = roleWordRe.exec(r.role))) roleWords.push({ text: roleMatch[0], key: normalize(roleMatch[0]) });
+    while ((roleMatch = roleWordRe.exec(shownRole))) roleWords.push({ text: roleMatch[0], key: normalize(roleMatch[0]) });
     for (var wi = 0; wi < roleWords.length - 1; wi++) {
       var nounWord = roleWords[wi];
       var adjWord = roleWords[wi + 1];
@@ -809,6 +820,25 @@
     renderIssues(r);
     if (ev.target.name === "name") renderNameBoldPicker(r);
     renderPhoneValidations(false);
+    $("approveCurrent").disabled = true;
+    $("approveCurrent").checked = false;
+  }
+
+  // Check de mostrar/ocultar (QR Code, nome, cargo) no cartão da FG: igual a editar um campo, o cartão volta a precisar de revisão
+  function showChanged(ev) {
+    var r = current();
+    if (!r) return;
+    r[ev.target.dataset.show] = ev.target.checked;
+    r.reviewed = false;
+    r.approved = false;
+    r.issues = [];
+    save();
+    $("saveState").textContent = "Alterações salvas localmente";
+    renderEditor();
+    renderRecords();
+    renderStats();
+    updateFlow();
+    renderCanvas(r);
     $("approveCurrent").disabled = true;
     $("approveCurrent").checked = false;
   }
@@ -1147,25 +1177,33 @@
     }
     ctx.fillStyle = "#fff";
     ctx.fillRect(W * .75, H * .30, W * .23, H * .27);
-    ctx.fillRect(85, H * .64, fgQr.x - 160, H * .32);
+    var textRight = shown(r, "showQr") ? fgQr.x : FG_RIGHT;
+    ctx.fillRect(85, H * .64, textRight - 160, H * .32);
+    // Sem QR: cobre o que a arte-base tiver nesse canto, antes do texto, que agora pode passar por ali.
+    if (!shown(r, "showQr")) ctx.fillRect(fgQr.x, fgQr.y, fgQr.size, fgQr.size);
     ctx.fillStyle = FG_GRAY;
     ctx.textAlign = "right";
-    ctx.font = "700 81.14px Swiss721,Arial Narrow,Arial,sans-serif";
-    ctx.fillText(r.name || "Nome", FG_RIGHT, 447.43);
-    ctx.font = "400 59.97px Swiss721,Arial Narrow,Arial,sans-serif";
-    ctx.fillText(r.role || "Cargo", FG_RIGHT, 517.95);
+    // Nome ou cargo ocultos: só some o texto, nada muda de lugar. Sem QR, endereço e telefones ganham a largura toda.
+    if (shown(r, "showName")) {
+      ctx.font = "700 81.14px Swiss721,Arial Narrow,Arial,sans-serif";
+      ctx.fillText(r.name || "Nome", FG_RIGHT, 447.43);
+    }
+    if (shown(r, "showRole")) {
+      ctx.font = "400 59.97px Swiss721,Arial Narrow,Arial,sans-serif";
+      ctx.fillText(r.role || "Cargo", FG_RIGHT, 517.95);
+    }
     ctx.textAlign = "left";
     ctx.font = "400 48.59px Swiss721,Arial Narrow,Arial,sans-serif";
-    var addressLines = wrapText(r.address, fgQr.x - FG_LEFT - 55, 2);
+    var addressLines = wrapText(r.address, textRight - FG_LEFT - 55, 2);
     addressLines.forEach(function (line, i) { ctx.fillText(line, FG_LEFT, 805.18 + i * FG_LINE); });
     // Telefones e E-mail/Site têm âncoras fixas no original. Nunca descem quando o endereço quebra.
     var phoneLine = [r.phone ? "Celular: " + r.phone : "", r.landline ? "Telefone: " + r.landline : ""].filter(Boolean).join(FG_INLINE_SEPARATOR);
-    fitText(phoneLine, fgQr.x - FG_LEFT - 55, 48.59, 400);
+    fitText(phoneLine, textRight - FG_LEFT - 55, 48.59, 400);
     ctx.fillText(phoneLine, FG_LEFT, 921.81);
     ctx.font = "400 48.59px Swiss721,Arial Narrow,Arial,sans-serif";
     var contact = [r.email, r.website].filter(Boolean).join(FG_INLINE_SEPARATOR);
     ctx.fillText(contact, FG_LEFT, 980.12);
-    drawContactQr(r, fgQr);
+    if (shown(r, "showQr")) drawContactQr(r, fgQr);
   }
 
   // ==== GRUPO OVD (estilo "ovd") ====
@@ -1897,10 +1935,11 @@
     var name = digitalNameLines(c, titleCase(r.name) || "Nome Sobrenome", 47.9, 520);
     var lineGap = name.px * 1.1;
     c.font = "700 " + name.px + "px " + DIGITAL_FONT;
-    name.lines.forEach(function (line, i) { c.fillText(line, DIGITAL_W / 2, 270 + i * lineGap); });
-    drawCentered(c, titleCase(r.role) || "Cargo", 322 + (name.lines.length - 1) * lineGap, 400, 35.4, 520);
+    // Oculto: só some o item (o cargo fica onde estava, abaixo do espaço do nome).
+    if (shown(r, "showName")) name.lines.forEach(function (line, i) { c.fillText(line, DIGITAL_W / 2, 270 + i * lineGap); });
+    if (shown(r, "showRole")) drawCentered(c, titleCase(r.role) || "Cargo", 322 + (shown(r, "showName") ? name.lines.length - 1 : 0) * lineGap, 400, 35.4, 520);
     var qr = DIGITAL_QR[variant];
-    drawContactQr(r, { x: (DIGITAL_W - qr.size) / 2, y: qr.cy - qr.size / 2, size: qr.size }, c);
+    if (shown(r, "showQr")) drawContactQr(r, { x: (DIGITAL_W - qr.size) / 2, y: qr.cy - qr.size / 2, size: qr.size }, c);
     c.fillStyle = "#fff";
     drawCentered(c, digitalSite(r), 1049, 700, 29.2, 420);
     c.setTransform(1, 0, 0, 1, 0, 0);
@@ -2520,6 +2559,7 @@
       });
     });
     Object.keys(fields).forEach(function (key) { fields[key].addEventListener("input", fieldChanged); });
+    Object.keys(SHOW_FIELDS).forEach(function (key) { SHOW_FIELDS[key].dataset.show = key; SHOW_FIELDS[key].addEventListener("change", showChanged); });
     $("reviewCurrent").addEventListener("click", function () { var r = current(); if (r) reviewRecord(r); });
     $("approveCurrent").addEventListener("change", function () {
       var r = current();
