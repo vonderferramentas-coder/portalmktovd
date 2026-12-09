@@ -3133,3 +3133,4 @@ button:disabled {
 .cfg-grp > .cfg-toggle { padding: 4px 0; }
 
 .cfg-lbl { display: flex; align-items: center; gap: 8px; }
+#templateModalBody[data-hdtext="off"] [data-tm-group="header-text"] { display: none; }
