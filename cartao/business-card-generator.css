@@ -70,5 +70,5 @@
 .bc-record{user-select:none}
 .bc-toggle{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;cursor:pointer}.bc-toggle[hidden]{display:none}
 .bc-field>.bc-input-row{display:flex;align-items:center;gap:10px;margin:0;font-size:inherit;font-weight:inherit;text-transform:none;letter-spacing:0;color:inherit}.bc-input-row input[type=text],.bc-input-row input:not([type]){flex:1;min-width:0}
-.bc-field .bc-input-row input.bc-show{flex:none;width:18px;height:18px;padding:0;margin:0;cursor:pointer}.bc-input-row input.bc-show[hidden]{display:none}
+.bc-field .bc-input-row input.bc-show{flex:none;width:20px;height:20px;padding:0;margin:0;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--text) 42%,transparent);border-radius:5px;background:linear-gradient(var(--accent),var(--accent)) center/0 0 no-repeat}.bc-field .bc-input-row input.bc-show:checked{background-size:100% 100%;border-color:var(--accent)}.bc-input-row input.bc-show[hidden]{display:none}
 .bc-input-row input:not(.bc-show):disabled{opacity:.5}
