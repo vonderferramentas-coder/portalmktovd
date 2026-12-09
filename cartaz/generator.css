@@ -2889,7 +2889,8 @@ button:disabled {
     margin: 0 0 16px;
 }
 .cg-work-add {
-    margin: 0 12px 16px 0;
+    width: 100%;
+    margin: 0 0 12px;
     padding: 8px 14px;
 }
 @media (max-width: 900px) {

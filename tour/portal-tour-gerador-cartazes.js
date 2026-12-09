@@ -68,7 +68,7 @@ PortalTour.register('gerador-cartazes', {
       steps: [
         { when: () => !hasWork(), title: 'Importe uma planilha primeiro', text: 'Este passeio mostra a área de trabalho, que só aparece depois de importar a planilha (ou abrir uma planilha salva). Faça isso e refaça o passeio.' },
         { ...goStep('work', 'Clique em "Montar cartazes".'), when: () => hasWork() && notOnStep('work')() },
-        { target: '#manualItemBtn2', title: 'Adicionar item', text: 'Faltou um produto na planilha? Adicione aqui, sem voltar à primeira etapa.' },
+        { target: '#manualItemBtn2', title: 'Adicionar item', text: 'Faltou um produto na planilha? Adicione aqui, na lista de páginas, sem voltar à primeira etapa.' },
         { target: '#work .pages', title: 'Lista de páginas', text: 'Cada página A4 ou A3 que será impressa, agrupada por marca. Clique numa página para ver na prévia. As marcas seguem a ordem da planilha. Arraste uma marca (ou use Alt+↑ / Alt+↓) para mudar; o menu de três pontinhos volta à ordem da planilha ou ordena de A a Z. Em Seções, a faixa da marca pode ocupar a linha inteira, só a largura dos cards ou aparecer em cada card (Configurações do cartaz, Folha e grade). Com marcas em seções, quando a marca continua em outra folha aparecem atalhos para ir a cada uma.' },
         { target: '#pagesMenuBtn', title: 'Opções da lista', text: 'Ações sobre as páginas, como dividir uma marca em mais de uma página.' },
         { target: '#linkBar', title: 'Marcas vinculadas', text: 'Quando duas marcas dividem a mesma folha, ficam vinculadas aqui.' },
