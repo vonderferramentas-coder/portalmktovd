@@ -1183,6 +1183,7 @@
                 '<div class="cfg-field"><span>Modelo do header' + tip('Completo: título, subtítulo e logo do evento (os textos ficam no topo desta aba). Compacto: logo e aviso num único box. Personalizado: uma imagem sua no topo da folha.') + '</span>' + seg('headerMode', config.headerMode, [['full', 'Header completo'], ['compact', 'Header compacto'], ['custom', 'Header personalizado']]) + '</div>'
                 + (config.headerMode === 'custom' ? '<div class="cfg-field"><span>Imagem do header' + tip('Ocupa toda a largura do topo da folha.') + '</span><label class="upload">' + (img.url ? 'Trocar imagem' : 'Enviar imagem') + '<input type="file" id="cfgHdImg" accept="image/png,image/jpeg,image/webp"></label>' + (img.url ? '<small>' + e(img.name) + '</small>' : '') + '</div>' : config.headerMode === 'full'
                     ? '<div class="cfg-field"><span>Posição do título e da logo' + tip(hdrHint) + '</span>' + seg('headerAlign', config.headerAlign || 'left', [['left', 'Texto à esquerda'], ['right', 'Texto à direita'], ['center', 'Centralizado']]) + '</div>'
+                    + (modalDraft ? field('hdText', 'Texto do cabeçalho', 'cfgTextOn', modalDraft.header.textOn !== false, headerFieldsHtml(modalDraft.header)) : '')
 
                     : '<div class="cfg-field"><span>Posição do header' + tip('Logo do evento e aviso num único box, no espaço de um card: até ' + compactCap + ' produtos por A4.') + '</span>' + seg('headerCorner', config.headerCorner, [['tl', 'Superior esquerdo'], ['tr', 'Superior direito'], ['bl', 'Inferior esquerdo'], ['br', 'Inferior direito']], 'cfg-seg-2') + '</div>'
                     + field('attnTitle', 'Título do aviso', 'cfgAttnTitleOn', config.attentionTitleOn !== false, lab('Título', '<input id="cfgAttentionTitle" maxlength="40" value="' + e(config.attentionTitle) + '">', 'grow'))
@@ -1241,6 +1242,9 @@
         body.querySelectorAll('[data-division]').forEach(input => input.onchange = () => { let used = divisionsFor(config).map(d => d.id); config.divisions = DIVISIONS.map(d => d.id).filter(id => id === input.dataset.division ? input.checked : used.includes(id)); commit(); });
         body.querySelectorAll('[data-division-color]').forEach(input => input.onchange = () => { config.divisionColors = { ...config.divisionColors, [input.dataset.divisionColor]: input.value }; commit(); });
         $('cfgReset').disabled = Object.keys(defaultConfig(tid)).every(key => JSON.stringify(config[key]) === JSON.stringify(defaultConfig(tid)[key])); $('cfgReset').onclick = async () => { if (modalDraft && !(await SavedLibrary.ask({ title: 'Restaurar o layout padrão?', text: 'Todas as abas de layout (divisões, folha e grade, box do produto, rodapé) voltam ao padrão. Só vale depois de Salvar.', ok: 'Restaurar', cancel: 'Cancelar' }))) return; draft.config = defaultConfig(tid); commit(); };
+        let hdBind = (selector, key) => { let el = body.querySelector(selector); if (el && modalDraft) el.onchange = el.oninput = event => { modalDraft.header[key] = event.target.value; headerEdited(); }; }; /* texto do cabeçalho (header completo): grava no rascunho do template */
+        hdBind('[data-header-title]', 'title'); hdBind('[data-header-sub]', 'sub'); hdBind('[data-header-stripe]', 'stripe'); hdBind('[data-header-title-color]', 'titleColor'); hdBind('[data-header-sub-color]', 'subColor');
+        let textOn = body.querySelector('#cfgTextOn'); if (textOn && modalDraft) textOn.onchange = () => { modalDraft.header.textOn = textOn.checked; headerEdited(); renderConfigBox(); };
         body.querySelector('#cfgDiscard').onclick = () => { cfgDraft = null; renderConfigBox(); };
         const applyDraft = quiet => {
             let headerChanged = JSON.stringify(header) !== JSON.stringify(set.header), configChanged = JSON.stringify(config) !== JSON.stringify(set.config);
@@ -1272,6 +1276,7 @@
        texto e "vigente" - e só é gravado de verdade (saveTemplatePiece + espelho na prévia) quando o
        usuário clica Salvar; Cancelar/X descartam o rascunho sem tocar em S.templateSets. */
     let modalDraft = null;
+    const hostedText = d => modalIsVigente() && S.templateSets[d.tid].config.layout === 'liveshop'; /* no template vigente de layout Live Shop, o texto do cabeçalho fica dentro do Header completo (aba Cabeçalho) */
     function templateModalBodyHtml(d) {
         let vigenteAgora = S.activeTemplate === d.tid;
         return '<div class="cg-template-modal-head"><input type="text" class="cg-template-name-input" maxlength="40" autocomplete="off" id="tmName" value="' + e(d.name) + '">'
@@ -1280,7 +1285,7 @@
             + '<div class="cg-template-group" data-tm-group="look"><h3>Fundo</h3><div class="cfg-seg" role="group">' + [['image', 'Imagem'], ['color', 'Cor sólida']].map(([value, label]) => '<button type="button" data-bg-mode="' + value + '" aria-pressed="' + ((d.header.bgMode === 'color') === (value === 'color')) + '">' + label + '</button>').join('') + '</div>'
             + (d.header.bgMode === 'color' ? '<label class="cg-header-colors">Cor do fundo<input type="color" data-bg-color value="' + e(d.header.bgColor) + '"></label>' : '<div class="cg-template-slots">' + templateSlotHtml('A4', d) + templateSlotHtml('A3', d) + '</div>') + '</div>'
             + '<div class="cg-template-group" data-tm-group="look"><div class="cfg-toggle"><span><b>Logo</b></span><input type="checkbox" class="cfg-switch" id="tmLogoOn" aria-label="Logo"' + (d.header.logoOn !== false ? ' checked' : '') + '></div>' + (d.header.logoOn !== false ? logoSlotHtml(d) : '') + '</div>'
-            + '<div class="cg-template-group" data-tm-group="header-text"><div class="cfg-toggle"><span><b>Texto do cabeçalho</b></span><input type="checkbox" class="cfg-switch" id="tmTextOn" aria-label="Texto do cabeçalho"' + (d.header.textOn !== false ? ' checked' : '') + '></div>' + (d.header.textOn !== false ? headerFieldsHtml(d.header) : '') + '</div>'
+            + (hostedText(d) ? '' : '<div class="cg-template-group" data-tm-group="header-text"><div class="cfg-toggle"><span><b>Texto do cabeçalho</b></span><input type="checkbox" class="cfg-switch" id="tmTextOn" aria-label="Texto do cabeçalho"' + (d.header.textOn !== false ? ' checked' : '') + '></div>' + (d.header.textOn !== false ? headerFieldsHtml(d.header) : '') + '</div>')
             + '</div>';
     }
     function renderTemplateModalBody() {
@@ -1307,7 +1312,7 @@
         await ensureHeavy(tid); let set = S.templateSets[tid];
         modalDraft = { tid, isNew: !!isNew, name: set.name, A4: set.A4, A3: set.A3, A4Name: set.A4Name, A3Name: set.A3Name, logo: set.logo, logoName: set.logoName, header: { ...set.header }, active: S.activeTemplate === tid };
         $('templateModalTitle').textContent = isNew ? 'Novo template' : 'Editar ' + set.name;
-        modalTab = 'look'; cfgDraft = null; renderTemplateModalBody();
+        modalTab = 'look'; cfgDraft = null; cfgOpen.add('f:hdText'); renderTemplateModalBody();
         $('templateModalBackdrop').style.display = 'flex';
         if (modalIsVigente()) renderConfigBox(); /* o painel de layout é do template vigente; as abas dependem das seções que ele desenha */
         renderModalTabs(); paintModalPreview(); $('tmMain').scrollTop = 0;

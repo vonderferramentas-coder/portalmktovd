@@ -3134,3 +3134,8 @@ button:disabled {
 
 .cfg-lbl { display: flex; align-items: center; gap: 8px; }
 #templateModalBody[data-hdtext="off"] [data-tm-group="header-text"] { display: none; }
+/* o "i" de ajuda abre ao passar o mouse ou ao focar pelo teclado; depois de clicar com o mouse, não fica preso aberto */
+.cfg-tip:focus-within .cg-tip-text { display: none; }
+.cfg-tip:hover .cg-tip-text, .cfg-tip:has(:focus-visible) .cg-tip-text { display: block; }
+.cfg-tip:focus-within .cg-tip-btn:not(:hover):not(:focus-visible) { background: transparent; border-color: var(--cg-line); color: var(--cg-muted); }
+#templateModalBody .cg-template-groups:empty { display: none; }
