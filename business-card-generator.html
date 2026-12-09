@@ -86,13 +86,17 @@
                   deste cartão</span><select id="fieldLogoVariant" name="logoVariant">
                   <option value="fg">Ferramentas Gerais</option>
                   <option value="fg-ico">Ferramentas Gerais + ICO</option>
-                </select></label><label class="bc-field bc-field-wide"><span>Nome completo</span><input id="fieldName"
-                  name="name" spellcheck="true" maxlength="80"></label>
+                </select></label><label class="bc-toggle bc-field-wide" data-fg-only hidden><input type="checkbox"
+                  id="fieldShowQr"><span>QR Code neste cartão</span></label><label class="bc-field bc-field-wide"><span>Nome completo</span><span
+                  class="bc-input-row"><input id="fieldName" name="name" spellcheck="true" maxlength="80"><input
+                    type="checkbox" class="bc-show" id="fieldShowName" data-fg-only hidden title="Mostrar o nome no cartão"
+                    aria-label="Mostrar o nome no cartão"></span></label>
               <div class="bc-field bc-field-wide" id="nameBoldField" hidden><span>Nome fantasia</span>
                 <div class="bc-name-bold-words" id="nameBoldWords"></div><small class="bc-field-hint">Clique nas
                   palavras que devem ficar em negrito (nome de destaque do cartão).</small>
-              </div><label class="bc-field bc-field-wide"><span>Cargo</span><input id="fieldRole" name="role"
-                  spellcheck="true" maxlength="90"></label><label
+              </div><label class="bc-field bc-field-wide"><span>Cargo</span><span class="bc-input-row"><input id="fieldRole"
+                    name="role" spellcheck="true" maxlength="90"><input type="checkbox" class="bc-show" id="fieldShowRole"
+                    data-fg-only hidden title="Mostrar o cargo no cartão" aria-label="Mostrar o cargo no cartão"></span></label><label
                 class="bc-field bc-field-wide"><span>Endereço</span><textarea id="fieldAddress" name="address"
                   spellcheck="true" rows="3" maxlength="220"></textarea></label><label
                 class="bc-field"><span>Celular</span><input id="fieldPhone" name="phone" inputmode="tel" maxlength="15"
