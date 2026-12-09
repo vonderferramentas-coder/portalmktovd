@@ -49,12 +49,6 @@
     font-weight: bold;
     text-transform: uppercase;
 }
-.import {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin: 24px 0;
-}
 .box {
     background: var(--cg-card);
     border: 1px solid var(--cg-line);
@@ -509,7 +503,6 @@ button:disabled {
     border-radius: 7px;
 }
 @media(max-width:900px) {
-    .import,
     .work {
         grid-template-columns: 1fr;
     }
@@ -535,7 +528,11 @@ button:disabled {
     /* visibility:hidden acima nao tira esses elementos do fluxo (continuam ocupando altura, so ficam invisiveis) - a pagina toda contava como "alta" o suficiente pra sobrar uma segunda folha com so uma tira do fundo do cartaz, principalmente com "Margens: Nenhuma" no dialogo de impressao (usa a folha inteira, sem a margem padrao do navegador que escondia essa sobra por acaso). display:none tira mesmo do fluxo - sao os unicos elementos visiveis fora de .preview */
     .portal-sidebar,
     .cg>header,
-    .import,
+    .cg-flow,
+    .cg-hero,
+    .cg-step-lead,
+    .cg-dashboard,
+    .cg-groupby,
     .pages,
     .box>.k,
     .box>h2,
@@ -937,26 +934,10 @@ button:disabled {
 .cg-box-head h2 {
     margin: 0;
 }
-.import > .box:not(.cg-dashboard) {
-    display: flex;
-    flex-direction: column;
-}
-.import .upload {
-    position: relative;
-    margin: 0;
-    flex: 1;
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    text-align: center;
-}
 .cg-manual-item-btn {
-    margin-top: 10px;
-    background: var(--cg-btn-bg);
-    color: var(--cg-ink);
-    border: 1px solid var(--cg-line);
+    background: var(--accent-weak);
+    color: var(--cg-accent);
+    border: 1px solid var(--accent);
 }
 .cg-manual-item-dialog {
     width: min(460px, calc(100vw - 32px));
@@ -2651,3 +2632,272 @@ button:disabled {
 .pages .row-fill button { width: auto; margin: 0; padding: 8px; border: 1px solid var(--cg-line); border-radius: 8px; background: var(--cg-btn-bg); color: var(--cg-ink); font-size: 12px; font-weight: 600; cursor: pointer; }
 .pages .row-fill button:hover { background: var(--cg-accent-weak); }
 .pages .row-fill button[aria-pressed="true"] { border-color: var(--cg-accent); background: var(--cg-accent-weak); }
+
+/* Etapas da tela (1 Criar ou abrir, 2 Template, 3 Montar cartazes) e tela inicial com a escolha entre novo e já criado */
+.cg-step[hidden] {
+    display: none;
+}
+.cg-flow {
+    display: flex;
+    align-items: center;
+    margin: 24px 0 20px;
+    padding: 12px 16px;
+    background: var(--cg-card);
+    border: 1px solid var(--cg-line);
+    border-radius: 16px;
+}
+.cg-flow > i {
+    flex: 1;
+    min-width: 24px;
+    height: 1px;
+    margin: 0 12px;
+    background: var(--cg-line);
+}
+.cg-flow-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px -8px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: var(--cg-muted);
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.cg-flow-step:hover {
+    color: var(--cg-ink);
+    background: var(--surface-muted);
+}
+.cg-flow-step:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.cg-flow-step > span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--cg-line);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+.cg-flow-step strong,
+.cg-flow-step small {
+    display: block;
+    white-space: nowrap;
+}
+.cg-flow-step strong {
+    font-size: 14px;
+}
+.cg-flow-step small {
+    margin-top: 1px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.cg-flow-step.is-active,
+.cg-flow-step.is-complete {
+    color: var(--cg-ink);
+}
+.cg-flow-step.is-active > span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+.cg-flow-step.is-complete > span {
+    background: var(--accent-weak);
+    border-color: transparent;
+    color: var(--cg-accent);
+}
+.cg-hero {
+    display: grid;
+    grid-template-columns: minmax(340px, 1fr) minmax(320px, .8fr);
+    min-height: 380px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: var(--cg-card);
+    border: 1px solid var(--cg-line);
+    border-radius: 20px;
+}
+.cg-hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
+}
+.cg-hero-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 12px;
+}
+.cg-hero-title h2 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: -.03em;
+}
+.cg-hero-copy p {
+    max-width: 560px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+}
+.cg-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+.cg-hero-actions .upload,
+.cg-hero-actions .cg-manual-item-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 18px 12px 12px;
+    border-radius: 12px;
+    text-align: left;
+}
+.cg-hero-actions .upload {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.cg-hero-actions strong,
+.cg-hero-actions small {
+    display: block;
+}
+.cg-hero-actions strong {
+    font-size: 14px;
+}
+.cg-hero-actions small {
+    margin-top: 1px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+.cg-hero-actions .upload small {
+    opacity: .85;
+}
+.cg-hero-actions .cg-manual-item-btn small {
+    color: var(--cg-muted);
+}
+.cg-act-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 8px;
+    font-size: 17px;
+}
+.cg-hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 32px;
+    background: #24262b;
+}
+.cg-v-sheet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 190px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+    color: #18242d;
+    font-size: 11px;
+}
+.cg-v-sheet span {
+    padding: 4px 0;
+    background: #eceef0;
+    color: #68686a;
+    text-align: center;
+}
+.cg-v-sheet b {
+    padding: 6px 4px;
+    background: #2c2f36;
+    color: #fff;
+    text-align: center;
+}
+.cg-v-sheet em {
+    height: 22px;
+    border-top: 1px solid #e5e5e3;
+    border-left: 1px solid #e5e5e3;
+}
+.cg-v-arrow {
+    color: #9aa1ac;
+    font-size: 24px;
+}
+.cg-v-poster {
+    width: 130px;
+    aspect-ratio: 1 / 1.414;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+}
+.cg-v-poster i {
+    display: block;
+    height: 22%;
+    background: var(--accent);
+}
+.cg-v-poster div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 8px;
+}
+.cg-v-poster u {
+    display: block;
+    height: 36px;
+    background: #eceef0;
+    border-radius: 3px;
+}
+.cg-step-lead {
+    margin: 0 0 16px;
+}
+.cg-groupby {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+.cg-work-add {
+    margin: 0 12px 16px 0;
+    padding: 8px 14px;
+}
+@media (max-width: 900px) {
+    .cg-hero {
+        grid-template-columns: 1fr;
+    }
+    .cg-hero-visual {
+        display: none;
+    }
+    .cg-hero-copy {
+        padding: 28px 22px;
+    }
+    .cg-flow {
+        overflow: auto;
+    }
+    .cg-flow-step small {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cg-flow-step {
+        transition: none;
+    }
+}
+.cg-step-next {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+.cg-step-next[hidden],
+.cg-step-next button[hidden] {
+    display: none;
+}

@@ -24,35 +24,44 @@
                     <p class="page-subtitle">Importe a planilha tratada e confira as páginas antes de imprimir.</p>
                 </div><div class="print-actions" data-tour-slot><div class="action-menu"><button id="printMenu" disabled aria-expanded="false"><svg class="print-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Imprimir</button><div id="printMenuList" class="print-submenu" hidden><button id="printBrand"><svg class="print-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Imprimir marca</button><button data-print-format="A3"><svg class="print-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Imprimir todas A3</button><button data-print-format="A4"><svg class="print-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>Imprimir todas A4</button></div></div><div class="action-menu"><button id="exportMenu" disabled aria-expanded="false"><svg class="print-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Exportar</button><div id="exportMenuList" class="print-submenu" hidden><div class="action-menu"><button id="exportPdfMenu" aria-haspopup="true" aria-expanded="false"><svg class="print-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Baixar em PDF</button><div id="exportPdfMenuList" class="print-submenu" hidden><button id="exportPdfBrand">Exportar marca</button><button id="exportPdfAll">Exportar todas as marcas</button><button id="exportPdfPick">Exportar marcas selecionadas…</button></div></div><div class="action-menu"><button id="exportJpgMenu" aria-haspopup="true" aria-expanded="false"><svg class="print-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Baixar em JPG</button><div id="exportJpgMenuList" class="print-submenu" hidden><button id="exportJpgBrand">Exportar marca</button><button id="exportJpgAll">Exportar todas as marcas</button><button id="exportJpgPick">Exportar marcas selecionadas…</button></div></div></div></div><button id="undoBtn" class="secondary" type="button" disabled title="Desfazer a última edição (Ctrl+Z)">Desfazer</button><button id="saveGrid" class="save-grid" type="button" disabled>Salvar grade</button></div>
             </header>
-            <section class="import">
-                <div class="box">
-                    <div class="cg-box-head">
-                        <h2>Importar itens</h2>
-                        <span class="cg-tip"><button type="button" class="cg-tip-btn" aria-label="Como preparar a planilha" aria-describedby="importTip">i</button>
-                            <span class="cg-tip-text" id="importTip" role="tooltip"><strong>Como preparar a planilha</strong><span class="cg-tip-p">Envie um arquivo do Excel (.xlsx ou .xls) com uma linha por produto. Ele precisa ter o <b>código do produto</b> (Código OVD) e o <b>nome que aparece no cartaz</b> (título). Código de barras, descrição, marca, quantidade mínima e links entram quando a planilha tiver, em qualquer template.</span><span class="cg-tip-p">Não precisa se preocupar com o nome das colunas: o sistema reconhece cada uma sozinho, mesmo com nomes parecidos. Se houver duas colunas de código de barras, vale a marcada como “correto”; as “antigas” são ignoradas.</span><span class="cg-tip-p">Depois de selecionar o arquivo, confira as páginas na prévia antes de imprimir.</span></span></span>
-                    </div>
-                    <label
-                        class="upload">Selecionar planilha<input id="sheet" type="file" accept=".xlsx,.xls"></label>
-                    <label class="cg-groupby" id="groupByBox" hidden>Agrupar por <select id="groupBy" aria-label="Agrupar cards por coluna da planilha"></select></label>
-                    <button type="button" id="manualItemBtn" class="secondary cg-manual-item-btn">+ Adicionar item manualmente</button>
+            <nav class="cg-flow" id="cgFlow" aria-label="Etapas do gerador">
+                <div class="cg-flow-step is-active" data-step="start" role="button" tabindex="0" aria-current="step"><span>1</span>
+                    <div><strong>Criar ou abrir</strong><small>Planilha ou já criado</small></div>
+                </div><i></i>
+                <div class="cg-flow-step" data-step="template" role="button" tabindex="0"><span>2</span>
+                    <div><strong>Template</strong><small>Fundo e configurações</small></div>
+                </div><i></i>
+                <div class="cg-flow-step" data-step="work" role="button" tabindex="0"><span>3</span>
+                    <div><strong>Montar cartazes</strong><small>Páginas, revisão e exportação</small></div>
                 </div>
-                <section class="box cg-dashboard" aria-label="Resumo da importação">
-                    <h2>Resumo</h2>
-                    <div class="cg-metrics">
-                        <div><strong id="metricBrands">0</strong><span>Marcas</span></div>
-                        <div><strong id="metricProducts">0</strong><span>Produtos</span></div>
-                        <div><strong id="metricBarcodes">0</strong><span>Sem cód. barras</span></div>
-                        <div><strong id="metricCodes">0</strong><span>Códigos ocultos</span></div>
-                        <div><strong id="metricA4">0</strong><span>Páginas A4</span></div>
-                        <div><strong id="metricA3">0</strong><span>Páginas A3</span></div>
-                        <div class="metric-link" id="metricIssuesBox" role="button" tabindex="0" title="Abrir a validação dos textos"><strong id="metricIssues">0</strong><span>Observações nos textos</span></div>
+            </nav>
+            <div class="cg-step" id="stepStart" data-step-panel="start">
+                <section class="cg-hero">
+                    <div class="cg-hero-copy"><span class="k">Comece por aqui</span>
+                        <div class="cg-hero-title"><h2>Importe uma planilha ou abra um já criado</h2>
+                            <span class="cg-tip"><button type="button" class="cg-tip-btn" aria-label="Como preparar a planilha" aria-describedby="importTip">i</button>
+                            <span class="cg-tip-text" id="importTip" role="tooltip"><strong>Como preparar a planilha</strong><span class="cg-tip-p">Envie um arquivo do Excel (.xlsx ou .xls) com uma linha por produto. Ele precisa ter o <b>código do produto</b> (Código OVD) e o <b>nome que aparece no cartaz</b> (título). Código de barras, descrição, marca, quantidade mínima e links entram quando a planilha tiver, em qualquer template.</span><span class="cg-tip-p">Não precisa se preocupar com o nome das colunas: o sistema reconhece cada uma sozinho, mesmo com nomes parecidos. Se houver duas colunas de código de barras, vale a marcada como “correto”; as “antigas” são ignoradas.</span><span class="cg-tip-p">Depois de selecionar o arquivo, confira as páginas na prévia antes de imprimir.</span></span>
+                        </div>
+                        <p>Cada linha da planilha vira um produto no cartaz. Depois de importar, você escolhe o template e confere as páginas antes de imprimir.</p>
+                        <div class="cg-hero-actions">
+                            <label class="upload"><span class="cg-act-icon" aria-hidden="true">↑</span><span><strong>Selecionar planilha</strong><small>.xlsx ou .xls, já tratada</small></span><input id="sheet" type="file" accept=".xlsx,.xls"></label>
+                            <button type="button" id="manualItemBtn" class="secondary cg-manual-item-btn"><span class="cg-act-icon" aria-hidden="true">+</span><span><strong>Adicionar item manualmente</strong><small>Começar sem planilha</small></span></button>
+                        </div>
+                    </div>
+                    <div class="cg-hero-visual" aria-hidden="true">
+                        <div class="cg-v-sheet"><span>A</span><span>B</span><span>C</span><b>Código</b><b>Título</b><b>Marca</b><em></em><em></em><em></em><em></em><em></em><em></em></div>
+                        <div class="cg-v-arrow">→</div>
+                        <div class="cg-v-poster"><i></i><div><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
                     </div>
                 </section>
-            </section>
             <section class="box cg-library" id="gridLibrary" aria-labelledby="gridLibraryTitle">
                 <div class="cg-box-head"><h2 id="gridLibraryTitle">Já criados</h2></div>
                 <p class="cg-library-desc">Abra uma planilha que a equipe já salvou e continue de onde parou.</p><div id="savedGrids" class="cg-saved-grids" aria-live="polite"></div>
             </section>
+
+            </div>
+            <div class="cg-step" id="stepTemplate" data-step-panel="template" hidden>
+                <p class="cg-step-lead">Escolha o fundo do evento e ajuste o layout do cartaz. Quando terminar, siga para <strong>Montar cartazes</strong>.</p>
             <details class="box cg-fold cg-templates" id="templatesFold">
                 <summary>
                     <h2>Template do cartaz</h2>
@@ -71,6 +80,23 @@
                 </summary>
                 <div class="cg-config-body" id="configBody"></div>
             </details>
+                <div class="cg-step-next"><button type="button" id="goWork" hidden>Continuar para montar os cartazes →</button></div>
+            </div>
+            <div class="cg-step" id="stepWork" data-step-panel="work" hidden>
+                <button type="button" id="manualItemBtn2" class="secondary cg-manual-item-btn cg-work-add">+ Adicionar item manualmente</button>
+                <label class="cg-groupby" id="groupByBox" hidden>Agrupar por <select id="groupBy" aria-label="Agrupar cards por coluna da planilha"></select></label>
+                <section class="box cg-dashboard" aria-label="Resumo da importação">
+                    <h2>Resumo</h2>
+                    <div class="cg-metrics">
+                        <div><strong id="metricBrands">0</strong><span>Marcas</span></div>
+                        <div><strong id="metricProducts">0</strong><span>Produtos</span></div>
+                        <div><strong id="metricBarcodes">0</strong><span>Sem cód. barras</span></div>
+                        <div><strong id="metricCodes">0</strong><span>Códigos ocultos</span></div>
+                        <div><strong id="metricA4">0</strong><span>Páginas A4</span></div>
+                        <div><strong id="metricA3">0</strong><span>Páginas A3</span></div>
+                        <div class="metric-link" id="metricIssuesBox" role="button" tabindex="0" title="Abrir a validação dos textos"><strong id="metricIssues">0</strong><span>Observações nos textos</span></div>
+                    </div>
+                </section>
             <section class="work" id="work" hidden>
                 <aside class="box pages">
                     <div class="pages-head">
@@ -89,6 +115,8 @@
                     <div class="preview" id="preview"></div>
                 </section>
             </section>
+
+            </div>
             <dialog class="cg-dialog" id="cutDialog" aria-labelledby="cutDialogTitle"><form method="dialog"><button value="cancel" class="cg-dialog-close" aria-label="Fechar">&times;</button><h2 id="cutDialogTitle">Linhas fora do cartão</h2><p id="cutDialogText"></p><div class="cg-dialog-actions"><button value="sheet" type="submit">Tratar na planilha</button><button class="save-grid" value="consult" type="submit">Substituir por "Consulte códigos"</button></div></form></dialog>
             <dialog class="cg-dialog" id="barcodeDialog" aria-labelledby="barcodeDialogTitle"><form method="dialog"><button value="cancel" class="cg-dialog-close" aria-label="Fechar">&times;</button><h2 id="barcodeDialogTitle">Código de barras</h2><p id="barcodeDialogText"></p><label for="barcodeInput">Código de barras</label><input id="barcodeInput" name="barcode" inputmode="numeric" autocomplete="off" maxlength="20"><p class="cg-dialog-status" id="barcodeStatus" role="status"></p><div class="cg-dialog-actions"><button value="cancel" type="submit">Cancelar</button><button class="save-grid" id="barcodeSave" value="save" disabled>Aplicar</button></div></form></dialog>
             <dialog class="cg-dialog cg-manual-item-dialog" id="manualItemDialog" aria-labelledby="manualItemDialogTitle"><form method="dialog"><button value="cancel" class="cg-dialog-close" aria-label="Fechar">&times;</button><h2 id="manualItemDialogTitle">Adicionar item manualmente</h2><p>O item entra na paginação da marca escolhida, seguindo as mesmas regras de formato e posição usadas na importação da planilha.</p><div class="cg-header-fields"><label>Marca<select id="manualBrandSelect"></select></label><label id="manualMemberField" hidden>Marca do produto (dentro do vínculo)<select id="manualMemberSelect"></select></label><label id="manualNewBrandField" hidden>Nome da nova marca<input id="manualNewBrandName" maxlength="80" autocomplete="off"></label><label id="manualPositionField" hidden>Posição entre os itens da marca<select id="manualPositionSelect"></select></label><label><span class="cg-field-head">Título no card<span class="cg-tip"><button type="button" class="cg-tip-btn" aria-label="O que colocar no título" aria-describedby="manualTitleTip">i</button><span class="cg-tip-text" id="manualTitleTip" role="tooltip">Não precisa incluir o nome da marca aqui: o card já acrescenta a marca escolhida no campo Marca automaticamente, depois do título.</span></span></span><input id="manualTitle" maxlength="120" autocomplete="off"></label><label><span class="cg-field-head">Código OVD do item principal<span class="cg-tip"><button type="button" class="cg-tip-btn" aria-label="O que é o Código OVD do item principal" aria-describedby="manualOvdTip">i</button><span class="cg-tip-text" id="manualOvdTip" role="tooltip">Precisa ser o Código OVD do produto principal deste card: é ele que busca a foto do produto e confere o arquivo WMF que aparecem no card.</span></span></span><input id="manualOvd" maxlength="20" autocomplete="off"></label><label><span class="cg-field-head">Códigos exibidos no card<span class="cg-tip"><button type="button" class="cg-tip-btn" aria-label="O que são os códigos exibidos no card" aria-describedby="manualCodeTip">i</button><span class="cg-tip-text" id="manualCodeTip" role="tooltip">Um ou mais códigos, separados por vírgula ou quebra de linha (um por linha). Cada um vira uma linha na lista de códigos do card. Deixe vazio para usar o Código OVD do item principal como único código exibido.</span></span></span><textarea id="manualCode" rows="2" autocomplete="off"></textarea></label><label>Código de barras <small>(pode ser preenchido depois, no próprio cartão)</small><input id="manualBarcode" inputmode="numeric" autocomplete="off" maxlength="20"></label></div><p class="cg-dialog-status" id="manualBarcodeStatus" role="status"></p><div class="cg-dialog-actions"><button value="cancel" type="submit">Cancelar</button><button class="save-grid" type="button" id="manualItemSave">Adicionar item</button></div></form></dialog>

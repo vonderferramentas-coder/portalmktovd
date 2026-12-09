@@ -294,3 +294,12 @@ Decidido em 27/10/2026 com a gestão; piloto no Calendário. Motor em `tour/port
 - **Robustez:** alvo que não aparece (perfil, marca, lista vazia) faz o passo ser pulado; prefira `id` estável como alvo. `tests/portal-tour.test.html` falha quando um alvo some.
 - **Texto:** português direto, para quem nunca viu a tela; uma ação por passo; diga o que o botão faz e quando usar. Passos de 1 a 3 frases. Passeio por tarefa (curto), não um passeio único longo.
 - **Movimento reduzido:** sem deslize, pulso nem balanço.
+
+## 19. Geradores em etapas ("Criar ou abrir")
+
+Decidido em 09/12/2026. Os geradores seguem o mesmo começo (feito em Cartões e Cartazes; Consolidado e QR Codes seguem o padrão):
+
+- **Barra de etapas** no topo (`.bc-flow` em Cartões, `.cg-flow` em Cartazes): círculo numerado, título e legenda; a etapa atual usa `--accent`, as anteriores `--accent-weak`. Clicar em qualquer etapa leva até ela, sem apagar o trabalho; etapa sem trabalho avisa em toast em vez de abrir vazia.
+- **Primeira etapa = escolha entre novo e já criado:** cartão grande (hero) com texto à esquerda e ilustração escura à direita, com as ações "Selecionar planilha" (cheio, `--accent`) e "Criar manualmente" (`--accent-weak` com contorno). Abaixo, a lista **Já criados** (`comum/biblioteca-salvos.*`): cards com título, resumo, autor e data, e menu ⋮ com Renomear, Duplicar e Excluir. Abrir um já criado leva direto à etapa de montagem.
+- **Uma coisa por etapa:** o que é configuração (template, ajustes) fica numa etapa própria, não empilhado embaixo da tela de trabalho. Os painéis só alternam `hidden`; medidas de prévia refazem o desenho ao voltar para a etapa.
+- **Salvos são da equipe**: toda a equipe vê, com autor e data. Dado pessoal (ex.: contatos de cartão) só é gravado quando a pessoa clica em salvar.
