@@ -33,6 +33,7 @@ PortalTour.register('gerador-cartoes', {
         { target: '#startManual', title: 'Criar cartão manualmente', text: 'Começa com os campos em branco, para quem precisa de um cartão só. Neste tutorial nada é criado.' },
         { target: 'label.bc-upload', title: 'Selecionar planilha', text: 'Escolha um arquivo .xlsx, .xls ou .csv. Cada linha vira um cartão. As colunas reconhecidas são Nome, Cargo, Endereço, Telefone Fixo, Celular, E-mail e Site.' },
         { target: '.bc-template-link', title: 'Planilha-base', text: 'Baixa um modelo com as colunas certas. Preencha o modelo em vez de montar a planilha do zero.' },
+        { target: '#savedPanel', title: 'Já criados', text: 'Lotes salvos pela equipe, com autor e data. Abra um para continuar de onde parou; o menu de cada card renomeia, duplica ou exclui.' },
         { title: 'Pronto', text: 'Depois de importar, a tela leva sozinha para a etapa de edição.' }
       ]
     },
@@ -55,6 +56,7 @@ PortalTour.register('gerador-cartoes', {
         { target: '#fieldEmail', interact: true, title: 'E-mail', text: 'O e-mail corporativo da pessoa.' },
         { target: '.bc-locked-note', title: 'Elementos protegidos', text: 'Fundo, logo, cores e elementos gráficos da marca não mudam nesta tela. Assim todo cartão sai dentro do padrão.' },
         { target: '#saveState', title: 'Salvamento', text: 'Mostra que as alterações ficam guardadas neste navegador enquanto você edita.' },
+        { target: '#saveToTeam', title: 'Salvar para a equipe', text: 'Guarda o lote inteiro para a equipe abrir depois. Ele inclui nome, e-mail e telefone das pessoas.' },
         { target: '#cardCanvas', title: 'Cartão físico', text: 'A prévia do cartão impresso, de 90 × 50 mm. Confira nome, cargo e contatos.' },
         { target: '.bc-proof', title: 'Arquivo para a gráfica', text: 'Diz o que vai no PDF: CMYK em 600 dpi, folha de 104 × 64 mm com sangria de 3 mm, margem branca e marcas de corte.' },
         { title: 'Pronto', text: 'Dados conferidos, siga para a revisão. Na dúvida sobre um cargo ou endereço, confirme com a pessoa antes de aprovar.' }

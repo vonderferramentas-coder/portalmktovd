@@ -72,3 +72,11 @@
 .bc-field>.bc-input-row{display:flex;align-items:center;gap:10px;margin:0;font-size:inherit;font-weight:inherit;text-transform:none;letter-spacing:0;color:inherit}.bc-input-row input[type=text],.bc-input-row input:not([type]){flex:1;min-width:0}
 .bc-field .bc-input-row input.bc-show{flex:none;width:20px;height:20px;padding:0;margin:0;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--text) 42%,transparent);border-radius:5px;background:linear-gradient(var(--accent),var(--accent)) center/0 0 no-repeat}.bc-field .bc-input-row input.bc-show:checked{background-size:100% 100%;border-color:var(--accent)}.bc-input-row input.bc-show[hidden]{display:none}
 .bc-input-row input:not(.bc-show):disabled{opacity:.5}
+/* Já criados (lotes salvos para a equipe) e barra de salvar */
+.bc-saved{margin-top:32px}.bc-saved[hidden],.bc-savebar[hidden]{display:none}.bc-import[hidden]+.bc-saved{display:none}
+.bc-saved-head{margin-bottom:16px}.bc-saved-head h2{margin:4px 0 0;font-size:20px}
+.bc-savebar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--card)}
+.bc-savebar strong,.bc-savebar span{display:block}.bc-savebar strong{font-size:14px;overflow-wrap:anywhere}.bc-savebar span{margin-top:2px;font-size:12px;color:var(--muted)}
+.bc-savebar.is-dirty #saveStatus{color:var(--danger);font-weight:700}
+.bc-savebar .btn{flex:none}
+@media (max-width:560px){.bc-savebar{flex-direction:column;align-items:stretch}}
