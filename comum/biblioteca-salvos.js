@@ -53,7 +53,7 @@
         const result = await SyncBackend.put(itemKey(key), payload, id ? version || 0 : 0);
         if (result.conflict) throw Object.assign(new Error('Este trabalho foi alterado ou excluído em outra sessão.'), { conflict: true });
         let entry;
-        try { await changeIndex(items => { const old = items.find(item => item.id === key); entry = { ...(old || {}), ...(extra || {}), id: key, title, count, createdAt: (old && old.createdAt) || now, updatedAt: now, updatedBy: by }; return [entry, ...items.filter(item => item.id !== key)]; }); }
+        try { await changeIndex(items => { const old = items.find(item => item.id === key); entry = { ...(old || {}), ...(extra || {}), id: key, title, count, createdAt: (old && old.createdAt) || now, updatedAt: now, updatedBy: by }; return [JSON.parse(JSON.stringify(entry)), ...items.filter(item => item.id !== key)]; }); } /* o Firestore recusa valor undefined */
         catch (error) { if (!id) await SyncBackend.remove(itemKey(key)).catch(() => {}); throw error; } // não deixa documento órfão fora da lista
         return { id: key, version: result.updated_at || 0, entry };
       },

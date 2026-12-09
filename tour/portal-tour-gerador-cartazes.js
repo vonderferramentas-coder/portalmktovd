@@ -23,7 +23,7 @@ PortalTour.register('gerador-cartazes', {
         { target: '.cg-dashboard', title: 'Resumo', text: 'Depois de importar, mostra quantas marcas, produtos e páginas A4 e A3 saíram, e o que precisa de atenção.' },
         { target: '#templatesFold', title: 'Template do cartaz', text: 'O fundo e o visual do cartaz por evento. Há um passeio só sobre template e configurações.' },
         { target: '#configFold', title: 'Configurações do cartaz', text: 'Quantos produtos cabem por folha e como cada caixa é montada.' },
-        { target: '#gridLibrary', title: 'Planilhas salvas', text: 'As grades que a equipe salvou, para abrir e continuar editando.' },
+        { target: '#gridLibrary', title: 'Já criados', text: 'As planilhas que a equipe salvou, para abrir e continuar editando.' },
         { target: '.print-actions', title: 'Imprimir e exportar', text: 'Depois de importar, estes botões imprimem ou geram PDF e JPG de todas as marcas ou só das que você escolher.' },
         { target: '#tourHelpBtn', title: 'Pronto', text: 'Clique em "Como usar" para fazer os outros passeios.' }
       ]
@@ -76,11 +76,10 @@ PortalTour.register('gerador-cartazes', {
     },
     {
       id: 'cartazes-planilhas-salvas',
-      title: 'Planilhas salvas',
+      title: 'Já criados',
       summary: 'Abrir uma grade que a equipe já salvou.',
       steps: [
-        { target: '#gridLibrary summary', click: true, when: foldClosed('gridLibrary'), done: foldOpen('gridLibrary'), title: 'Abrir a lista', text: 'Clique em "Planilhas salvas".' },
-        { target: '#savedGrids', title: 'As grades da equipe', text: 'Clique numa grade para abri-la e continuar editando os cartazes. Cada item tem também a opção de excluir.', danger: 'Excluir apaga a grade para toda a equipe e não dá para desfazer.' },
+        { target: '#savedGrids', title: 'As planilhas da equipe', text: 'Cada card mostra quem salvou, quando e quantos produtos tem. Clique em "Abrir" para continuar editando; o menu de três pontos renomeia, duplica ou exclui.', danger: 'Excluir apaga a planilha para toda a equipe e não dá para desfazer.' },
         { title: 'Pronto', text: 'Agora você sabe retomar um trabalho de onde a equipe parou.' }
       ]
     }

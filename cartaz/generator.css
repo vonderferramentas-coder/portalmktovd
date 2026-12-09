@@ -1794,7 +1794,8 @@ button:disabled {
     }
 }
 @media print {
-    .cg-fold {
+    .cg-fold,
+    .cg-library {
         display: none;
     }
 }
