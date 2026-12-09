@@ -200,18 +200,26 @@
         let at = STEPS.indexOf(name);
         document.querySelectorAll('[data-step-panel]').forEach(panel => panel.hidden = panel.dataset.stepPanel !== name);
         document.querySelectorAll('.cg-flow-step').forEach(step => { let index = STEPS.indexOf(step.dataset.step); step.classList.toggle('is-active', index === at); step.classList.toggle('is-complete', index < at); step.toggleAttribute('aria-current', index === at); if (index === at) step.setAttribute('aria-current', 'step'); });
-        $('goWork').hidden = !S.pages.length;
-        if (name === 'template' && !templateFoldsOpened) { templateFoldsOpened = true; $('templatesFold').open = true; $('configFold').open = true; } /* abrir dispara a montagem dos cards de template */
+        $('stepNext').hidden = !S.pages.length; $('goWorkTemplate').textContent = S.templateSets[S.activeTemplate]?.name || '';
+        if (name === 'template' && !templateFoldsOpened) { templateFoldsOpened = true; $('templatesFold').open = true; } /* as configurações ficam recolhidas: o caminho comum é só escolher o template */ /* abrir dispara a montagem dos cards de template */
         if (name === 'work' && redraw && S.pages.length) draw(); /* a prévia só mede direito com o painel visível */
         if (redraw) window.scrollTo({ top: 0 });
+    }
+    /* saindo do Template com ajustes não aplicados: pergunta, para a pessoa não perder o que mexeu */
+    async function goTo(name) {
+        if (!$('stepTemplate').hidden && name !== 'template' && cfgDraft && cfgIsDirty()) {
+            if (!(await SavedLibrary.ask({ title: 'Ajustes ainda não aplicados', text: 'Você mudou os ajustes do cartaz e não aplicou. Aplicar agora e continuar?', ok: 'Aplicar e continuar', cancel: 'Ficar aqui' }))) return;
+            $('cfgApply').click();
+        }
+        showStep(name, true);
     }
     function initFlow() {
         /* imprimir, exportar, desfazer e salvar usam a prévia: de outra etapa, voltam antes para a de montagem */
         document.querySelector('.print-actions').addEventListener('click', event => { if (S.pages.length && $('stepWork').hidden && event.target.closest('button')) showStep('work', true); }, true);
         $('manualItemBtn2').onclick = () => $('manualItemBtn').click();
-        $('goWork').onclick = () => showStep('work', true);
+        $('goWork').onclick = () => goTo('work');
         document.querySelectorAll('.cg-flow-step').forEach(step => {
-            let go = () => { if (step.dataset.step === 'work' && !S.pages.length) return toast('Importe uma planilha ou abra um já criado para montar os cartazes.'); showStep(step.dataset.step, true); };
+            let go = () => { if (step.dataset.step === 'work' && !S.pages.length) return toast('Importe uma planilha ou abra um já criado para montar os cartazes.'); goTo(step.dataset.step); };
             step.onclick = go; step.onkeydown = event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(); } };
         });
     }

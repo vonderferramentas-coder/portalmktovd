@@ -2893,11 +2893,20 @@ button:disabled {
     }
 }
 .cg-step-next {
+    position: sticky;
+    bottom: 16px;
+    z-index: 5;
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--cg-card);
+    border: 1px solid var(--cg-line);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
 }
-.cg-step-next[hidden],
-.cg-step-next button[hidden] {
+.cg-step-next[hidden] {
     display: none;
 }
