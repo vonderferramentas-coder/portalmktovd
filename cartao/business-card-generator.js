@@ -116,7 +116,7 @@
 
   var template = BRAND_TEMPLATES[brand.id] || { label: "Institucional " + brand.name, source: "Identidade exclusiva da marca", accent: "#4b5563", ink: "#202124", style: "corner" };
   var STORAGE_KEY = "business_card_generator_v1__" + brand.id;
-  var state = { records: [], activeId: null, currentStep: "import" };
+  var state = { records: [], activeId: null, currentStep: "import", saved: null };
   var returnToImportTrigger = null;
   var deleteConfirmTrigger = null;
   var pendingDeleteAction = null;
@@ -185,6 +185,35 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
     } catch (e) {}
+    if (state.saved) { state.saved.dirty = recordsSig() !== state.saved.sig; saveLink(); renderSaveBar(); }
+  }
+
+  // Assinatura do que vai para o lote salvo (a seleção não é gravada): só vira "alterações não salvas" se isso mudar.
+  // Assinatura curta dos cartões (hash), para detectar alterações sem guardar uma cópia inteira dos dados no navegador.
+  function recordsJson() {
+    return JSON.stringify(state.records.map(function (r) { return Object.assign({}, r, { selected: false }); }));
+  }
+  function sigOf(text) {
+    var hash = 5381;
+    for (var i = 0; i < text.length; i++) hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0;
+    return text.length + ":" + hash;
+  }
+  function recordsSig() { return sigOf(recordsJson()); }
+
+  // Vínculo do rascunho com um lote salvo para a equipe (ver "Já criados" mais abaixo). Fica no navegador, junto do rascunho.
+  function saveLink() {
+    try {
+      if (state.saved) localStorage.setItem(STORAGE_KEY + "__link", JSON.stringify(state.saved));
+      else localStorage.removeItem(STORAGE_KEY + "__link");
+    } catch (e) {}
+  }
+
+  // Começou outro lote (planilha nova, cartão manual, demonstração) ou voltou para Importar: deixa de estar ligado ao lote salvo.
+  function unlinkSaved() {
+    state.linkEpoch = (state.linkEpoch || 0) + 1;
+    state.saved = null;
+    saveLink();
+    renderSaveBar();
   }
 
   function load() {
@@ -198,6 +227,10 @@
     } catch (e) {}
     if (state.records.length) {
       state.activeId = state.records[0].id;
+      try {
+        var link = JSON.parse(localStorage.getItem(STORAGE_KEY + "__link") || "null");
+        if (link && link.id) state.saved = link;
+      } catch (e) {}
     }
     showImport(false);
   }
@@ -242,6 +275,7 @@
       el.classList.toggle("is-complete", complete);
       el.classList.toggle("is-active", active);
     });
+    renderSaveBar();
   }
 
   function renderAll() {
@@ -546,6 +580,13 @@
 
   function openReturnToImportModal() {
     var modal = $("returnToImportModal");
+    var description = $("returnToImportDescription");
+    if (!description.dataset.original) description.dataset.original = description.textContent;
+    description.textContent = !state.saved
+      ? description.dataset.original + " Para guardar, use Salvar para a equipe antes de voltar."
+      : state.saved.dirty
+        ? "As alterações feitas depois do último salvamento deste lote serão perdidas. Deseja continuar?"
+        : "Este lote está salvo para a equipe e continua na lista Já criados. Deseja voltar para Importar?";
     returnToImportTrigger = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -564,6 +605,7 @@
     state.records = [];
     state.activeId = null;
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    unlinkSaved();
     showImport(false);
     renderCanvas(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -921,6 +963,7 @@
     }
     state.records = records;
     state.activeId = records[0].id;
+    unlinkSaved();
     save();
     showWorkspace();
     toast(records.length + " cartões carregados da planilha.");
@@ -2505,6 +2548,7 @@
     var r = recordFrom({ name: "", role: "", address: "", landline: "", phone: "", email: "", website: "" });
     state.records = [r];
     state.activeId = r.id;
+    unlinkSaved();
     save();
     showWorkspace();
   }
@@ -2516,8 +2560,117 @@
     ];
     state.records = demo.map(recordFrom);
     state.activeId = state.records[0].id;
+    unlinkSaved();
     save();
     showWorkspace();
+  }
+
+  // ==== Já criados: lotes de cartões salvos para a equipe (comum/biblioteca-salvos.js) ====
+  // Um índice e um documento por lote, separados por marca. O rascunho no navegador continua como sempre: o lote salvo é uma cópia
+  // para a equipe, e abrir um lote traz os cartões para o rascunho. ponytail: o lote inteiro é um documento (até ~850 mil caracteres).
+  var library = window.SavedLibrary && window.SyncBackend ? SavedLibrary.create({
+    indexKey: "cartoes-index-v1__" + brand.id,
+    itemKey: function (id) { return "cartoes-v1__" + brand.id + "__" + id; }
+  }) : null;
+  var savedList = null;
+
+  function renderSaveBar() {
+    var bar = $("saveBar");
+    if (!bar) return;
+    var visible = !!library && state.currentStep !== "import" && state.records.length > 0;
+    bar.hidden = !visible;
+    if (!visible) return;
+    var s = state.saved;
+    bar.classList.toggle("is-dirty", !!(s && s.dirty));
+    $("saveName").textContent = s ? s.title : "Rascunho neste navegador";
+    $("saveStatus").textContent = !s ? "Ainda não salvo para a equipe"
+      : s.dirty ? "Alterações não salvas"
+      : "Salvo para a equipe" + (s.updatedAt ? " · atualizado em " + new Date(s.updatedAt).toLocaleString("pt-BR") + (s.updatedBy ? " por " + s.updatedBy : "") : "");
+    $("saveToTeam").textContent = s && s.dirty ? "Salvar alterações" : "Salvar para a equipe";
+    $("saveToTeam").disabled = !!(s && !s.dirty);
+  }
+
+  async function saveToTeam() {
+    if (!library || !state.records.length) return;
+    var current = state.saved && savedList && savedList.items().filter(function (item) { return item.id === state.saved.id; })[0];
+    var title = state.saved && ((current && current.title) || state.saved.title);
+    if (!title) {
+      title = await SavedLibrary.promptName({
+        title: "Salvar para a equipe",
+        text: "Nomes, e-mails e telefones dos cartões ficam visíveis para toda a equipe, na lista Já criados.",
+        label: "Nome do lote",
+        value: "Cartões " + brand.name + " · " + new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" })
+      });
+      if (!title) return;
+    }
+    $("saveToTeam").disabled = true;
+    var json = recordsJson(), sig = sigOf(json), epoch = state.linkEpoch || 0;
+    try {
+      var saved = await library.save({
+        id: state.saved && state.saved.id,
+        title: title,
+        count: state.records.length,
+        version: state.saved && state.saved.version,
+        payload: { schema: 1, brandId: brand.id, title: title, records: JSON.parse(json) }
+      });
+      if (epoch !== (state.linkEpoch || 0)) { toast("Lote salvo para a equipe."); if (savedList) savedList.reload(); return; } // a pessoa já saiu deste lote
+      state.saved = { id: saved.id, title: title, version: saved.version, sig: sig, dirty: recordsSig() !== sig, updatedAt: saved.entry.updatedAt, updatedBy: saved.entry.updatedBy };
+      saveLink();
+      toast("Lote salvo para a equipe.");
+      if (savedList) savedList.reload();
+    } catch (error) {
+      if (error.conflict && state.saved) {
+        // o lote mudou ou foi excluído por outra pessoa: oferece guardar estas alterações como um lote novo
+        var asNew = await SavedLibrary.ask({ title: "O lote mudou na equipe", text: "Outra pessoa alterou ou excluiu este lote. Salvar o que está aqui como um novo lote?", ok: "Salvar como novo" });
+        if (asNew) { state.saved = null; saveLink(); renderSaveBar(); return saveToTeam(); }
+        toast("O lote não foi salvo para a equipe.");
+      } else toast(error.message || "Não foi possível salvar o lote.");
+    }
+    renderSaveBar();
+  }
+
+  async function openSaved(id) {
+    if (state.records.length && (!state.saved || state.saved.dirty)) {
+      var go = await SavedLibrary.ask({ title: "Abrir este lote?", text: "Os cartões que estão abertos agora neste navegador serão substituídos.", ok: "Abrir", danger: true });
+      if (!go) return;
+    }
+    try {
+      var loaded = await library.read(id);
+      var data = loaded.data;
+      if (!data || !Array.isArray(data.records) || !data.records.length) throw new Error("Este lote não tem cartões.");
+      state.linkEpoch = (state.linkEpoch || 0) + 1; // um salvamento lento de outro lote não pode religar este
+      state.records = data.records.map(function (r) {
+        r.selected = false;
+        r.landline = formatPhone(r.landline, "landline");
+        r.phone = formatPhone(r.phone, "mobile");
+        return r;
+      });
+      state.activeId = state.records[0].id;
+      var entry = savedList && savedList.items().filter(function (item) { return item.id === id; })[0] || {};
+      state.saved = { id: id, title: entry.title || data.title || "Lote salvo", version: loaded.version, sig: recordsSig(), dirty: false, updatedAt: entry.updatedAt, updatedBy: entry.updatedBy };
+      save();
+      saveLink();
+      showWorkspace();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      toast("Lote aberto: " + state.saved.title + ".");
+    } catch (error) {
+      toast(error.message || "Não foi possível abrir o lote.");
+    }
+  }
+
+  function initSaved() {
+    if (!library) return;
+    $("savedPanel").hidden = false;
+    savedList = SavedLibrary.mount($("savedList"), library, {
+      noun: "lote",
+      meta: function (item) { return [item.count + (item.count === 1 ? " cartão" : " cartões")]; },
+      onOpen: openSaved,
+      toast: toast,
+      emptyText: "Nenhum lote salvo ainda. Importe uma planilha ou crie um cartão e use Salvar para a equipe.",
+      onRemoved: function (id) { if (state.saved && state.saved.id === id) unlinkSaved(); }
+    });
+    $("saveToTeam").addEventListener("click", saveToTeam);
+    renderSaveBar();
   }
 
   function init() {
@@ -2644,6 +2797,7 @@
     document.addEventListener("click", function (ev) { if (!ev.target.closest(".bc-action-menu")) closeExportMenu(); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeExportMenu(); });
     load();
+    initSaved();
     if (!state.records.length) renderCanvas(null);
     else renderAll();
   }

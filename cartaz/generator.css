@@ -14,7 +14,7 @@
     --cg-canvas: #e9edef;
     --cg-toast: #19242d;
     max-width: 1440px;
-    margin: auto;
+    margin: 0 auto; /* só centraliza na horizontal; 'auto' também centrava na vertical quando a etapa é curta */
     padding: 28px;
     color: var(--cg-ink);
 }
@@ -48,12 +48,6 @@
     color: var(--cg-accent);
     font-weight: bold;
     text-transform: uppercase;
-}
-.import {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin: 24px 0;
 }
 .box {
     background: var(--cg-card);
@@ -509,7 +503,6 @@ button:disabled {
     border-radius: 7px;
 }
 @media(max-width:900px) {
-    .import,
     .work {
         grid-template-columns: 1fr;
     }
@@ -535,7 +528,11 @@ button:disabled {
     /* visibility:hidden acima nao tira esses elementos do fluxo (continuam ocupando altura, so ficam invisiveis) - a pagina toda contava como "alta" o suficiente pra sobrar uma segunda folha com so uma tira do fundo do cartaz, principalmente com "Margens: Nenhuma" no dialogo de impressao (usa a folha inteira, sem a margem padrao do navegador que escondia essa sobra por acaso). display:none tira mesmo do fluxo - sao os unicos elementos visiveis fora de .preview */
     .portal-sidebar,
     .cg>header,
-    .import,
+    .cg-flow,
+    .cg-hero,
+    .cg-step-lead,
+    .cg-dashboard,
+    .cg-groupby,
     .pages,
     .box>.k,
     .box>h2,
@@ -806,7 +803,7 @@ button:disabled {
 }
 .cg-metrics {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); /* os 7 indicadores numa linha só quando cabem */;
     gap: 10px;
 }
 .cg-metrics > div {
@@ -937,26 +934,10 @@ button:disabled {
 .cg-box-head h2 {
     margin: 0;
 }
-.import > .box:not(.cg-dashboard) {
-    display: flex;
-    flex-direction: column;
-}
-.import .upload {
-    position: relative;
-    margin: 0;
-    flex: 1;
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    text-align: center;
-}
 .cg-manual-item-btn {
-    margin-top: 10px;
-    background: var(--cg-btn-bg);
-    color: var(--cg-ink);
-    border: 1px solid var(--cg-line);
+    background: var(--accent-weak);
+    color: var(--cg-accent);
+    border: 1px solid var(--accent);
 }
 .cg-manual-item-dialog {
     width: min(460px, calc(100vw - 32px));
@@ -1760,16 +1741,37 @@ button:disabled {
     gap: 12px;
 }
 .cg-header-colors label {
-    flex: 1 1 100px;
-}
-.cg-header-fields input[type="color"] {
-    height: 38px;
-    padding: 2px;
+    display: flex;
+    flex: 1 1 150px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
     border: 1px solid var(--cg-line);
-    border-radius: 7px;
-    background: var(--cg-card);
+    border-radius: 10px;
+    background: var(--cg-btn-bg);
+    font-size: 13px;
     cursor: pointer;
 }
+.cg-header-colors label:hover {
+    background: var(--cg-accent-weak);
+}
+/* bolinha igual à das outras seções (.cfg-color), à esquerda do rótulo */
+.cg-header-fields .cg-header-colors input[type="color"], .cg-header-colors > label > input[type="color"] {
+    appearance: none;
+    order: -1;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+.cg-header-colors input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.cg-header-colors input[type="color"]::-webkit-color-swatch { border: 1px solid var(--cg-line); border-radius: 50%; }
+.cg-header-colors input[type="color"]::-moz-color-swatch { border: 1px solid var(--cg-line); border-radius: 50%; }
 /* Botão de fechar (X) do modal: --muted por si só some contra o fundo do cabeçalho no escuro
    (mesma causa-raiz do badge/botão Excluir corrigidos antes - contraste bom demais na teoria,
    ruim na prática nesse cabeçalho específico), então força --text no escuro pra esse modal. */
@@ -1794,7 +1796,8 @@ button:disabled {
     }
 }
 @media print {
-    .cg-fold {
+    .cg-fold,
+    .cg-library {
         display: none;
     }
 }
@@ -2277,13 +2280,14 @@ button:disabled {
 .cfg-col { color: var(--cg-muted); font-size: 12px; font-weight: 600; }
 .cfg-sheet b { font-size: 13px; }
 .cfg-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.cfg-toggle span { display: grid; gap: 2px; font-size: 13px; }
+.cfg-toggle > span { display: grid; gap: 2px; font-size: 13px; } /* só o rótulo; o texto da dica (.cg-tip-text) não pode virar grid */
 .cfg-toggle small { color: var(--cg-muted); font-size: 12px; }
 .cfg-switch { appearance: none; flex: none; width: 38px; height: 22px; margin: 0; border-radius: 11px; background: var(--cg-dash); cursor: pointer; position: relative; transition: background .25s ease; }
 .cfg-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .25s ease; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
 .cfg-switch::before { display: none; } /* tira a marca de check global dos checkboxes */
 .cfg-switch { border: 0; background-image: none; }
-.cfg-switch:checked { background: var(--accent, #f6be00); }
+.cfg-switch { background: #c9ccd1; } /* desligado: cinza */
+.cfg-switch:checked { background: #22c55e; } /* ligado: verde, o padrão da web */
 .cfg-switch:checked::after { transform: translateX(16px); }
 .cfg-switch:disabled { opacity: .5; cursor: not-allowed; }
 .cfg-switch:focus-visible, .cfg-seg button:focus-visible, .cfg-check:focus-visible { outline: 2px solid var(--cg-accent); outline-offset: 2px; }
@@ -2650,3 +2654,495 @@ button:disabled {
 .pages .row-fill button { width: auto; margin: 0; padding: 8px; border: 1px solid var(--cg-line); border-radius: 8px; background: var(--cg-btn-bg); color: var(--cg-ink); font-size: 12px; font-weight: 600; cursor: pointer; }
 .pages .row-fill button:hover { background: var(--cg-accent-weak); }
 .pages .row-fill button[aria-pressed="true"] { border-color: var(--cg-accent); background: var(--cg-accent-weak); }
+
+/* Etapas da tela (1 Criar ou abrir, 2 Template, 3 Montar cartazes) e tela inicial com a escolha entre novo e já criado */
+.cg-step[hidden] {
+    display: none;
+}
+.cg-flow {
+    display: flex;
+    align-items: center;
+    margin: 24px 0 20px;
+    padding: 12px 16px;
+    background: var(--cg-card);
+    border: 1px solid var(--cg-line);
+    border-radius: 16px;
+}
+.cg-flow > i {
+    flex: 1;
+    min-width: 24px;
+    height: 1px;
+    margin: 0 12px;
+    background: var(--cg-line);
+}
+.cg-flow-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px -8px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: var(--cg-muted);
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.cg-flow-step:hover {
+    color: var(--cg-ink);
+    background: var(--surface-muted);
+}
+.cg-flow-step:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.cg-flow-step > span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--cg-line);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+.cg-flow-step strong,
+.cg-flow-step small {
+    display: block;
+    white-space: nowrap;
+}
+.cg-flow-step strong {
+    font-size: 14px;
+}
+.cg-flow-step small {
+    margin-top: 1px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.cg-flow-step.is-active,
+.cg-flow-step.is-complete {
+    color: var(--cg-ink);
+}
+.cg-flow-step.is-active > span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+.cg-flow-step.is-complete > span {
+    background: var(--accent-weak);
+    border-color: transparent;
+    color: var(--cg-accent);
+}
+.cg-hero {
+    display: grid;
+    grid-template-columns: minmax(340px, 1fr) minmax(320px, .8fr);
+    min-height: 380px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: var(--cg-card);
+    border: 1px solid var(--cg-line);
+    border-radius: 20px;
+}
+.cg-hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px;
+}
+.cg-hero-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 12px;
+}
+.cg-hero-title h2 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: -.03em;
+}
+.cg-hero-copy p {
+    max-width: 560px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+}
+.cg-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+.cg-hero-actions .upload,
+.cg-hero-actions .cg-manual-item-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 18px 12px 12px;
+    border-radius: 12px;
+    text-align: left;
+}
+.cg-hero-actions .upload {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.cg-hero-actions strong,
+.cg-hero-actions small {
+    display: block;
+}
+.cg-hero-actions strong {
+    font-size: 14px;
+}
+.cg-hero-actions small {
+    margin-top: 1px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 400;
+}
+.cg-hero-actions .upload small {
+    opacity: .85;
+}
+.cg-hero-actions .cg-manual-item-btn small {
+    color: var(--cg-muted);
+}
+.cg-act-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 8px;
+    font-size: 17px;
+}
+.cg-hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 32px;
+    background: #24262b;
+}
+.cg-v-sheet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 190px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+    color: #18242d;
+    font-size: 11px;
+}
+.cg-v-sheet span {
+    padding: 4px 0;
+    background: #eceef0;
+    color: #68686a;
+    text-align: center;
+}
+.cg-v-sheet b {
+    padding: 6px 4px;
+    background: #2c2f36;
+    color: #fff;
+    text-align: center;
+}
+.cg-v-sheet em {
+    height: 22px;
+    border-top: 1px solid #e5e5e3;
+    border-left: 1px solid #e5e5e3;
+}
+.cg-v-arrow {
+    color: #9aa1ac;
+    font-size: 24px;
+}
+.cg-v-poster {
+    width: 130px;
+    aspect-ratio: 1 / 1.414;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+}
+.cg-v-poster i {
+    display: block;
+    height: 22%;
+    background: var(--accent);
+}
+.cg-v-poster div {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 8px;
+}
+.cg-v-poster u {
+    display: block;
+    height: 36px;
+    background: #eceef0;
+    border-radius: 3px;
+}
+.cg-step-lead {
+    margin: 0 0 16px;
+}
+.cg-groupby {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+.cg-work-add {
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 8px 14px;
+}
+@media (max-width: 900px) {
+    .cg-hero {
+        grid-template-columns: 1fr;
+    }
+    .cg-hero-visual {
+        display: none;
+    }
+    .cg-hero-copy {
+        padding: 28px 22px;
+    }
+    .cg-flow {
+        overflow: auto;
+    }
+    .cg-flow-step small {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cg-flow-step {
+        transition: none;
+    }
+}
+.cg-step-next {
+    position: sticky;
+    bottom: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--cg-card);
+    border: 1px solid var(--cg-line);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
+}
+.cg-step-next[hidden] {
+    display: none;
+}
+
+/* Popup único do template (lápis): abas Aparência, Cabeçalho, Divisões, Folha e grade, Box do produto e Rodapé */
+.modal.modal--wide.cg-tm {
+    max-width: min(1400px, 96vw);
+    height: min(92vh, 960px);
+}
+.cg-tm-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 460px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+}
+.cg-tm-main {
+    min-height: 0;
+    padding: 24px 32px 28px;
+    overflow-y: auto;
+}
+.cg-tm-preview {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-height: 0;
+    padding: 24px 28px;
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+    background: var(--surface-muted);
+}
+.cg-tm-preview h4 {
+    margin: 0;
+    font-size: 14px;
+}
+.cg-tm-preview .cfg-hint {
+    margin: 0;
+}
+#configBody .cfg-layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+.cg-tm-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 4px;
+    padding: 0 18px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+}
+.cg-tm-tab {
+    margin-bottom: -1px;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+}
+.cg-tm-tab:hover {
+    color: var(--text);
+}
+.cg-tm-tab[aria-pressed="true"] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+}
+.cg-tm-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+#templateModalBody[data-tab="look"] [data-tm-group="header-text"],
+#templateModalBody[data-tab="header"] [data-tm-group="look"],
+#templateModalBody[data-tab="other"] .cg-template-groups {
+    display: none;
+}
+#templateModalBody .cg-template-groups {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+#templateModalBody[data-tab="header"] .cg-template-groups {
+    grid-template-columns: minmax(0, 560px);
+}
+#tmLayout {
+    margin-top: 18px;
+}
+.cg-tm-hint {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+#tmLayout[hidden],
+.cg-config-body[hidden],
+.cfg-sec[hidden] {
+    display: none;
+}
+#configBody .cg-config-note,
+#configBody #cfgApply,
+#configBody #cfgDiscard,
+#configBody .cfg-dirty,
+#configBody .cfg-sec > summary > svg,
+#configBody .cfg-sec h3 i {
+    display: none;
+}
+#configBody .cfg-sec > summary {
+    cursor: default;
+}
+@media (max-width: 980px) {
+    .cg-tm-body {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+    .cg-tm-main {
+        overflow: visible;
+    }
+    .cg-tm-preview {
+        order: -1;
+        border-left: 0;
+        border-bottom: 1px solid var(--border);
+    }
+}
+@media (max-width: 760px) {
+    .cg-tm {
+        height: 100%;
+    }
+}
+/* abas sem barra de rolagem; espaçamentos do popup; títulos dos grupos no mesmo estilo */
+.cg-tm-tabs {
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+.cg-tm-tabs::-webkit-scrollbar {
+    display: none;
+}
+#templateModalBody {
+    gap: 24px;
+}
+#templateModalBody .cg-template-groups {
+    gap: 32px;
+}
+#templateModalBody .cg-template-group h3,
+#templateModalBody .cg-template-group .cfg-toggle b {
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: none;
+    letter-spacing: 0;
+}
+#templateModalBody .cg-template-group > h3 {
+    margin-bottom: 14px;
+}
+#templateModalBody .cg-template-group .cfg-seg + .cg-template-slots,
+#templateModalBody .cg-template-group .cfg-seg + .cg-header-colors,
+#templateModalBody .cg-template-group .cfg-toggle + .cg-template-slot,
+#templateModalBody .cg-template-group .cfg-toggle + .cg-header-fields {
+    margin-top: 16px;
+}
+#templateModalBody .cg-template-slots {
+    display: grid;
+    gap: 16px;
+}
+.cg-tm-tabs {
+    padding: 0 32px;
+}
+#configBody .cfg-stack {
+    max-width: 860px;
+}
+@media (max-width: 1280px) {
+    .cg-tm-body {
+        grid-template-columns: minmax(0, 1fr) 380px;
+    }
+    .cg-tm-main {
+        padding: 20px 24px;
+    }
+}
+/* aba de layout no popup: sem cartão dentro do cartão; blocos com subtítulo, dois seletores por linha, ajuda em "i" */
+#configBody .cfg-sec--plain { border: 0; background: none; }
+#configBody .cfg-sec--plain > summary { display: none; }
+#configBody .cfg-sec--plain > .cfg-body { gap: 12px; padding: 0; }
+.cfg-grp { display: grid; gap: 14px; padding-top: 20px; border-top: 1px solid var(--cg-line); }
+.cfg-grp:first-child { padding-top: 0; border-top: 0; }
+.cfg-grp > h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--cg-ink); text-transform: none; letter-spacing: 0; }
+.cfg-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: start; }
+.cfg-field > span:first-child { justify-content: flex-start; align-items: center; gap: 6px; }
+.cfg-tip .cg-tip-btn { width: 18px; height: 18px; font-size: 11px; }
+.cfg-tip .cg-tip-text { right: auto; left: 0; top: calc(100% + 8px); font-weight: 400; z-index: 40; }
+.cg-tm-reset { margin-right: auto; }
+.cg-tm-reset[hidden] { display: none; }
+
+.cfg-row2 > .cfg-field > span:first-child { min-height: 20px; }
+/* Box do produto: dropdowns de campo com respiro (o conteúdo ficava colado no cabeçalho) */
+#configBody .cfg-fld > summary, #configBody .cfg-fld-flat { min-height: 52px; padding: 0 16px; }
+#configBody .cfg-fld > .cfg-body, #configBody .cfg-fld::details-content > .cfg-body { gap: 16px; padding: 4px 16px 18px; }
+.cfg-fld > summary b, .cfg-fld-flat b { display: flex; align-items: center; gap: 8px; }
+.cfg-toggle > span { display: flex; align-items: center; gap: 8px; }
+.cfg-grp > .cfg-toggle { padding: 4px 0; }
+
+.cfg-lbl { display: flex; align-items: center; gap: 8px; }
+#templateModalBody[data-hdtext="off"] [data-tm-group="header-text"] { display: none; }
+/* o "i" de ajuda abre ao passar o mouse ou ao focar pelo teclado; depois de clicar com o mouse, não fica preso aberto */
+.cfg-tip:focus-within .cg-tip-text { display: none; }
+.cfg-tip:hover .cg-tip-text, .cfg-tip:has(:focus-visible) .cg-tip-text { display: block; }
+.cfg-tip:focus-within .cg-tip-btn:not(:hover):not(:focus-visible) { background: transparent; border-color: var(--cg-line); color: var(--cg-muted); }
+#templateModalBody .cg-template-groups:empty { display: none; }
+/* a barra de rolagem some nas etapas curtas e a página dava um pulo para o lado: reserva o espaço sempre */
+html { scrollbar-gutter: stable; }
+/* Resumo mais compacto e rótulo "Agrupar por" em uma linha só */
+.cg-metrics > div { min-height: 64px; }
+.cg-metrics strong { font-size: 22px; line-height: 1.1; }
+.cg-groupby { white-space: nowrap; align-items: center; }

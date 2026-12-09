@@ -74,7 +74,7 @@ Padrão do Gerador de Consolidado, reaproveitado no Gerador de Cartazes, em Data
 - Controle de ícone: caixa de 24 px, raio 6 px, fundo `--cg-accent-weak` no hover.
 - **"x" de limpar em campo de busca**: todo `input[type="search"]` herda de `styles.css` o x de traço (16 px, `--muted`, `--accent-ink` no hover) no lugar do nativo do navegador. Não escreva outro; só ajuste margem no campo, se precisar.
 
-- **Painéis de configuração** (referência: "Configurações do cartaz", `.cfg-*` em `cartaz/generator.css`): seções numeradas (01, 02…), cada uma um dropdown fechado por padrão (`.cfg-sec`, animação do §1), com **prévia ao vivo** ao lado quando houver resultado visual; ligar/desligar por **switch** (`.cfg-switch`, amarelo ligado); escolha entre poucas opções por **segmentado** (`.cfg-seg`); cor em quadradinho ao lado do campo; texto de ajuda pequeno e cinza abaixo do título; aviso em `--cg-accent`.
+- **Painéis de configuração** (referência: "Configurações do cartaz", `.cfg-*` em `cartaz/generator.css`): seções numeradas (01, 02…), cada uma um dropdown fechado por padrão (`.cfg-sec`, animação do §1), com **prévia ao vivo** ao lado quando houver resultado visual; ligar/desligar por **switch** (`.cfg-switch`, verde ligado e cinza desligado, o padrão da web); escolha entre poucas opções por **segmentado** (`.cfg-seg`); cor em quadradinho ao lado do campo; texto de ajuda pequeno e cinza abaixo do título; aviso em `--cg-accent`.
 
 - **Menu no card da prévia** (Gerador de Cartazes): botão ⋮ no canto superior direito, visível ao passar o mouse, no foco do teclado e sempre em telas de toque; some na impressão e na exportação. Se o canto tiver um aviso, o botão desce.
 - **Logo de marca** (Gerador de Cartazes): o tamanho automático é equilibrado por área (`CartazCards.logoSize`). Duplo clique, Enter ou Espaço abre o ajuste (moldura tracejada em todos os boxes da marca); roda do mouse ou + / − de 50% a 200% dentro do box, 0 volta ao automático, Esc ou clique fora encerra. Entra no Ctrl+Z.
@@ -294,3 +294,15 @@ Decidido em 27/10/2026 com a gestão; piloto no Calendário. Motor em `tour/port
 - **Robustez:** alvo que não aparece (perfil, marca, lista vazia) faz o passo ser pulado; prefira `id` estável como alvo. `tests/portal-tour.test.html` falha quando um alvo some.
 - **Texto:** português direto, para quem nunca viu a tela; uma ação por passo; diga o que o botão faz e quando usar. Passos de 1 a 3 frases. Passeio por tarefa (curto), não um passeio único longo.
 - **Movimento reduzido:** sem deslize, pulso nem balanço.
+
+## 19. Geradores em etapas ("Criar ou abrir")
+
+Decidido em 09/12/2026. Os geradores seguem o mesmo começo (feito em Cartões e Cartazes; Consolidado e QR Codes seguem o padrão):
+
+- **Barra de etapas** no topo (`.bc-flow` em Cartões, `.cg-flow` em Cartazes): círculo numerado, título e legenda; a etapa atual usa `--accent`, as anteriores `--accent-weak`. Clicar em qualquer etapa leva até ela, sem apagar o trabalho; etapa sem trabalho avisa em toast em vez de abrir vazia.
+- **Primeira etapa = escolha entre novo e já criado:** cartão grande (hero) com texto à esquerda e ilustração escura à direita, com as ações "Selecionar planilha" (cheio, `--accent`) e "Criar manualmente" (`--accent-weak` com contorno). Abaixo, a lista **Já criados** (`comum/biblioteca-salvos.*`): cards com título, resumo, autor e data, e menu ⋮ com Renomear, Duplicar e Excluir. Abrir um já criado leva direto à etapa de montagem.
+- **Uma coisa por etapa:** o que é configuração (template, ajustes) fica numa etapa própria, não empilhado embaixo da tela de trabalho. Os painéis só alternam `hidden`; medidas de prévia refazem o desenho ao voltar para a etapa.
+- **Salvos são da equipe**: toda a equipe vê, com autor e data. Dado pessoal (ex.: contatos de cartão) só é gravado quando a pessoa clica em salvar.
+
+- **Seletor de cor:** `comum/seletor-cor.js` + `.css` (visual do Color Picker do reui.io: área de saturação/brilho, matiz, HEX, conta-gotas e cores prontas). Troca o seletor nativo de qualquer `<input type="color">` da página que carregar o script; o campo segue sendo a fonte do valor (`input` ao arrastar, `change` ao fechar). Opt-out: `data-native-color`.
+- **Popup de edição com prévia fixa:** edição com muitas opções vira um popup largo (até 1400px) com abas, uma coluna de prévia fixa à direita visível em todas as abas e um só Salvar (ex.: lápis do template em Cartazes).

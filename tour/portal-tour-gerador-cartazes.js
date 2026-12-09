@@ -2,12 +2,15 @@
  * Passeios do Gerador de Cartazes (cartaz-generator.html). Só textos e alvos; o motor é portal-tour.js.
  * Mudou um botão, um texto ou um fluxo desta tela? Atualize o passeio na mesma mudança (regra do AGENTS.md);
  * tests/portal-tour.test.html avisa quando um alvo citado aqui some do HTML ou do JS.
+ * A tela tem 3 etapas (Criar ou abrir, Template, Montar cartazes); cada passeio começa com um passo de clique que leva à etapa certa.
  * A área de trabalho (páginas e prévia) só existe depois de importar uma planilha: antes disso o motor pula esses alvos.
  */
 (function(){
 const hasWork = () => !document.getElementById('work').hidden;
-const foldOpen = id => () => document.getElementById(id).open;
 const foldClosed = id => () => !document.getElementById(id).open;
+const onStep = name => () => !document.querySelector('[data-step-panel="' + name + '"]').hidden;
+const notOnStep = name => () => document.querySelector('[data-step-panel="' + name + '"]').hidden;
+const goStep = (name, text) => ({ target: '.cg-flow-step[data-step="' + name + '"]', click: true, when: notOnStep(name), done: onStep(name), title: 'Ir para a etapa', text });
 
 PortalTour.register('gerador-cartazes', {
   version: 1,
@@ -19,11 +22,12 @@ PortalTour.register('gerador-cartazes', {
       summary: 'Do arquivo do Excel até os cartazes prontos para imprimir.',
       steps: [
         { title: 'Boas-vindas ao Gerador de Cartazes', text: 'Aqui a planilha de produtos vira cartazes em A4 e A3, prontos para imprimir ou exportar em PDF e JPG. Vou mostrar as partes da tela. Para sair a qualquer momento, aperte Esc.' },
-        { target: '.import .box', title: 'Importar itens', text: 'O ponto de partida: envie a planilha tratada ou adicione um item na mão.' },
-        { target: '.cg-dashboard', title: 'Resumo', text: 'Depois de importar, mostra quantas marcas, produtos e páginas A4 e A3 saíram, e o que precisa de atenção.' },
-        { target: '#templatesFold', title: 'Template do cartaz', text: 'O fundo e o visual do cartaz por evento. Há um passeio só sobre template e configurações.' },
-        { target: '#configFold', title: 'Configurações do cartaz', text: 'Quantos produtos cabem por folha e como cada caixa é montada.' },
-        { target: '#gridLibrary', title: 'Planilhas salvas', text: 'As grades que a equipe salvou, para abrir e continuar editando.' },
+        { target: '#cgFlow', title: 'Três etapas', text: 'Criar ou abrir, escolher o template e montar os cartazes. Ao importar uma planilha a tela leva sozinha ao template. Clique numa etapa para ir até ela e volte quando quiser; nada se perde.' },
+        goStep('start', 'Clique em "Criar ou abrir".'),
+        { target: '.cg-hero', title: 'Comece por aqui', text: 'O ponto de partida: envie a planilha tratada ou adicione um item na mão.' },
+        { target: '#gridLibrary', title: 'Já criados', text: 'Ou abra uma planilha que a equipe já salvou, para continuar de onde parou.' },
+        goStep('template', 'Clique em "Template".'),
+        { target: '#templatesFold', title: 'Template do cartaz', text: 'O fundo e o visual do cartaz por evento. O lápis de cada template abre um popup com todas as opções dele. Há um passeio só sobre isso.' },
         { target: '.print-actions', title: 'Imprimir e exportar', text: 'Depois de importar, estes botões imprimem ou geram PDF e JPG de todas as marcas ou só das que você escolher.' },
         { target: '#tourHelpBtn', title: 'Pronto', text: 'Clique em "Como usar" para fazer os outros passeios.' }
       ]
@@ -33,10 +37,12 @@ PortalTour.register('gerador-cartazes', {
       title: 'Importar a planilha',
       summary: 'Preparar o Excel, importar e entender o resumo.',
       steps: [
+        goStep('start', 'Clique em "Criar ou abrir".'),
         { target: '.cg-tip-btn[aria-label="Como preparar a planilha"]', interact: true, title: 'Como preparar a planilha', text: 'Passe o mouse ou clique no "i" para ler quais colunas o Excel precisa ter. Uma linha por produto. No layout Live Shop, sem divisão marcada nas configurações, as colunas LINK OSTEN, LINK DISMATAL e LINK VONDER definem as divisões, e as folhas saem uma vez para cada uma.' },
         { target: 'label.upload', title: 'Selecionar planilha', text: 'Clique aqui e escolha o arquivo .xlsx ou .xls. Ele precisa estar tratado, no formato descrito no "i" ao lado. Neste tutorial nada é importado.' },
-        { target: '#groupBy', title: 'Agrupar por', text: 'Aparece depois de ler a planilha. Escolha a coluna que define o card: linhas seguidas com o mesmo valor (ou com a célula vazia, como numa mesclagem) entram no mesmo card. Em Automático vale o código de barras ou o título.' },
         { target: '#manualItemBtn', title: 'Adicionar item na mão', text: 'Falta um produto na planilha? Adicione aqui, sem precisar mexer no Excel.' },
+        { ...goStep('work', 'Clique em "Montar cartazes" para ver o resumo.'), when: () => hasWork() && notOnStep('work')() },
+        { target: '#groupBy', title: 'Agrupar por', text: 'Fica na etapa "Montar cartazes", e aparece depois de ler a planilha. Escolha a coluna que define o card: linhas seguidas com o mesmo valor (ou com a célula vazia, como numa mesclagem) entram no mesmo card. Em Automático vale o código de barras ou o título.' },
         { target: '.cg-metrics', title: 'Resumo da importação', text: 'Conta marcas, produtos, páginas A4 e A3, produtos sem código de barras e códigos ocultos. Confira se os números batem com a planilha.' },
         { target: '#metricIssuesBox', interact: true, title: 'Observações nos textos', text: 'Mostra quantos textos têm problemas, como erro de grafia ou formato fora do padrão. Clique para abrir a revisão e corrigir um a um.' },
         { title: 'Pronto', text: 'Planilha conferida, é hora de revisar as páginas. Todo cartaz precisa ser revisado por uma pessoa antes de imprimir, principalmente os preços.' }
@@ -44,16 +50,15 @@ PortalTour.register('gerador-cartazes', {
     },
     {
       id: 'cartazes-template-config',
-      title: 'Template e configurações',
-      summary: 'Trocar o fundo do evento e ajustar o layout do cartaz.',
+      title: 'Template e layout',
+      summary: 'Trocar o fundo do evento e ajustar o cabeçalho, a folha, os boxes e o rodapé.',
       steps: [
-        { target: '#templatesFold summary', click: true, when: foldClosed('templatesFold'), done: foldOpen('templatesFold'), title: 'Abrir o template', text: 'Clique em "Template do cartaz" para abrir a seção.' },
+        goStep('template', 'Clique em "Template".'),
+        { target: '#templatesFold summary', click: true, when: foldClosed('templatesFold'), done: () => document.getElementById('templatesFold').open, title: 'Abrir o template', text: 'Clique em "Template do cartaz" para abrir a seção.' },
         { target: '#templateSets', title: 'Template por evento', text: 'Cada evento tem um fundo para A4 e outro para A3. Escolha qual está vigente; o cartaz usa sempre o vigente. Passe o mouse no "i" do título para ver o formato dos arquivos.' },
-        { target: '#templatesFold summary', click: true, done: foldClosed('templatesFold'), title: 'Fechar o template', text: 'Clique de novo no título para fechar.' },
-        { target: '#configFold summary', click: true, when: foldClosed('configFold'), done: foldOpen('configFold'), title: 'Abrir as configurações', text: 'Clique em "Configurações do cartaz".' },
-        { target: '#configBody', title: 'Configurações do template vigente', text: 'Quantos produtos cabem por folha e como cada caixa é montada. Elas valem para o template vigente e entram nas páginas geradas a partir de agora.' },
-        { target: '#configFold summary', click: true, done: foldClosed('configFold'), title: 'Fechar', text: 'Clique de novo no título para fechar.' },
-        { title: 'Pronto', text: 'Mudou o template ou a configuração? Confira as páginas na prévia antes de imprimir.' }
+        { target: '[data-template-edit]', title: 'Lápis: editar tudo do template', text: 'Abre um popup com abas: Aparência (nome, fundo e logo), Cabeçalho, Divisões, Folha e grade, Box do produto e Rodapé. Um só botão Salvar grava tudo. As abas de layout valem para o template vigente.', danger: 'Salvar muda o template para toda a equipe.' },
+        { target: '#goWork', title: 'Continuar', text: 'Depois de importar, a tela leva você ao template. Escolhido o fundo, este botão segue para montar os cartazes.' },
+        { title: 'Pronto', text: 'Mudou o template ou a configuração? Siga para "Montar cartazes" e confira as páginas na prévia antes de imprimir.' }
       ]
     },
     {
@@ -62,6 +67,8 @@ PortalTour.register('gerador-cartazes', {
       summary: 'Revisar as páginas, corrigir produtos e gerar o PDF ou a impressão.',
       steps: [
         { when: () => !hasWork(), title: 'Importe uma planilha primeiro', text: 'Este passeio mostra a área de trabalho, que só aparece depois de importar a planilha (ou abrir uma planilha salva). Faça isso e refaça o passeio.' },
+        { ...goStep('work', 'Clique em "Montar cartazes".'), when: () => hasWork() && notOnStep('work')() },
+        { target: '#manualItemBtn2', title: 'Adicionar item', text: 'Faltou um produto na planilha? Adicione aqui, na lista de páginas, sem voltar à primeira etapa.' },
         { target: '#work .pages', title: 'Lista de páginas', text: 'Cada página A4 ou A3 que será impressa, agrupada por marca. Clique numa página para ver na prévia. As marcas seguem a ordem da planilha. Arraste uma marca (ou use Alt+↑ / Alt+↓) para mudar; o menu de três pontinhos volta à ordem da planilha ou ordena de A a Z. Em Seções, a faixa da marca pode ocupar a linha inteira, só a largura dos cards ou aparecer em cada card (Configurações do cartaz, Folha e grade). Com marcas em seções, quando a marca continua em outra folha aparecem atalhos para ir a cada uma.' },
         { target: '#pagesMenuBtn', title: 'Opções da lista', text: 'Ações sobre as páginas, como dividir uma marca em mais de uma página.' },
         { target: '#linkBar', title: 'Marcas vinculadas', text: 'Quando duas marcas dividem a mesma folha, ficam vinculadas aqui.' },
@@ -76,11 +83,11 @@ PortalTour.register('gerador-cartazes', {
     },
     {
       id: 'cartazes-planilhas-salvas',
-      title: 'Planilhas salvas',
+      title: 'Já criados',
       summary: 'Abrir uma grade que a equipe já salvou.',
       steps: [
-        { target: '#gridLibrary summary', click: true, when: foldClosed('gridLibrary'), done: foldOpen('gridLibrary'), title: 'Abrir a lista', text: 'Clique em "Planilhas salvas".' },
-        { target: '#savedGrids', title: 'As grades da equipe', text: 'Clique numa grade para abri-la e continuar editando os cartazes. Cada item tem também a opção de excluir.', danger: 'Excluir apaga a grade para toda a equipe e não dá para desfazer.' },
+        goStep('start', 'Clique em "Criar ou abrir".'),
+        { target: '#savedGrids', title: 'As planilhas da equipe', text: 'Cada card mostra quem salvou, quando e quantos produtos tem. Clique em "Abrir" para continuar editando; o menu de três pontos renomeia, duplica ou exclui.', danger: 'Excluir apaga a planilha para toda a equipe e não dá para desfazer.' },
         { title: 'Pronto', text: 'Agora você sabe retomar um trabalho de onde a equipe parou.' }
       ]
     }

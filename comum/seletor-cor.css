@@ -1,0 +1,48 @@
+/* Seletor de cor do portal (comum/seletor-cor.js). Usa os tokens do portal; vale para claro e escuro. */
+.cp {
+  position: fixed; z-index: 1600; width: 288px; box-sizing: border-box; padding: 12px;
+  display: grid; gap: 12px;
+  background: var(--card, #fff); color: var(--text, #17171a);
+  border: 1px solid var(--border, #e5e5e3); border-radius: 14px; box-shadow: 0 16px 48px rgba(0, 0, 0, .22);
+}
+.cp-area { position: relative; height: 164px; border-radius: 8px; cursor: crosshair; touch-action: none; }
+.cp-thumb {
+  position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; box-sizing: border-box;
+  border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 1px 4px rgba(0, 0, 0, .3); pointer-events: none;
+}
+.cp-area:focus-visible, .cp-hue:focus-visible { outline: 2px solid var(--accent, #f6be00); outline-offset: 2px; }
+.cp-row { display: flex; align-items: center; gap: 8px; }
+.cp-hue {
+  position: relative; flex: 1; height: 12px; border-radius: 99px; cursor: pointer; touch-action: none;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.cp-hue .cp-thumb { top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+.cp-icon {
+  display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted, #68686a); cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.cp-icon:hover { background: var(--surface-muted, #f7f7f5); color: var(--text, #17171a); }
+.cp-icon.is-done { color: #22a06b; }
+.cp-icon:focus-visible { outline: 2px solid var(--accent, #f6be00); outline-offset: 1px; }
+.cp-hex {
+  display: flex; align-items: stretch; margin: 0; overflow: hidden;
+  border: 1px solid var(--border, #e5e5e3); border-radius: 10px; background: var(--card, #fff);
+}
+.cp-hex span {
+  display: grid; place-items: center; padding: 0 12px; border-right: 1px solid var(--border, #e5e5e3);
+  color: var(--muted, #68686a); font-size: 12px; font-weight: 600; background: var(--surface-muted, #f7f7f5);
+}
+.cp-hex input {
+  flex: 1; min-width: 0; padding: 9px 12px; border: 0; background: transparent; color: inherit;
+  font: 500 14px/1.2 ui-monospace, Consolas, monospace; text-transform: uppercase; outline: none;
+}
+.cp-hex:focus-within { border-color: var(--accent, #f6be00); box-shadow: 0 0 0 3px var(--accent-weak, rgba(246, 190, 0, .16)); }
+.cp-swatches { display: flex; gap: 8px; }
+.cp-swatch {
+  flex: 1; height: 24px; max-width: 28px; padding: 0; border: 0; border-radius: 7px; cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.cp-swatch:hover { transform: scale(1.08); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+.cp-swatch:focus-visible { outline: 2px solid var(--accent, #f6be00); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cp-icon, .cp-swatch { transition: none; } .cp-swatch:hover { transform: none; } }
