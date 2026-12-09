@@ -65,7 +65,7 @@
       + '<button type="button" class="cp-icon" data-copy title="Copiar o código" aria-label="Copiar o código">' + COPY + '</button></div>'
       + '<label class="cp-hex"><span>HEX</span><input maxlength="7" spellcheck="false" autocomplete="off" aria-label="Código hexadecimal"></label>'
       + '<div class="cp-swatches">' + PRESETS.map(c => '<button type="button" class="cp-swatch" data-color="' + c + '" style="background:' + c + '" title="' + c + '" aria-label="Cor ' + c + '"></button>').join('') + '</div>';
-    document.body.appendChild(pop);
+    (input.closest('dialog[open]') || document.body).appendChild(pop); /* dentro de um <dialog> modal, o seletor precisa estar na mesma camada para aparecer */
     const area = pop.querySelector('.cp-area'), hue = pop.querySelector('.cp-hue'), hex = pop.querySelector('.cp-hex input');
 
     function paint(fromHex) {
@@ -77,7 +77,7 @@
       return value;
     }
     function apply(fromHex) { const value = paint(fromHex); if (input.value !== value) { input.value = value; input.dispatchEvent(new Event('input', { bubbles: true })); } }
-    function setHex(text) { const n = normalizeHex(text); if (!n) return false; current.hsv = rgbToHsv(hexToRgb(n)); apply(false); return true; }
+    function setHex(text, typing) { const n = normalizeHex(text); if (!n) return false; current.hsv = rgbToHsv(hexToRgb(n)); apply(!!typing); return true; } /* typing: não reescreve o campo enquanto a pessoa digita */
     function drag(el, move) {
       el.addEventListener('pointerdown', event => {
         event.preventDefault(); el.focus({ preventScroll: true }); el.setPointerCapture(event.pointerId);
@@ -94,7 +94,7 @@
       apply();
     });
     arrows(area, 'area'); arrows(hue, 'hue');
-    hex.addEventListener('input', () => { if (normalizeHex(hex.value) && hex.value.replace('#', '').length >= 6) setHex(hex.value); });
+    hex.addEventListener('input', () => { if (normalizeHex(hex.value) && hex.value.replace('#', '').length >= 6) setHex(hex.value, true); });
     hex.addEventListener('change', () => { if (!setHex(hex.value)) hex.value = rgbToHex(hsvToRgb(current.hsv)).slice(1); });
     hex.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); if (setHex(hex.value)) close(true); } });
     pop.querySelectorAll('.cp-swatch').forEach(button => button.onclick = () => setHex(button.dataset.color));

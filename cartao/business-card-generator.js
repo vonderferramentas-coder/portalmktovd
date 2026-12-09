@@ -189,9 +189,16 @@
   }
 
   // Assinatura do que vai para o lote salvo (a seleção não é gravada): só vira "alterações não salvas" se isso mudar.
-  function recordsSig() {
+  // Assinatura curta dos cartões (hash), para detectar alterações sem guardar uma cópia inteira dos dados no navegador.
+  function recordsJson() {
     return JSON.stringify(state.records.map(function (r) { return Object.assign({}, r, { selected: false }); }));
   }
+  function sigOf(text) {
+    var hash = 5381;
+    for (var i = 0; i < text.length; i++) hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0;
+    return text.length + ":" + hash;
+  }
+  function recordsSig() { return sigOf(recordsJson()); }
 
   // Vínculo do rascunho com um lote salvo para a equipe (ver "Já criados" mais abaixo). Fica no navegador, junto do rascunho.
   function saveLink() {
@@ -2597,14 +2604,14 @@
       if (!title) return;
     }
     $("saveToTeam").disabled = true;
-    var sig = recordsSig(), epoch = state.linkEpoch || 0;
+    var json = recordsJson(), sig = sigOf(json), epoch = state.linkEpoch || 0;
     try {
       var saved = await library.save({
         id: state.saved && state.saved.id,
         title: title,
         count: state.records.length,
         version: state.saved && state.saved.version,
-        payload: { schema: 1, brandId: brand.id, title: title, records: JSON.parse(sig) }
+        payload: { schema: 1, brandId: brand.id, title: title, records: JSON.parse(json) }
       });
       if (epoch !== (state.linkEpoch || 0)) { toast("Lote salvo para a equipe."); if (savedList) savedList.reload(); return; } // a pessoa já saiu deste lote
       state.saved = { id: saved.id, title: title, version: saved.version, sig: sig, dirty: recordsSig() !== sig, updatedAt: saved.entry.updatedAt, updatedBy: saved.entry.updatedBy };
@@ -2616,6 +2623,7 @@
         // o lote mudou ou foi excluído por outra pessoa: oferece guardar estas alterações como um lote novo
         var asNew = await SavedLibrary.ask({ title: "O lote mudou na equipe", text: "Outra pessoa alterou ou excluiu este lote. Salvar o que está aqui como um novo lote?", ok: "Salvar como novo" });
         if (asNew) { state.saved = null; saveLink(); renderSaveBar(); return saveToTeam(); }
+        toast("O lote não foi salvo para a equipe.");
       } else toast(error.message || "Não foi possível salvar o lote.");
     }
     renderSaveBar();
@@ -2630,6 +2638,7 @@
       var loaded = await library.read(id);
       var data = loaded.data;
       if (!data || !Array.isArray(data.records) || !data.records.length) throw new Error("Este lote não tem cartões.");
+      state.linkEpoch = (state.linkEpoch || 0) + 1; // um salvamento lento de outro lote não pode religar este
       state.records = data.records.map(function (r) {
         r.selected = false;
         r.landline = formatPhone(r.landline, "landline");
