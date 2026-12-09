@@ -126,10 +126,10 @@
   var H = canvas.height;
   var renderToken = 0;
   var images = {};
-  // Cartão da FG: nome, cargo e QR Code podem ser ocultados em cada cartão. Registro salvo antes disso não
-  // tem os campos, e "não definido" vale como mostrar.
-  var SHOW_FIELDS = { showQr: $("fieldShowQr"), showName: $("fieldShowName"), showRole: $("fieldShowRole") };
-  var shown = function (r, key) { return template.style !== "fg" || !r || r[key] !== false; };
+  // Cartões da FG e do Grupo OVD: nome, cargo, e-mail, site e QR Code podem ser ocultados em cada cartão.
+  // Registro salvo antes disso não tem os campos, e "não definido" vale como mostrar. Nas outras marcas tudo aparece sempre.
+  var SHOW_FIELDS = { showQr: $("fieldShowQr"), showName: $("fieldShowName"), showRole: $("fieldShowRole"), showEmail: $("fieldShowEmail"), showWebsite: $("fieldShowWebsite") };
+  var shown = function (r, key) { return (template.style !== "fg" && template.style !== "ovd") || !r || r[key] !== false; };
   var fields = {
     logoVariant: $("fieldLogoVariant"),
     name: $("fieldName"),
@@ -172,6 +172,8 @@
       showQr: obj.showQr !== false,
       showName: obj.showName !== false,
       showRole: obj.showRole !== false,
+      showEmail: obj.showEmail !== false,
+      showWebsite: obj.showWebsite !== false,
       selected: false,
       reviewed: false,
       approved: false,
@@ -346,6 +348,8 @@
     Object.keys(SHOW_FIELDS).forEach(function (key) { SHOW_FIELDS[key].disabled = !r; SHOW_FIELDS[key].checked = shown(r, key); });
     fields.name.disabled = !r || !shown(r, "showName");
     fields.role.disabled = !r || !shown(r, "showRole");
+    fields.email.disabled = !r || !shown(r, "showEmail");
+    fields.website.disabled = !r || !shown(r, "showWebsite");
     $("editorTitle").textContent = r ? (r.name || "Cartão sem nome") : "Selecione um cartão";
     renderNameBoldPicker(r);
     renderPhoneValidations(!!(r && r.reviewed));
@@ -742,9 +746,9 @@
     var mobileCheck = validatePhone(r.phone, "mobile", !r.landline);
     if (!landlineCheck.valid) issues.push({ blocking: true, message: landlineCheck.message });
     if (!mobileCheck.valid) issues.push({ blocking: true, message: mobileCheck.message });
-    if (!r.email) issues.push({ blocking: true, message: "E-mail não informado." });
-    if (r.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) issues.push({ blocking: true, message: "Confira o formato do e-mail." });
-    if (r.website && !/[.]/.test(r.website)) issues.push({ blocking: false, message: "Confira o endereço do site: não foi encontrado um domínio completo." });
+    if (!r.email && shown(r, "showEmail")) issues.push({ blocking: true, message: "E-mail não informado." });
+    if (r.email && shown(r, "showEmail") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) issues.push({ blocking: true, message: "Confira o formato do e-mail." });
+    if (r.website && shown(r, "showWebsite") && !/[.]/.test(r.website)) issues.push({ blocking: false, message: "Confira o endereço do site: não foi encontrado um domínio completo." });
     var shownName = shown(r, "showName") ? r.name : "", shownRole = shown(r, "showRole") ? r.role : "";
     var scan = (shownName + " " + shownRole + " " + r.address).toLowerCase();
     // Palavras comuns em nome, cargo e endereço de cartão de visitas que costumam ser digitadas
@@ -1049,13 +1053,17 @@
   }
 
   function contactVCard(r) {
-    var lines = ["BEGIN:VCARD", "VERSION:3.0", "N:" + vCardName(r.name), "FN:" + vCardEscape(r.name), "ORG:" + vCardEscape(brand.name), "TITLE:" + vCardEscape(r.role)];
+    // O contato do QR segue o cartão: nome, cargo, e-mail ou site ocultos não vão nele. Sem o nome, o contato leva o nome da marca
+    // (o vCard exige um nome).
+    var name = shown(r, "showName") ? r.name : brand.name;
+    var lines = ["BEGIN:VCARD", "VERSION:3.0", "N:" + vCardName(name), "FN:" + vCardEscape(name), "ORG:" + vCardEscape(brand.name)];
+    if (shown(r, "showRole")) lines.push("TITLE:" + vCardEscape(r.role));
     var landline = vCardPhone(r.landline);
     var phone = vCardPhone(r.phone);
-    var url = vCardUrl(r.website);
+    var url = shown(r, "showWebsite") ? vCardUrl(r.website) : "";
     if (landline) lines.push("TEL;TYPE=WORK,VOICE:" + landline);
     if (phone) lines.push("TEL;TYPE=CELL:" + phone);
-    if (r.email) lines.push("EMAIL;TYPE=INTERNET:" + vCardEscape(r.email));
+    if (r.email && shown(r, "showEmail")) lines.push("EMAIL;TYPE=INTERNET:" + vCardEscape(r.email));
     if (r.address) lines.push("ADR;TYPE=WORK:;;" + vCardEscape(r.address) + ";;;;");
     if (url) lines.push("URL:" + vCardEscape(url));
     lines.push("END:VCARD");
@@ -1201,7 +1209,7 @@
     fitText(phoneLine, textRight - FG_LEFT - 55, 48.59, 400);
     ctx.fillText(phoneLine, FG_LEFT, 921.81);
     ctx.font = "400 48.59px Swiss721,Arial Narrow,Arial,sans-serif";
-    var contact = [r.email, r.website].filter(Boolean).join(FG_INLINE_SEPARATOR);
+    var contact = [shown(r, "showEmail") ? r.email : "", shown(r, "showWebsite") ? r.website : ""].filter(Boolean).join(FG_INLINE_SEPARATOR);
     ctx.fillText(contact, FG_LEFT, 980.12);
     if (shown(r, "showQr")) drawContactQr(r, fgQr);
   }
@@ -1402,28 +1410,30 @@
     // em cada lado (área interna de 23mm). A moldura é traçada por último para não ser
     // coberta pelo fundo branco produzido por drawContactQr().
     var qr = template.qr;
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(qr.x, qr.y, qr.size, qr.size);
-    var qrInset = 20; // 1mm no canvas lógico (20px/mm)
-    drawContactQr(r, {
-      x: qr.x + qrInset,
-      y: qr.y + qrInset,
-      size: qr.size - qrInset * 2
-    });
-    ctx.strokeStyle = "#000";
-    ctx.lineWidth = 5; // 0,25mm
-    ctx.strokeRect(qr.x, qr.y, qr.size, qr.size);
+    if (shown(r, "showQr")) { // QR oculto: some também a moldura
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(qr.x, qr.y, qr.size, qr.size);
+      var qrInset = 20; // 1mm no canvas lógico (20px/mm)
+      drawContactQr(r, {
+        x: qr.x + qrInset,
+        y: qr.y + qrInset,
+        size: qr.size - qrInset * 2
+      });
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = 5; // 0,25mm
+      ctx.strokeRect(qr.x, qr.y, qr.size, qr.size);
+    }
 
     var left = ovdX(30.5847);
     // Só usa os negritos escolhidos manualmente (ou vindos da planilha) se o texto deles ainda
     // bater com o nome atual - se o cartão foi editado manualmente depois, cai no padrão
     // automático em vez de mostrar negrito fora de lugar sobre um nome que já mudou.
-    drawOvdRuns(ovdActiveNameRuns(r), left, ovdY(107.2908), 9 * OVD_PT_TO_PX, "#000");
+    if (shown(r, "showName")) drawOvdRuns(ovdActiveNameRuns(r), left, ovdY(107.2908), 9 * OVD_PT_TO_PX, "#000");
     ctx.font = "400 " + (6.5 * OVD_PT_TO_PX) + "px Swiss721,Arial Narrow,Arial,sans-serif";
     ctx.fillStyle = "#000";
-    ctx.fillText((r.role || "").toUpperCase(), left, ovdY(98.6692));
+    if (shown(r, "showRole")) ctx.fillText((r.role || "").toUpperCase(), left, ovdY(98.6692));
     if (r.phone) drawOvdRuns(ovdPhoneRuns(r.phone), left, ovdY(90.8946), 6.5 * OVD_PT_TO_PX, "#000");
-    if (r.email) {
+    if (r.email && shown(r, "showEmail")) {
       ctx.font = "400 " + (6.5 * OVD_PT_TO_PX) + "px Swiss721,Arial Narrow,Arial,sans-serif";
       ctx.fillStyle = "#000";
       ctx.fillText(r.email, left, ovdY(83.8732));
@@ -1443,7 +1453,7 @@
     // Site em negrito branco, ancorado pela direita no mesmo eixo da extremidade da
     // chave de fenda (x=179,2327+8,6619437 pt no PDF do Corel). Se o endereço mudar,
     // o texto cresce somente para a esquerda e nunca avança sobre o QR.
-    if (r.website) {
+    if (r.website && shown(r, "showWebsite")) {
       var siteSize = 6.5 * OVD_PT_TO_PX;
       var siteRuns = [{ text: r.website, bold: true }];
       var siteWidth = ovdRunsWidth(siteRuns, siteSize);
@@ -1941,7 +1951,7 @@
     var qr = DIGITAL_QR[variant];
     if (shown(r, "showQr")) drawContactQr(r, { x: (DIGITAL_W - qr.size) / 2, y: qr.cy - qr.size / 2, size: qr.size }, c);
     c.fillStyle = "#fff";
-    drawCentered(c, digitalSite(r), 1049, 700, 29.2, 420);
+    if (shown(r, "showWebsite")) drawCentered(c, digitalSite(r), 1049, 700, 29.2, 420);
     c.setTransform(1, 0, 0, 1, 0, 0);
   }
 
@@ -2517,6 +2527,7 @@
     $("logoVariantField").hidden = template.style !== "fg";
     $("digitalPreview").hidden = template.style !== "fg";
     document.querySelectorAll("[data-fg-only]").forEach(function (el) { el.hidden = template.style !== "fg"; });
+    document.querySelectorAll("[data-opt-only]").forEach(function (el) { el.hidden = template.style !== "fg" && template.style !== "ovd"; });
     if (template.style === "pilar") {
       // O cartão PILAR TECNOLOGIA não tem site impresso e mostra o e-mail logo após o cargo
       // (mesma ordem da arte impressa: nome, cargo, e-mail, endereço).

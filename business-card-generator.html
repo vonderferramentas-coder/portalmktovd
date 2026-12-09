@@ -86,17 +86,17 @@
                   deste cartão</span><select id="fieldLogoVariant" name="logoVariant">
                   <option value="fg">Ferramentas Gerais</option>
                   <option value="fg-ico">Ferramentas Gerais + ICO</option>
-                </select></label><label class="bc-toggle bc-field-wide" data-fg-only hidden><input type="checkbox"
+                </select></label><label class="bc-toggle bc-field-wide" data-opt-only hidden><input type="checkbox"
                   id="fieldShowQr"><span>QR Code neste cartão</span></label><label class="bc-field bc-field-wide"><span>Nome completo</span><span
                   class="bc-input-row"><input id="fieldName" name="name" spellcheck="true" maxlength="80"><input
-                    type="checkbox" class="bc-show" id="fieldShowName" data-fg-only hidden title="Mostrar o nome no cartão"
+                    type="checkbox" class="bc-show" id="fieldShowName" data-opt-only hidden title="Mostrar o nome no cartão"
                     aria-label="Mostrar o nome no cartão"></span></label>
               <div class="bc-field bc-field-wide" id="nameBoldField" hidden><span>Nome fantasia</span>
                 <div class="bc-name-bold-words" id="nameBoldWords"></div><small class="bc-field-hint">Clique nas
                   palavras que devem ficar em negrito (nome de destaque do cartão).</small>
               </div><label class="bc-field bc-field-wide"><span>Cargo</span><span class="bc-input-row"><input id="fieldRole"
                     name="role" spellcheck="true" maxlength="90"><input type="checkbox" class="bc-show" id="fieldShowRole"
-                    data-fg-only hidden title="Mostrar o cargo no cartão" aria-label="Mostrar o cargo no cartão"></span></label><label
+                    data-opt-only hidden title="Mostrar o cargo no cartão" aria-label="Mostrar o cargo no cartão"></span></label><label
                 class="bc-field bc-field-wide"><span>Endereço</span><textarea id="fieldAddress" name="address"
                   spellcheck="true" rows="3" maxlength="220"></textarea></label><label
                 class="bc-field"><span>Celular</span><input id="fieldPhone" name="phone" inputmode="tel" maxlength="15"
@@ -105,10 +105,12 @@
                 class="bc-field"><span>TELEFONE <em>(opcional)</em></span><input id="fieldLandline" name="landline"
                   inputmode="tel" maxlength="15" placeholder="(11) 3333-4444" aria-describedby="landlineHint"><small
                   class="bc-field-hint" id="landlineHint">DDD + 8 números</small></label><label
-                class="bc-field bc-field-wide"><span>E-mail</span><input id="fieldEmail" name="email" inputmode="email"
-                  maxlength="100"></label><label class="bc-field bc-field-wide"
-                id="websiteField"><span>Site</span><input id="fieldWebsite" name="website" inputmode="url"
-                  maxlength="100"></label>
+                class="bc-field bc-field-wide"><span>E-mail</span><span class="bc-input-row"><input id="fieldEmail" name="email"
+                    inputmode="email" maxlength="100"><input type="checkbox" class="bc-show" id="fieldShowEmail" data-opt-only hidden
+                    title="Mostrar o e-mail no cartão" aria-label="Mostrar o e-mail no cartão"></span></label><label class="bc-field bc-field-wide"
+                id="websiteField"><span>Site</span><span class="bc-input-row"><input id="fieldWebsite" name="website"
+                    inputmode="url" maxlength="100"><input type="checkbox" class="bc-show" id="fieldShowWebsite" data-opt-only hidden
+                    title="Mostrar o site no cartão" aria-label="Mostrar o site no cartão"></span></label>
             </div>
             <div class="bc-locked-note"><span>◇</span>
               <div><strong>Elementos de marca protegidos</strong><small>Fundo, logo, cores e elementos gráficos não
