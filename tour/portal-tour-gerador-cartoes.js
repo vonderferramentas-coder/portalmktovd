@@ -47,6 +47,7 @@ PortalTour.register('gerador-cartoes', {
         { target: '#selectAll', interact: true, title: 'Selecionar', text: 'Marque os cartões que quiser excluir de uma vez, ou todos.' },
         { target: '#deleteSelected', title: 'Excluir selecionados', text: 'Remove os cartões marcados. Uma janela pede a confirmação.', danger: 'Excluir apaga os cartões marcados e não dá para desfazer.' },
         { target: '#addRecord', title: 'Adicionar cartão', text: 'Inclui mais um cartão em branco na lista.' },
+        { target: '#logoVariantField', title: 'Logotipo do cartão', text: 'Só nos cartões da FG. Escolha entre Ferramentas Gerais, Ferramentas Gerais + ICO e ICO Atacadista, que tem arte e ícones próprios. A escolha vale só para o cartão aberto, no físico e no digital.' },
         { target: '#fieldName', interact: true, title: 'Nome completo', text: 'O nome como deve sair no cartão. O que você digita aparece na prévia ao lado.' },
         { target: '#fieldShowName', title: 'Ocultar nome ou cargo', text: 'Só nos cartões da FG e do Grupo OVD. O check ao lado do campo tira o nome (ou o cargo) do cartão e do QR Code (na FG, do físico e do digital), e nada muda de lugar. O texto fica guardado, e o campo deixa de ser exigido na revisão.' },
         { target: '#fieldShowEmail', title: 'Ocultar o e-mail', text: 'Só nos cartões da FG e do Grupo OVD. Desmarque para o cartão sair sem e-mail, e ele também sai do QR Code. Sem esse check o e-mail é obrigatório para aprovar o cartão.' },

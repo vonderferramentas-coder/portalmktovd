@@ -168,7 +168,7 @@
       phone: formatPhone(obj.phone, "mobile"),
       email: clean(obj.email),
       website: clean(obj.website),
-      logoVariant: obj.logoVariant === "fg-ico" ? "fg-ico" : "fg",
+      logoVariant: obj.logoVariant === "fg-ico" || obj.logoVariant === "ico-atacadista" ? obj.logoVariant : "fg",
       showQr: obj.showQr !== false,
       showName: obj.showName !== false,
       showRole: obj.showRole !== false,
@@ -1181,13 +1181,27 @@
   var FG_INLINE_SEPARATOR = "\u2009|\u2009"; // espaço fino: compacto e legível
 
   // Variação de logotipo por cartão: "fg" é o padrão institucional já usado; "fg-ico" acrescenta o
-  // selo ICO ao lado do logotipo (cartao/assets/source, arquivo cedido por Lucas). A escolha
-  // fica salva em cada registro (r.logoVariant), afetando somente o cartão selecionado. As duas
-  // imagens vêm embutidas em base64 (business-card-assets.js) - carregar por caminho relativo
-  // sob file:// "contamina" o canvas e impede a releitura de pixels (getImageData) na recolorização.
+  // selo ICO ao lado do logotipo (cartao/assets/source, arquivo cedido por Lucas); "ico-atacadista"
+  // tem arte, ícones e posições próprios, tirados do PDF do CorelDRAW "Base de Cartoes de Visitas
+  // Ico Atacadista POA RS". A escolha fica salva em cada registro (r.logoVariant). As imagens vêm
+  // embutidas em base64 (business-card-assets.js) - carregar por caminho relativo sob file://
+  // "contamina" o canvas e impede a releitura de pixels (getImageData) na recolorização.
+  var FG_LAYOUT = {
+    left: FG_LEFT, right: FG_RIGHT, nameY: 447.43, roleY: 517.95, addressY: 805.18, phoneY: 921.81, contactY: 980.12,
+    contactSize: 48.59, landlineLabel: "Telefone: "
+  };
   var FG_LOGO_VARIANTS = {
-    "fg": "cartao/assets/fg-template-600.png",
-    "fg-ico": "cartao/assets/fg-ico-template-600.png"
+    "fg": { asset: "fgTemplate", file: "cartao/assets/fg-template-600.png", layout: FG_LAYOUT },
+    "fg-ico": { asset: "fgTemplateIco", file: "cartao/assets/fg-ico-template-600.png", layout: FG_LAYOUT },
+    "ico-atacadista": {
+      asset: "fgTemplateIcoAtacadista", file: "cartao/assets/ico-atacadista-template-600.png",
+      // Arte já limpa e na cor final: desenhada sem reposicionar, recolorir ou cobrir textos.
+      ready: true,
+      layout: {
+        left: 118, right: 1754, nameY: 426.4, roleY: 504.9, addressY: 776.4, phoneY: 908.4, contactY: 975.2,
+        contactSize: 49.39, landlineLabel: "Fone: ", qr: { x: 1312, y: 532, size: 456 }
+      }
+    }
   };
   var fgAlignedTemplates = {};
 
@@ -1208,52 +1222,56 @@
   }
 
   async function drawFg(r, token) {
-    var variant = r.logoVariant === "fg-ico" ? "fg-ico" : "fg";
-    var embeddedSrc = variant === "fg" ? embeddedAssets.fgTemplate : embeddedAssets.fgTemplateIco;
-    var templateSrc = embeddedSrc || FG_LOGO_VARIANTS[variant];
+    var variant = FG_LOGO_VARIANTS[r.logoVariant] || FG_LOGO_VARIANTS.fg;
+    var at = variant.layout;
     // QR, nome e cargo compartilham exatamente a mesma âncora direita: 6,36 mm desde a
     // borda direita da sangra. O tamanho e a coordenada vertical do QR permanecem inalterados.
-    var fgQr = { x: FG_RIGHT - template.qr.size, y: template.qr.y, size: template.qr.size };
-    var bg = await loadImage(templateSrc);
+    var fgQr = at.qr || { x: FG_RIGHT - template.qr.size, y: template.qr.y, size: template.qr.size };
+    var bg = await loadImage(embeddedAssets[variant.asset] || variant.file);
     if (token !== renderToken) return;
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, W, H);
+    var textRight = shown(r, "showQr") ? fgQr.x : at.right;
     if (bg) {
-      var alignedBg = alignedFgTemplate(bg);
       ctx.save();
       ctx.imageSmoothingEnabled = true;
       if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(alignedBg, FG_TEMPLATE_DRAW_X, 0, FG_TEMPLATE_DRAW_WIDTH, H);
+      if (variant.ready) ctx.drawImage(bg, 0, 0, W, H);
+      else ctx.drawImage(alignedFgTemplate(bg), FG_TEMPLATE_DRAW_X, 0, FG_TEMPLATE_DRAW_WIDTH, H);
       ctx.restore();
     }
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(W * .75, H * .30, W * .23, H * .27);
-    var textRight = shown(r, "showQr") ? fgQr.x : FG_RIGHT;
-    ctx.fillRect(85, H * .64, textRight - 160, H * .32);
-    // Sem QR: cobre o que a arte-base tiver nesse canto, antes do texto, que agora pode passar por ali.
-    if (!shown(r, "showQr")) ctx.fillRect(fgQr.x, fgQr.y, fgQr.size, fgQr.size);
+    if (!variant.ready) {
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(W * .75, H * .30, W * .23, H * .27);
+      ctx.fillRect(85, H * .64, textRight - 160, H * .32);
+      // Sem QR: cobre o que a arte-base tiver nesse canto, antes do texto, que agora pode passar por ali.
+      if (!shown(r, "showQr")) ctx.fillRect(fgQr.x, fgQr.y, fgQr.size, fgQr.size);
+    }
     ctx.fillStyle = FG_GRAY;
     ctx.textAlign = "right";
     // Nome ou cargo ocultos: só some o texto, nada muda de lugar. Sem QR, endereço e telefones ganham a largura toda.
     if (shown(r, "showName")) {
       ctx.font = "700 81.14px Swiss721,Arial Narrow,Arial,sans-serif";
-      ctx.fillText(r.name || "Nome", FG_RIGHT, 447.43);
+      ctx.fillText(r.name || "Nome", at.right, at.nameY);
     }
     if (shown(r, "showRole")) {
       ctx.font = "400 59.97px Swiss721,Arial Narrow,Arial,sans-serif";
-      ctx.fillText(r.role || "Cargo", FG_RIGHT, 517.95);
+      ctx.fillText(r.role || "Cargo", at.right, at.roleY);
     }
     ctx.textAlign = "left";
-    ctx.font = "400 48.59px Swiss721,Arial Narrow,Arial,sans-serif";
-    var addressLines = wrapText(r.address, textRight - FG_LEFT - 55, 2);
-    addressLines.forEach(function (line, i) { ctx.fillText(line, FG_LEFT, 805.18 + i * FG_LINE); });
+    var contactFont = "400 " + at.contactSize + "px Swiss721,Arial Narrow,Arial,sans-serif";
+    var contactWidth = textRight - at.left - 55;
+    ctx.font = contactFont;
+    var addressLines = wrapText(r.address, contactWidth, 2);
+    addressLines.forEach(function (line, i) { ctx.fillText(line, at.left, at.addressY + i * FG_LINE); });
     // Telefones e E-mail/Site têm âncoras fixas no original. Nunca descem quando o endereço quebra.
-    var phoneLine = [r.phone ? "Celular: " + r.phone : "", r.landline ? "Telefone: " + r.landline : ""].filter(Boolean).join(FG_INLINE_SEPARATOR);
-    fitText(phoneLine, textRight - FG_LEFT - 55, 48.59, 400);
-    ctx.fillText(phoneLine, FG_LEFT, 921.81);
-    ctx.font = "400 48.59px Swiss721,Arial Narrow,Arial,sans-serif";
+    var phoneLine = [r.phone ? "Celular: " + r.phone : "", r.landline ? at.landlineLabel + r.landline : ""].filter(Boolean).join(FG_INLINE_SEPARATOR);
+    fitText(phoneLine, contactWidth, at.contactSize, 400);
+    ctx.fillText(phoneLine, at.left, at.phoneY);
     var contact = [shown(r, "showEmail") ? r.email : "", shown(r, "showWebsite") ? r.website : ""].filter(Boolean).join(FG_INLINE_SEPARATOR);
-    ctx.fillText(contact, FG_LEFT, 980.12);
+    // E-mail e site longos encolhem para não passar por baixo do QR.
+    fitText(contact, contactWidth, at.contactSize, 400);
+    ctx.fillText(contact, at.left, at.contactY);
     if (shown(r, "showQr")) drawContactQr(r, fgQr);
   }
 
@@ -1933,7 +1951,11 @@
   var DIGITAL_W = 592, DIGITAL_H = 1064;
   var DIGITAL_FONT = "Swiss721,Arial Narrow,Arial,sans-serif";
   var DIGITAL_INK = FG_GRAY; // 70% de preto, igual à referência e ao cartão físico
-  var DIGITAL_QR = { fg: { cy: 590, size: 280 }, "fg-ico": { cy: 567, size: 255 } };
+  var DIGITAL_VARIANTS = {
+    "fg": { asset: "fg", nameY: 270, roleY: 322, qr: { cy: 590, size: 280 } },
+    "fg-ico": { asset: "fgIco", nameY: 270, roleY: 322, qr: { cy: 567, size: 255 } },
+    "ico-atacadista": { asset: "icoAtacadista", namePx: 43.9, nameY: 277, roleY: 321, qr: { cy: 590, size: 272 } }
+  };
   var DIGITAL_LOWER = { da: 1, de: 1, do: 1, das: 1, dos: 1, e: 1 };
 
   // Iniciais em caixa alta e demais letras em baixa; só mexe em palavras digitadas totalmente em
@@ -1975,9 +1997,9 @@
     if (!target || template.style !== "fg") return;
     r = r || recordFrom({});
     await fontsReady;
-    var variant = r.logoVariant === "fg-ico" ? "fg-ico" : "fg";
+    var variant = DIGITAL_VARIANTS[r.logoVariant] || DIGITAL_VARIANTS.fg;
     var assets = window.BusinessCardDigitalAssets || {};
-    var bg = await loadImage(assets[variant === "fg" ? "fg" : "fgIco"]);
+    var bg = await loadImage(assets[variant.asset]);
     var c = target.getContext("2d");
     c.setTransform(target.width / DIGITAL_W, 0, 0, target.height / DIGITAL_H, 0, 0);
     c.fillStyle = "#fff";
@@ -1985,13 +2007,13 @@
     if (bg) c.drawImage(bg, 0, 0, DIGITAL_W, DIGITAL_H);
     c.textAlign = "center";
     c.fillStyle = DIGITAL_INK;
-    var name = digitalNameLines(c, titleCase(r.name) || "Nome Sobrenome", 47.9, 520);
+    var name = digitalNameLines(c, titleCase(r.name) || "Nome Sobrenome", variant.namePx || 47.9, 520);
     var lineGap = name.px * 1.1;
     c.font = "700 " + name.px + "px " + DIGITAL_FONT;
     // Oculto: só some o item (o cargo fica onde estava, abaixo do espaço do nome).
-    if (shown(r, "showName")) name.lines.forEach(function (line, i) { c.fillText(line, DIGITAL_W / 2, 270 + i * lineGap); });
-    if (shown(r, "showRole")) drawCentered(c, titleCase(r.role) || "Cargo", 322 + (shown(r, "showName") ? name.lines.length - 1 : 0) * lineGap, 400, 35.4, 520);
-    var qr = DIGITAL_QR[variant];
+    if (shown(r, "showName")) name.lines.forEach(function (line, i) { c.fillText(line, DIGITAL_W / 2, variant.nameY + i * lineGap); });
+    if (shown(r, "showRole")) drawCentered(c, titleCase(r.role) || "Cargo", variant.roleY + (shown(r, "showName") ? name.lines.length - 1 : 0) * lineGap, 400, 35.4, 520);
+    var qr = variant.qr;
     if (shown(r, "showQr")) drawContactQr(r, { x: (DIGITAL_W - qr.size) / 2, y: qr.cy - qr.size / 2, size: qr.size }, c);
     c.fillStyle = "#fff";
     if (shown(r, "showWebsite")) drawCentered(c, digitalSite(r), 1049, 700, 29.2, 420);
@@ -2144,7 +2166,13 @@
   // coincidência com pixels cinza-claro de fotos em outros cartões (ex.: a foto de ferramentas
   // do VONDER saía com um véu esverdeado) mesmo sem nenhum verde ali de verdade.
   var BRAND_CMYK_RECIPES = [
+    // Verde dos ícones do ICO Atacadista: mesma direção de cor da faixa, então vem antes dela e só
+    // aceita o tom quase sólido ("min"), para não capturar a suavização do verde FG.
+    { rgb: [14, 96, 79], cmyk: [.88, .37, .68, .35], styles: ["fg"], min: .995 },
     { rgb: [0, 87, 69], cmyk: [.95, .37, .73, .38], styles: ["fg"] },
+    // Vermelhos do logo ICO Atacadista: engrenagem e traços ao lado de "ATACADISTA".
+    { rgb: [231, 59, 47], cmyk: [0, .87, .82, 0], styles: ["fg"] },
+    { rgb: [230, 40, 49], cmyk: [0, .93, .79, 0], styles: ["fg"] },
     { rgb: [255, 194, 13], cmyk: [0, .25, 1, 0], styles: ["vonder", "ovd"] },
     { rgb: [250, 188, 9], cmyk: [0, .25, 1, 0], styles: ["osten"] },
     { rgb: [0, 58, 93], cmyk: [1, .48, .12, .58], styles: ["pilar"] },
@@ -2153,7 +2181,7 @@
   ].map(function (recipe) {
     var vector = [255 - recipe.rgb[0], 255 - recipe.rgb[1], 255 - recipe.rgb[2]];
     var norm = vector[0] * vector[0] + vector[1] * vector[1] + vector[2] * vector[2];
-    return { cmyk: recipe.cmyk, vector: vector, norm: norm, normSqrt: Math.sqrt(norm), styles: recipe.styles };
+    return { cmyk: recipe.cmyk, vector: vector, norm: norm, normSqrt: Math.sqrt(norm), styles: recipe.styles, min: recipe.min || .015 };
   });
 
   function canvasToCmyk(canvasElement) {
@@ -2170,7 +2198,7 @@
       for (var i = 0; i < activeRecipes.length; i++) {
         var recipe = activeRecipes[i];
         var coverage = (pr * recipe.vector[0] + pg * recipe.vector[1] + pb * recipe.vector[2]) / recipe.norm;
-        if (coverage <= .015 || coverage > 1.03) continue;
+        if (coverage <= recipe.min || coverage > 1.03) continue;
         // Cosseno entre o vetor do pixel e o vetor da cor aprovada: um pixel realmente
         // suavizado (antialiasing) contra branco cai exatamente na mesma direção do vetor da
         // receita (cos ~1), então isso distingue isso de uma cor incidental (ex.: o cinza claro
