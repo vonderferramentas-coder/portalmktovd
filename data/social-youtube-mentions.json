@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T04:40:37Z",
-  "searchedAt": "2026-12-22T04:40:37Z",
+  "updatedAt": "2026-12-22T06:40:37Z",
+  "searchedAt": "2026-12-22T06:40:37Z",
   "deepSearchedOn": "2026-12-21",
   "terms": [
     "vonder -leyen -ursula -eyewear",
@@ -9,6 +9,41 @@
     "vonder review|vonder reclamação|vonder defeito|vonder problema|vonder qualidade -leyen -ursula -eyewear"
   ],
   "mentions": [
+    {
+      "id": "FvZ-wCzPy08",
+      "firstSeenAt": "2026-12-22T06:40:37Z",
+      "title": "VONDER Ai Glasses - 1 Month… Garbage or Great?",
+      "description": "",
+      "permalink": "https://www.youtube.com/watch?v=FvZ-wCzPy08",
+      "thumbnailUrl": "https://i.ytimg.com/vi/FvZ-wCzPy08/mqdefault.jpg",
+      "publishedAt": "2026-12-22T05:01:01Z",
+      "channelId": "UCzNi4UEaAu4bYn2nmuH-gSA",
+      "channelTitle": "TEXIT RAIDER",
+      "channelUrl": "https://www.youtube.com/channel/UCzNi4UEaAu4bYn2nmuH-gSA",
+      "channelSubscribers": 1350,
+      "views": 3,
+      "likes": 1,
+      "comments": 0,
+      "matchedIn": [
+        "título"
+      ],
+      "negative": [],
+      "unavailable": false,
+      "terms": [
+        "vonder -leyen -ursula -eyewear"
+      ],
+      "mediaProductType": "VIDEO",
+      "history": [
+        {
+          "h": 499422,
+          "v": 3
+        }
+      ],
+      "viewsDelta": null,
+      "viewsDeltaHours": null,
+      "priority": "baixa",
+      "priorityReasons": []
+    },
     {
       "id": "rQyI3Zj0oLw",
       "firstSeenAt": "2026-12-22T04:40:37Z",
@@ -21,7 +56,7 @@
       "channelTitle": "DescontosExpress",
       "channelUrl": "https://www.youtube.com/channel/UCBpZ2RqCaNuUMAOfWkxBDUQ",
       "channelSubscribers": 0,
-      "views": 0,
+      "views": 33,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -41,10 +76,14 @@
         {
           "h": 499420,
           "v": 0
+        },
+        {
+          "h": 499422,
+          "v": 33
         }
       ],
-      "viewsDelta": null,
-      "viewsDeltaHours": null,
+      "viewsDelta": 33,
+      "viewsDeltaHours": 2,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -80,10 +119,14 @@
         {
           "h": 499420,
           "v": 15
+        },
+        {
+          "h": 499422,
+          "v": 15
         }
       ],
       "viewsDelta": 7,
-      "viewsDeltaHours": 2,
+      "viewsDeltaHours": 4,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -124,10 +167,14 @@
         {
           "h": 499420,
           "v": 0
+        },
+        {
+          "h": 499422,
+          "v": 0
         }
       ],
       "viewsDelta": 0,
-      "viewsDeltaHours": 4,
+      "viewsDeltaHours": 6,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -143,7 +190,7 @@
       "channelTitle": "Luwolf Shop",
       "channelUrl": "https://www.youtube.com/channel/UCcTwee_tpYc_MNM3yCXcxgA",
       "channelSubscribers": 1,
-      "views": 8,
+      "views": 13,
       "likes": 0,
       "comments": 1,
       "matchedIn": [
@@ -169,10 +216,14 @@
         {
           "h": 499420,
           "v": 8
+        },
+        {
+          "h": 499422,
+          "v": 13
         }
       ],
-      "viewsDelta": 8,
-      "viewsDeltaHours": 4,
+      "viewsDelta": 13,
+      "viewsDeltaHours": 6,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -219,10 +270,14 @@
         {
           "h": 499420,
           "v": 0
+        },
+        {
+          "h": 499422,
+          "v": 0
         }
       ],
       "viewsDelta": 0,
-      "viewsDeltaHours": 6,
+      "viewsDeltaHours": 8,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -237,8 +292,8 @@
       "channelId": "UCz-K50MLUqipWRzkxDgCJIQ",
       "channelTitle": "SENTINELA GUIAS",
       "channelUrl": "https://www.youtube.com/channel/UCz-K50MLUqipWRzkxDgCJIQ",
-      "channelSubscribers": 6580,
-      "views": 8,
+      "channelSubscribers": 6590,
+      "views": 12,
       "likes": 3,
       "comments": 1,
       "matchedIn": [
@@ -269,10 +324,14 @@
         {
           "h": 499420,
           "v": 8
+        },
+        {
+          "h": 499422,
+          "v": 12
         }
       ],
-      "viewsDelta": 7,
-      "viewsDeltaHours": 6,
+      "viewsDelta": 11,
+      "viewsDeltaHours": 8,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -288,7 +347,7 @@
       "channelTitle": "Sitio Vida Silvestre",
       "channelUrl": "https://www.youtube.com/channel/UCw5BOPSJmqBPizA-lBZuvpA",
       "channelSubscribers": 3860,
-      "views": 237,
+      "views": 283,
       "likes": 36,
       "comments": 2,
       "matchedIn": [
@@ -319,10 +378,14 @@
         {
           "h": 499420,
           "v": 237
+        },
+        {
+          "h": 499422,
+          "v": 283
         }
       ],
-      "viewsDelta": 218,
-      "viewsDeltaHours": 6,
+      "viewsDelta": 264,
+      "viewsDeltaHours": 8,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -338,7 +401,7 @@
       "channelTitle": "Caçador de Ofertas",
       "channelUrl": "https://www.youtube.com/channel/UC05iVFikUk9tO8CXsmzGuKw",
       "channelSubscribers": 1910,
-      "views": 8,
+      "views": 9,
       "likes": 2,
       "comments": 2,
       "matchedIn": [
@@ -366,10 +429,14 @@
         {
           "h": 499420,
           "v": 8
+        },
+        {
+          "h": 499422,
+          "v": 9
         }
       ],
-      "viewsDelta": 5,
-      "viewsDeltaHours": 6,
+      "viewsDelta": 6,
+      "viewsDeltaHours": 8,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -418,10 +485,14 @@
         {
           "h": 499420,
           "v": 75
+        },
+        {
+          "h": 499422,
+          "v": 75
         }
       ],
       "viewsDelta": 12,
-      "viewsDeltaHours": 8,
+      "viewsDeltaHours": 10,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -471,10 +542,14 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
-      "viewsDeltaHours": 8,
+      "viewsDeltaHours": 10,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -522,10 +597,14 @@
         {
           "h": 499420,
           "v": 49
+        },
+        {
+          "h": 499422,
+          "v": 49
         }
       ],
       "viewsDelta": 38,
-      "viewsDeltaHours": 8,
+      "viewsDeltaHours": 10,
       "priority": "media",
       "priorityReasons": [
         "canal com 15.800 inscritos"
@@ -577,10 +656,14 @@
         {
           "h": 499420,
           "v": 5
+        },
+        {
+          "h": 499422,
+          "v": 5
         }
       ],
       "viewsDelta": 5,
-      "viewsDeltaHours": 8,
+      "viewsDeltaHours": 10,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -628,10 +711,14 @@
         {
           "h": 499420,
           "v": 32
+        },
+        {
+          "h": 499422,
+          "v": 32
         }
       ],
       "viewsDelta": 24,
-      "viewsDeltaHours": 8,
+      "viewsDeltaHours": 10,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -680,10 +767,14 @@
         {
           "h": 499420,
           "v": 50
+        },
+        {
+          "h": 499422,
+          "v": 50
         }
       ],
       "viewsDelta": 26,
-      "viewsDeltaHours": 8,
+      "viewsDeltaHours": 10,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -736,10 +827,14 @@
         {
           "h": 499420,
           "v": 147
+        },
+        {
+          "h": 499422,
+          "v": 147
         }
       ],
       "viewsDelta": 135,
-      "viewsDeltaHours": 10,
+      "viewsDeltaHours": 12,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -793,10 +888,14 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
-      "viewsDeltaHours": 10,
+      "viewsDeltaHours": 12,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -855,10 +954,14 @@
         {
           "h": 499420,
           "v": 7
+        },
+        {
+          "h": 499422,
+          "v": 7
         }
       ],
       "viewsDelta": 6,
-      "viewsDeltaHours": 12,
+      "viewsDeltaHours": 14,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -873,7 +976,7 @@
       "channelId": "UClEekxwYOSjT-4EMq_i4uPg",
       "channelTitle": "Mami Brinquedos",
       "channelUrl": "https://www.youtube.com/channel/UClEekxwYOSjT-4EMq_i4uPg",
-      "channelSubscribers": 2880,
+      "channelSubscribers": 2870,
       "views": 263,
       "likes": 4,
       "comments": 0,
@@ -916,10 +1019,14 @@
         {
           "h": 499420,
           "v": 263
+        },
+        {
+          "h": 499422,
+          "v": 263
         }
       ],
       "viewsDelta": 83,
-      "viewsDeltaHours": 12,
+      "viewsDeltaHours": 14,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -977,10 +1084,14 @@
         {
           "h": 499420,
           "v": 5
+        },
+        {
+          "h": 499422,
+          "v": 5
         }
       ],
       "viewsDelta": 5,
-      "viewsDeltaHours": 12,
+      "viewsDeltaHours": 14,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1036,10 +1147,14 @@
         {
           "h": 499420,
           "v": 8
+        },
+        {
+          "h": 499422,
+          "v": 8
         }
       ],
       "viewsDelta": 8,
-      "viewsDeltaHours": 12,
+      "viewsDeltaHours": 14,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1101,10 +1216,14 @@
         {
           "h": 499420,
           "v": 201
+        },
+        {
+          "h": 499422,
+          "v": 201
         }
       ],
       "viewsDelta": 130,
-      "viewsDeltaHours": 14,
+      "viewsDeltaHours": 16,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1165,10 +1284,14 @@
         {
           "h": 499420,
           "v": 637
+        },
+        {
+          "h": 499422,
+          "v": 637
         }
       ],
       "viewsDelta": 190,
-      "viewsDeltaHours": 14,
+      "viewsDeltaHours": 16,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1229,10 +1352,14 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
-      "viewsDeltaHours": 14,
+      "viewsDeltaHours": 16,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1294,10 +1421,14 @@
         {
           "h": 499420,
           "v": 5
+        },
+        {
+          "h": 499422,
+          "v": 5
         }
       ],
       "viewsDelta": 1,
-      "viewsDeltaHours": 14,
+      "viewsDeltaHours": 16,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1361,10 +1492,14 @@
         {
           "h": 499420,
           "v": 100
+        },
+        {
+          "h": 499422,
+          "v": 100
         }
       ],
       "viewsDelta": 100,
-      "viewsDeltaHours": 16,
+      "viewsDeltaHours": 18,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1380,7 +1515,7 @@
       "channelTitle": "Achadinho Shop Ofertas",
       "channelUrl": "https://www.youtube.com/channel/UCfbEtFQft5JD0ysWOQuaecg",
       "channelSubscribers": 5,
-      "views": 139,
+      "views": 141,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -1442,10 +1577,14 @@
         {
           "h": 499420,
           "v": 139
+        },
+        {
+          "h": 499422,
+          "v": 141
         }
       ],
-      "viewsDelta": 139,
-      "viewsDeltaHours": 22,
+      "viewsDelta": 141,
+      "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
     },
@@ -1461,7 +1600,7 @@
       "channelTitle": "Ferramentas e Casa",
       "channelUrl": "https://www.youtube.com/channel/UCieqPZKH9WmHKHV1_8L2q4g",
       "channelSubscribers": 3,
-      "views": 25,
+      "views": 27,
       "likes": 1,
       "comments": 0,
       "matchedIn": [
@@ -1527,9 +1666,13 @@
         {
           "h": 499420,
           "v": 25
+        },
+        {
+          "h": 499422,
+          "v": 27
         }
       ],
-      "viewsDelta": 21,
+      "viewsDelta": 22,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -1546,7 +1689,7 @@
       "channelTitle": "hotscreen_jharkhand",
       "channelUrl": "https://www.youtube.com/channel/UCf4ZbY_ekgCCMhBrs6bXEwQ",
       "channelSubscribers": 586,
-      "views": 250,
+      "views": 265,
       "likes": 5,
       "comments": 1,
       "matchedIn": [
@@ -1610,9 +1753,13 @@
         {
           "h": 499420,
           "v": 250
+        },
+        {
+          "h": 499422,
+          "v": 265
         }
       ],
-      "viewsDelta": 173,
+      "viewsDelta": 181,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -1698,6 +1845,10 @@
         },
         {
           "h": 499420,
+          "v": 1
+        },
+        {
+          "h": 499422,
           "v": 1
         }
       ],
@@ -1787,9 +1938,13 @@
         {
           "h": 499420,
           "v": 130
+        },
+        {
+          "h": 499422,
+          "v": 130
         }
       ],
-      "viewsDelta": 27,
+      "viewsDelta": 20,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -1842,7 +1997,7 @@
       "channelTitle": "Canal Bob Review",
       "channelUrl": "https://www.youtube.com/channel/UCu27_JkTAQKIhEqnnE1-lUA",
       "channelSubscribers": 8580,
-      "views": 23,
+      "views": 27,
       "likes": 4,
       "comments": 0,
       "matchedIn": [
@@ -1915,9 +2070,13 @@
         {
           "h": 499420,
           "v": 23
+        },
+        {
+          "h": 499422,
+          "v": 27
         }
       ],
-      "viewsDelta": 19,
+      "viewsDelta": 22,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -1934,7 +2093,7 @@
       "channelTitle": "Canal Bob Review",
       "channelUrl": "https://www.youtube.com/channel/UCu27_JkTAQKIhEqnnE1-lUA",
       "channelSubscribers": 8580,
-      "views": 129,
+      "views": 157,
       "likes": 3,
       "comments": 0,
       "matchedIn": [
@@ -2009,9 +2168,13 @@
         {
           "h": 499420,
           "v": 129
+        },
+        {
+          "h": 499422,
+          "v": 157
         }
       ],
-      "viewsDelta": 102,
+      "viewsDelta": 131,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -2102,9 +2265,13 @@
         {
           "h": 499420,
           "v": 162
+        },
+        {
+          "h": 499422,
+          "v": 162
         }
       ],
-      "viewsDelta": 87,
+      "viewsDelta": 75,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -2120,7 +2287,7 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
+      "channelSubscribers": 555,
       "views": 276,
       "likes": 1,
       "comments": 0,
@@ -2200,9 +2367,13 @@
         {
           "h": 499420,
           "v": 276
+        },
+        {
+          "h": 499422,
+          "v": 276
         }
       ],
-      "viewsDelta": 157,
+      "viewsDelta": 151,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -2297,9 +2468,13 @@
         {
           "h": 499420,
           "v": 230
+        },
+        {
+          "h": 499422,
+          "v": 230
         }
       ],
-      "viewsDelta": 4,
+      "viewsDelta": 3,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -2391,6 +2566,10 @@
         },
         {
           "h": 499420,
+          "v": 32
+        },
+        {
+          "h": 499422,
           "v": 32
         }
       ],
@@ -2492,9 +2671,13 @@
         {
           "h": 499420,
           "v": 3
+        },
+        {
+          "h": 499422,
+          "v": 3
         }
       ],
-      "viewsDelta": 3,
+      "viewsDelta": 2,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -2597,6 +2780,10 @@
         {
           "h": 499420,
           "v": 272
+        },
+        {
+          "h": 499422,
+          "v": 272
         }
       ],
       "viewsDelta": 9,
@@ -2615,7 +2802,7 @@
       "channelId": "UCnPMH36jra1Gwwx6PXVpvAg",
       "channelTitle": "Duelo de Bancada",
       "channelUrl": "https://www.youtube.com/channel/UCnPMH36jra1Gwwx6PXVpvAg",
-      "channelSubscribers": 50,
+      "channelSubscribers": 51,
       "views": 92,
       "likes": 0,
       "comments": 0,
@@ -2706,9 +2893,13 @@
         {
           "h": 499420,
           "v": 92
+        },
+        {
+          "h": 499422,
+          "v": 92
         }
       ],
-      "viewsDelta": 62,
+      "viewsDelta": 51,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -2724,7 +2915,7 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
+      "channelSubscribers": 555,
       "views": 357,
       "likes": 5,
       "comments": 0,
@@ -2816,9 +3007,13 @@
         {
           "h": 499420,
           "v": 357
+        },
+        {
+          "h": 499422,
+          "v": 357
         }
       ],
-      "viewsDelta": 148,
+      "viewsDelta": 157,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -2924,9 +3119,13 @@
         {
           "h": 499420,
           "v": 24
+        },
+        {
+          "h": 499422,
+          "v": 24
         }
       ],
-      "viewsDelta": 7,
+      "viewsDelta": 6,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -3032,6 +3231,10 @@
         },
         {
           "h": 499420,
+          "v": 5
+        },
+        {
+          "h": 499422,
           "v": 5
         }
       ],
@@ -3140,6 +3343,10 @@
         },
         {
           "h": 499420,
+          "v": 3
+        },
+        {
+          "h": 499422,
           "v": 3
         }
       ],
@@ -3250,6 +3457,10 @@
         {
           "h": 499420,
           "v": 13
+        },
+        {
+          "h": 499422,
+          "v": 13
         }
       ],
       "viewsDelta": 5,
@@ -3269,7 +3480,7 @@
       "channelTitle": "EletTools",
       "channelUrl": "https://www.youtube.com/channel/UC8A1QHb-a0VRkPjUCCMvqRA",
       "channelSubscribers": 2,
-      "views": 23,
+      "views": 24,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -3362,6 +3573,10 @@
         {
           "h": 499420,
           "v": 23
+        },
+        {
+          "h": 499422,
+          "v": 24
         }
       ],
       "viewsDelta": 8,
@@ -3474,9 +3689,13 @@
         {
           "h": 499420,
           "v": 1121
+        },
+        {
+          "h": 499422,
+          "v": 1121
         }
       ],
-      "viewsDelta": 221,
+      "viewsDelta": 163,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -3493,7 +3712,7 @@
       "channelTitle": " Marcos Indica",
       "channelUrl": "https://www.youtube.com/channel/UCtlR58TWVmLS7kWifcRawEA",
       "channelSubscribers": 6550,
-      "views": 72,
+      "views": 74,
       "likes": 2,
       "comments": 0,
       "matchedIn": [
@@ -3586,9 +3805,13 @@
         {
           "h": 499420,
           "v": 72
+        },
+        {
+          "h": 499422,
+          "v": 74
         }
       ],
-      "viewsDelta": 32,
+      "viewsDelta": 33,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -3702,9 +3925,13 @@
         {
           "h": 499420,
           "v": 110
+        },
+        {
+          "h": 499422,
+          "v": 110
         }
       ],
-      "viewsDelta": 97,
+      "viewsDelta": 90,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -3721,7 +3948,7 @@
       "channelTitle": "Soboleski",
       "channelUrl": "https://www.youtube.com/channel/UCh6XDWVLXHik6q_7vb5zvog",
       "channelSubscribers": 1720,
-      "views": 1440,
+      "views": 1441,
       "likes": 12,
       "comments": 0,
       "matchedIn": [
@@ -3844,9 +4071,13 @@
         {
           "h": 499420,
           "v": 1440
+        },
+        {
+          "h": 499422,
+          "v": 1441
         }
       ],
-      "viewsDelta": 66,
+      "viewsDelta": 43,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -3983,6 +4214,10 @@
         },
         {
           "h": 499420,
+          "v": 104
+        },
+        {
+          "h": 499422,
           "v": 104
         }
       ],
@@ -4123,9 +4358,13 @@
         {
           "h": 499420,
           "v": 258
+        },
+        {
+          "h": 499422,
+          "v": 258
         }
       ],
-      "viewsDelta": 8,
+      "viewsDelta": 6,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -4142,7 +4381,7 @@
       "channelTitle": "Rodrigo Monteiro",
       "channelUrl": "https://www.youtube.com/channel/UCITS5hn9_3vzLXjXs2CJ7yQ",
       "channelSubscribers": 15500,
-      "views": 13,
+      "views": 16,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -4265,9 +4504,13 @@
         {
           "h": 499420,
           "v": 13
+        },
+        {
+          "h": 499422,
+          "v": 16
         }
       ],
-      "viewsDelta": 4,
+      "viewsDelta": 5,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -4410,9 +4653,13 @@
         {
           "h": 499420,
           "v": 34
+        },
+        {
+          "h": 499422,
+          "v": 34
         }
       ],
-      "viewsDelta": 1,
+      "viewsDelta": 0,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -4554,6 +4801,10 @@
         },
         {
           "h": 499420,
+          "v": 233
+        },
+        {
+          "h": 499422,
           "v": 233
         }
       ],
@@ -4699,6 +4950,10 @@
         {
           "h": 499420,
           "v": 3
+        },
+        {
+          "h": 499422,
+          "v": 3
         }
       ],
       "viewsDelta": 0,
@@ -4842,6 +5097,10 @@
         },
         {
           "h": 499420,
+          "v": 92
+        },
+        {
+          "h": 499422,
           "v": 92
         }
       ],
@@ -4987,6 +5246,10 @@
         },
         {
           "h": 499420,
+          "v": 216
+        },
+        {
+          "h": 499422,
           "v": 216
         }
       ],
@@ -5136,6 +5399,10 @@
         {
           "h": 499420,
           "v": 5
+        },
+        {
+          "h": 499422,
+          "v": 5
         }
       ],
       "viewsDelta": 0,
@@ -5284,6 +5551,10 @@
         },
         {
           "h": 499420,
+          "v": 2
+        },
+        {
+          "h": 499422,
           "v": 2
         }
       ],
@@ -5435,9 +5706,13 @@
         {
           "h": 499420,
           "v": 15
+        },
+        {
+          "h": 499422,
+          "v": 15
         }
       ],
-      "viewsDelta": 1,
+      "viewsDelta": 0,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -5585,6 +5860,10 @@
         },
         {
           "h": 499420,
+          "v": 2
+        },
+        {
+          "h": 499422,
           "v": 2
         }
       ],
@@ -5739,6 +6018,10 @@
         {
           "h": 499420,
           "v": 15
+        },
+        {
+          "h": 499422,
+          "v": 15
         }
       ],
       "viewsDelta": 2,
@@ -5889,6 +6172,10 @@
         },
         {
           "h": 499420,
+          "v": 1
+        },
+        {
+          "h": 499422,
           "v": 1
         }
       ],
@@ -6041,9 +6328,13 @@
         {
           "h": 499420,
           "v": 3
+        },
+        {
+          "h": 499422,
+          "v": 3
         }
       ],
-      "viewsDelta": 1,
+      "viewsDelta": 0,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -6059,7 +6350,7 @@
       "channelId": "UCAIQyFngxFXv_ww3-Q8s0Hg",
       "channelTitle": "Achadinhos Oferta Boa Oficial",
       "channelUrl": "https://www.youtube.com/channel/UCAIQyFngxFXv_ww3-Q8s0Hg",
-      "channelSubscribers": 21,
+      "channelSubscribers": 20,
       "views": 1111,
       "likes": 7,
       "comments": 1,
@@ -6193,6 +6484,10 @@
         },
         {
           "h": 499420,
+          "v": 1111
+        },
+        {
+          "h": 499422,
           "v": 1111
         }
       ],
@@ -6350,6 +6645,10 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
@@ -6505,6 +6804,10 @@
         },
         {
           "h": 499420,
+          "v": 48
+        },
+        {
+          "h": 499422,
           "v": 48
         }
       ],
@@ -6662,6 +6965,10 @@
         {
           "h": 499420,
           "v": 21
+        },
+        {
+          "h": 499422,
+          "v": 21
         }
       ],
       "viewsDelta": 4,
@@ -6681,7 +6988,7 @@
       "channelTitle": "PauloOliveira Pintor",
       "channelUrl": "https://www.youtube.com/channel/UCReBNRcAAzthQZauMSoTCkA",
       "channelSubscribers": 66700,
-      "views": 866,
+      "views": 872,
       "likes": 45,
       "comments": 3,
       "matchedIn": [
@@ -6817,9 +7124,13 @@
         {
           "h": 499420,
           "v": 866
+        },
+        {
+          "h": 499422,
+          "v": 872
         }
       ],
-      "viewsDelta": 134,
+      "viewsDelta": 140,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -6973,6 +7284,10 @@
         },
         {
           "h": 499420,
+          "v": 335
+        },
+        {
+          "h": 499422,
           "v": 335
         }
       ],
@@ -7132,6 +7447,10 @@
         },
         {
           "h": 499420,
+          "v": 3
+        },
+        {
+          "h": 499422,
           "v": 3
         }
       ],
@@ -7294,9 +7613,13 @@
         {
           "h": 499420,
           "v": 20
+        },
+        {
+          "h": 499422,
+          "v": 20
         }
       ],
-      "viewsDelta": 4,
+      "viewsDelta": 3,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -7454,6 +7777,10 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
@@ -7473,7 +7800,7 @@
       "channelTitle": "Vando e Fabi Cactus e Suculentas",
       "channelUrl": "https://www.youtube.com/channel/UCh7w95YO_xOdsRXpJMH5BiA",
       "channelSubscribers": 410000,
-      "views": 5008,
+      "views": 5014,
       "likes": 266,
       "comments": 9,
       "matchedIn": [
@@ -7613,9 +7940,13 @@
         {
           "h": 499420,
           "v": 5008
+        },
+        {
+          "h": 499422,
+          "v": 5014
         }
       ],
-      "viewsDelta": 960,
+      "viewsDelta": 966,
       "viewsDeltaHours": 24,
       "priority": "alta",
       "priorityReasons": [
@@ -7634,8 +7965,8 @@
       "channelTitle": "JÚNIOR FERNANDES 🇧🇷 ",
       "channelUrl": "https://www.youtube.com/channel/UCbJkjx9EeQfUpcfpx69yudg",
       "channelSubscribers": 13000,
-      "views": 259,
-      "likes": 6,
+      "views": 281,
+      "likes": 7,
       "comments": 1,
       "matchedIn": [
         "título",
@@ -7777,9 +8108,13 @@
         {
           "h": 499420,
           "v": 259
+        },
+        {
+          "h": 499422,
+          "v": 281
         }
       ],
-      "viewsDelta": 67,
+      "viewsDelta": 89,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -7938,6 +8273,10 @@
         {
           "h": 499420,
           "v": 1806
+        },
+        {
+          "h": 499422,
+          "v": 1806
         }
       ],
       "viewsDelta": 29,
@@ -7957,7 +8296,7 @@
       "channelTitle": "Vando e Fabi Cactus e Suculentas",
       "channelUrl": "https://www.youtube.com/channel/UCh7w95YO_xOdsRXpJMH5BiA",
       "channelSubscribers": 410000,
-      "views": 6926,
+      "views": 7037,
       "likes": 185,
       "comments": 1,
       "matchedIn": [
@@ -8098,9 +8437,13 @@
         {
           "h": 499420,
           "v": 6926
+        },
+        {
+          "h": 499422,
+          "v": 7037
         }
       ],
-      "viewsDelta": 454,
+      "viewsDelta": 565,
       "viewsDeltaHours": 24,
       "priority": "alta",
       "priorityReasons": [
@@ -8263,9 +8606,13 @@
         {
           "h": 499420,
           "v": 1134
+        },
+        {
+          "h": 499422,
+          "v": 1134
         }
       ],
-      "viewsDelta": 43,
+      "viewsDelta": 22,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -8428,6 +8775,10 @@
         {
           "h": 499420,
           "v": 28
+        },
+        {
+          "h": 499422,
+          "v": 28
         }
       ],
       "viewsDelta": 1,
@@ -8460,10 +8811,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 61
-        },
         {
           "h": 499352,
           "v": 68
@@ -8603,9 +8950,13 @@
         {
           "h": 499420,
           "v": 625
+        },
+        {
+          "h": 499422,
+          "v": 625
         }
       ],
-      "viewsDelta": 5,
+      "viewsDelta": 3,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -8637,10 +8988,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 0
-        },
         {
           "h": 499352,
           "v": 0
@@ -8780,6 +9127,10 @@
         {
           "h": 499420,
           "v": 9
+        },
+        {
+          "h": 499422,
+          "v": 9
         }
       ],
       "viewsDelta": 5,
@@ -8814,10 +9165,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 64
-        },
         {
           "h": 499352,
           "v": 89
@@ -8957,6 +9304,10 @@
         {
           "h": 499420,
           "v": 201
+        },
+        {
+          "h": 499422,
+          "v": 201
         }
       ],
       "viewsDelta": 6,
@@ -8990,10 +9341,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 0
-        },
         {
           "h": 499352,
           "v": 0
@@ -9133,6 +9480,10 @@
         {
           "h": 499420,
           "v": 0
+        },
+        {
+          "h": 499422,
+          "v": 0
         }
       ],
       "viewsDelta": 0,
@@ -9166,10 +9517,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 39
-        },
         {
           "h": 499352,
           "v": 39
@@ -9309,6 +9656,10 @@
         {
           "h": 499420,
           "v": 63
+        },
+        {
+          "h": 499422,
+          "v": 63
         }
       ],
       "viewsDelta": 3,
@@ -9342,10 +9693,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 93
-        },
         {
           "h": 499352,
           "v": 93
@@ -9485,9 +9832,13 @@
         {
           "h": 499420,
           "v": 2027
+        },
+        {
+          "h": 499422,
+          "v": 2027
         }
       ],
-      "viewsDelta": 355,
+      "viewsDelta": 349,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -9519,10 +9870,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 0
-        },
         {
           "h": 499352,
           "v": 0
@@ -9662,6 +10009,10 @@
         {
           "h": 499420,
           "v": 4
+        },
+        {
+          "h": 499422,
+          "v": 4
         }
       ],
       "viewsDelta": 1,
@@ -9696,10 +10047,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 14
-        },
         {
           "h": 499352,
           "v": 14
@@ -9839,6 +10186,10 @@
         {
           "h": 499420,
           "v": 123
+        },
+        {
+          "h": 499422,
+          "v": 123
         }
       ],
       "viewsDelta": 4,
@@ -9872,10 +10223,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 798
-        },
         {
           "h": 499352,
           "v": 798
@@ -10015,9 +10362,13 @@
         {
           "h": 499420,
           "v": 1049
+        },
+        {
+          "h": 499422,
+          "v": 1049
         }
       ],
-      "viewsDelta": 6,
+      "viewsDelta": 3,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -10033,8 +10384,8 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
-      "views": 779,
+      "channelSubscribers": 555,
+      "views": 780,
       "likes": 15,
       "comments": 0,
       "matchedIn": [
@@ -10049,10 +10400,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 320
-        },
         {
           "h": 499352,
           "v": 323
@@ -10192,9 +10539,13 @@
         {
           "h": 499420,
           "v": 779
+        },
+        {
+          "h": 499422,
+          "v": 780
         }
       ],
-      "viewsDelta": 3,
+      "viewsDelta": 4,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -10306,10 +10657,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 154
-        },
         {
           "h": 499352,
           "v": 154
@@ -10449,6 +10796,10 @@
         {
           "h": 499420,
           "v": 158
+        },
+        {
+          "h": 499422,
+          "v": 158
         }
       ],
       "viewsDelta": 2,
@@ -10482,10 +10833,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 20
-        },
         {
           "h": 499352,
           "v": 20
@@ -10625,9 +10972,13 @@
         {
           "h": 499420,
           "v": 193
+        },
+        {
+          "h": 499422,
+          "v": 193
         }
       ],
-      "viewsDelta": 29,
+      "viewsDelta": 25,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -10644,7 +10995,7 @@
       "channelTitle": "vilamaquer  ferramentas e manutenção, ",
       "channelUrl": "https://www.youtube.com/channel/UC_bdO_dN4ye1l_vtGTpG6fw",
       "channelSubscribers": 52400,
-      "views": 521,
+      "views": 526,
       "likes": 8,
       "comments": 0,
       "matchedIn": [
@@ -10660,10 +11011,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 106
-        },
         {
           "h": 499352,
           "v": 114
@@ -10803,9 +11150,13 @@
         {
           "h": 499420,
           "v": 521
+        },
+        {
+          "h": 499422,
+          "v": 526
         }
       ],
-      "viewsDelta": 51,
+      "viewsDelta": 55,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -10839,10 +11190,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 10
-        },
         {
           "h": 499352,
           "v": 10
@@ -10982,6 +11329,10 @@
         {
           "h": 499420,
           "v": 30
+        },
+        {
+          "h": 499422,
+          "v": 30
         }
       ],
       "viewsDelta": 4,
@@ -11015,10 +11366,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 460
-        },
         {
           "h": 499352,
           "v": 460
@@ -11158,6 +11505,10 @@
         {
           "h": 499420,
           "v": 471
+        },
+        {
+          "h": 499422,
+          "v": 471
         }
       ],
       "viewsDelta": -1,
@@ -11192,10 +11543,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 2
-        },
         {
           "h": 499352,
           "v": 2
@@ -11335,6 +11682,10 @@
         {
           "h": 499420,
           "v": 9
+        },
+        {
+          "h": 499422,
+          "v": 9
         }
       ],
       "viewsDelta": 2,
@@ -11369,10 +11720,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 3
-        },
         {
           "h": 499352,
           "v": 3
@@ -11512,6 +11859,10 @@
         {
           "h": 499420,
           "v": 7
+        },
+        {
+          "h": 499422,
+          "v": 7
         }
       ],
       "viewsDelta": 2,
@@ -11531,7 +11882,7 @@
       "channelTitle": "Achados da Internet",
       "channelUrl": "https://www.youtube.com/channel/UCjTVE5kGcpr1dn1tdmsBDAQ",
       "channelSubscribers": 2,
-      "views": 362,
+      "views": 363,
       "likes": 5,
       "comments": 0,
       "matchedIn": [
@@ -11544,10 +11895,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 136
-        },
         {
           "h": 499352,
           "v": 139
@@ -11687,9 +12034,13 @@
         {
           "h": 499420,
           "v": 362
+        },
+        {
+          "h": 499422,
+          "v": 363
         }
       ],
-      "viewsDelta": 154,
+      "viewsDelta": 155,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -11721,10 +12072,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1
-        },
         {
           "h": 499352,
           "v": 1
@@ -11864,9 +12211,13 @@
         {
           "h": 499420,
           "v": 16
+        },
+        {
+          "h": 499422,
+          "v": 16
         }
       ],
-      "viewsDelta": 4,
+      "viewsDelta": 2,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -11898,10 +12249,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 8
-        },
         {
           "h": 499352,
           "v": 8
@@ -12041,6 +12388,10 @@
         {
           "h": 499420,
           "v": 55
+        },
+        {
+          "h": 499422,
+          "v": 55
         }
       ],
       "viewsDelta": 16,
@@ -12060,7 +12411,7 @@
       "channelTitle": "Canal Jairo Nunes Jr",
       "channelUrl": "https://www.youtube.com/channel/UChu0OU5GLvOKD-_eMHMlKlw",
       "channelSubscribers": 21700,
-      "views": 390,
+      "views": 393,
       "likes": 5,
       "comments": 0,
       "matchedIn": [
@@ -12074,10 +12425,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 165
-        },
         {
           "h": 499352,
           "v": 173
@@ -12217,9 +12564,13 @@
         {
           "h": 499420,
           "v": 390
+        },
+        {
+          "h": 499422,
+          "v": 393
         }
       ],
-      "viewsDelta": 14,
+      "viewsDelta": 16,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -12251,10 +12602,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 4
-        },
         {
           "h": 499352,
           "v": 4
@@ -12394,6 +12741,10 @@
         {
           "h": 499420,
           "v": 7
+        },
+        {
+          "h": 499422,
+          "v": 7
         }
       ],
       "viewsDelta": 0,
@@ -12427,10 +12778,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1306
-        },
         {
           "h": 499352,
           "v": 1306
@@ -12570,6 +12917,10 @@
         {
           "h": 499420,
           "v": 1345
+        },
+        {
+          "h": 499422,
+          "v": 1345
         }
       ],
       "viewsDelta": 16,
@@ -12604,10 +12955,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1
-        },
         {
           "h": 499352,
           "v": 1
@@ -12746,6 +13093,10 @@
         },
         {
           "h": 499420,
+          "v": 2
+        },
+        {
+          "h": 499422,
           "v": 2
         }
       ],
@@ -12782,10 +13133,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 88
-        },
-        {
           "h": 499352,
           "v": 88
         },
@@ -12924,9 +13271,13 @@
         {
           "h": 499420,
           "v": 91
+        },
+        {
+          "h": 499422,
+          "v": 91
         }
       ],
-      "viewsDelta": 0,
+      "viewsDelta": -1,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -12957,10 +13308,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 397
-        },
         {
           "h": 499352,
           "v": 398
@@ -13100,6 +13447,10 @@
         {
           "h": 499420,
           "v": 408
+        },
+        {
+          "h": 499422,
+          "v": 408
         }
       ],
       "viewsDelta": 3,
@@ -13119,7 +13470,7 @@
       "channelTitle": " Marcos Indica",
       "channelUrl": "https://www.youtube.com/channel/UCtlR58TWVmLS7kWifcRawEA",
       "channelSubscribers": 6550,
-      "views": 573,
+      "views": 577,
       "likes": 3,
       "comments": 0,
       "matchedIn": [
@@ -13132,10 +13483,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 435
-        },
         {
           "h": 499352,
           "v": 409
@@ -13275,9 +13622,13 @@
         {
           "h": 499420,
           "v": 573
+        },
+        {
+          "h": 499422,
+          "v": 577
         }
       ],
-      "viewsDelta": 33,
+      "viewsDelta": 36,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -13307,10 +13658,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 6
-        },
         {
           "h": 499352,
           "v": 11
@@ -13450,6 +13797,10 @@
         {
           "h": 499420,
           "v": 42
+        },
+        {
+          "h": 499422,
+          "v": 42
         }
       ],
       "viewsDelta": 0,
@@ -13482,10 +13833,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 116
-        },
         {
           "h": 499352,
           "v": 120
@@ -13625,6 +13972,10 @@
         {
           "h": 499420,
           "v": 135
+        },
+        {
+          "h": 499422,
+          "v": 135
         }
       ],
       "viewsDelta": 10,
@@ -13658,10 +14009,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 7
-        },
         {
           "h": 499352,
           "v": 7
@@ -13801,6 +14148,10 @@
         {
           "h": 499420,
           "v": 17
+        },
+        {
+          "h": 499422,
+          "v": 17
         }
       ],
       "viewsDelta": 3,
@@ -13834,10 +14185,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 17
-        },
         {
           "h": 499352,
           "v": 16
@@ -13977,6 +14324,10 @@
         {
           "h": 499420,
           "v": 16
+        },
+        {
+          "h": 499422,
+          "v": 16
         }
       ],
       "viewsDelta": 0,
@@ -14010,10 +14361,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 713
-        },
         {
           "h": 499352,
           "v": 709
@@ -14153,9 +14500,13 @@
         {
           "h": 499420,
           "v": 850
+        },
+        {
+          "h": 499422,
+          "v": 850
         }
       ],
-      "viewsDelta": 9,
+      "viewsDelta": 8,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -14187,10 +14538,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 2
-        },
         {
           "h": 499352,
           "v": 2
@@ -14330,6 +14677,10 @@
         {
           "h": 499420,
           "v": 4
+        },
+        {
+          "h": 499422,
+          "v": 4
         }
       ],
       "viewsDelta": 0,
@@ -14425,10 +14776,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 190
-        },
         {
           "h": 499352,
           "v": 193
@@ -14568,6 +14915,10 @@
         {
           "h": 499420,
           "v": 217
+        },
+        {
+          "h": 499422,
+          "v": 217
         }
       ],
       "viewsDelta": 1,
@@ -14602,10 +14953,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 4
-        },
         {
           "h": 499352,
           "v": 4
@@ -14745,6 +15092,10 @@
         {
           "h": 499420,
           "v": 6
+        },
+        {
+          "h": 499422,
+          "v": 6
         }
       ],
       "viewsDelta": 1,
@@ -14779,10 +15130,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 541
-        },
         {
           "h": 499352,
           "v": 546
@@ -14922,9 +15269,13 @@
         {
           "h": 499420,
           "v": 1027
+        },
+        {
+          "h": 499422,
+          "v": 1027
         }
       ],
-      "viewsDelta": 55,
+      "viewsDelta": 23,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -14956,10 +15307,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1427
-        },
         {
           "h": 499352,
           "v": 1429
@@ -15099,6 +15446,10 @@
         {
           "h": 499420,
           "v": 1492
+        },
+        {
+          "h": 499422,
+          "v": 1492
         }
       ],
       "viewsDelta": 0,
@@ -15118,7 +15469,7 @@
       "channelTitle": "Wesley Santana Eletricista",
       "channelUrl": "https://www.youtube.com/channel/UCTWf8aVZy9CzGD82YTiXP_g",
       "channelSubscribers": 9720,
-      "views": 1353,
+      "views": 1354,
       "likes": 13,
       "comments": 0,
       "matchedIn": [
@@ -15134,10 +15485,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1140
-        },
         {
           "h": 499352,
           "v": 1140
@@ -15277,6 +15624,10 @@
         {
           "h": 499420,
           "v": 1353
+        },
+        {
+          "h": 499422,
+          "v": 1354
         }
       ],
       "viewsDelta": 34,
@@ -15296,7 +15647,7 @@
       "channelTitle": "Gabi Torres Ferramentas",
       "channelUrl": "https://www.youtube.com/channel/UC2cxcUa8tii7C8whek1LKpw",
       "channelSubscribers": 0,
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -15312,10 +15663,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 7
-        },
         {
           "h": 499352,
           "v": 7
@@ -15455,9 +15802,13 @@
         {
           "h": 499420,
           "v": 8
+        },
+        {
+          "h": 499422,
+          "v": 9
         }
       ],
-      "viewsDelta": 0,
+      "viewsDelta": 1,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -15488,10 +15839,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 613
-        },
         {
           "h": 499352,
           "v": 615
@@ -15631,6 +15978,10 @@
         {
           "h": 499420,
           "v": 718
+        },
+        {
+          "h": 499422,
+          "v": 718
         }
       ],
       "viewsDelta": 10,
@@ -15649,8 +16000,8 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
-      "views": 7823,
+      "channelSubscribers": 555,
+      "views": 7857,
       "likes": 61,
       "comments": 1,
       "matchedIn": [
@@ -15663,10 +16014,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 2875
-        },
         {
           "h": 499352,
           "v": 2881
@@ -15806,13 +16153,17 @@
         {
           "h": 499420,
           "v": 7823
+        },
+        {
+          "h": 499422,
+          "v": 7857
         }
       ],
-      "viewsDelta": 1100,
+      "viewsDelta": 1104,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
-        "+1.100 views em 24h"
+        "+1.104 views em 24h"
       ]
     },
     {
@@ -15840,10 +16191,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 182
-        },
         {
           "h": 499352,
           "v": 182
@@ -15983,6 +16330,10 @@
         {
           "h": 499420,
           "v": 338
+        },
+        {
+          "h": 499422,
+          "v": 338
         }
       ],
       "viewsDelta": 12,
@@ -16002,7 +16353,7 @@
       "channelTitle": "Menos é Mais",
       "channelUrl": "https://www.youtube.com/channel/UCs2INH_lGL3yxcFCw6ZrI9g",
       "channelSubscribers": 1550,
-      "views": 155,
+      "views": 156,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -16017,10 +16368,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 49
-        },
         {
           "h": 499352,
           "v": 49
@@ -16160,9 +16507,13 @@
         {
           "h": 499420,
           "v": 155
+        },
+        {
+          "h": 499422,
+          "v": 156
         }
       ],
-      "viewsDelta": 6,
+      "viewsDelta": 3,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -16194,10 +16545,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 4
-        },
         {
           "h": 499352,
           "v": 4
@@ -16336,6 +16683,10 @@
         },
         {
           "h": 499420,
+          "v": 10
+        },
+        {
+          "h": 499422,
           "v": 10
         }
       ],
@@ -16372,10 +16723,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 4
-        },
-        {
           "h": 499352,
           "v": 4
         },
@@ -16514,6 +16861,10 @@
         {
           "h": 499420,
           "v": 7
+        },
+        {
+          "h": 499422,
+          "v": 7
         }
       ],
       "viewsDelta": -2,
@@ -16549,10 +16900,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 219
-        },
         {
           "h": 499352,
           "v": 224
@@ -16692,9 +17039,13 @@
         {
           "h": 499420,
           "v": 259
+        },
+        {
+          "h": 499422,
+          "v": 259
         }
       ],
-      "viewsDelta": 8,
+      "viewsDelta": 4,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -16727,10 +17078,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 2
-        },
         {
           "h": 499352,
           "v": 2
@@ -16870,6 +17217,10 @@
         {
           "h": 499420,
           "v": 2
+        },
+        {
+          "h": 499422,
+          "v": 2
         }
       ],
       "viewsDelta": 0,
@@ -16889,7 +17240,7 @@
       "channelTitle": "vida real e tools",
       "channelUrl": "https://www.youtube.com/channel/UCo7l-Cd1ztWLdb8aTApss0Q",
       "channelSubscribers": 1180,
-      "views": 1691,
+      "views": 1710,
       "likes": 85,
       "comments": 13,
       "matchedIn": [
@@ -16902,10 +17253,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 1392
-        },
         {
           "h": 499352,
           "v": 1412
@@ -17045,9 +17392,13 @@
         {
           "h": 499420,
           "v": 1691
+        },
+        {
+          "h": 499422,
+          "v": 1710
         }
       ],
-      "viewsDelta": 57,
+      "viewsDelta": 49,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -17077,10 +17428,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 11
-        },
         {
           "h": 499352,
           "v": 11
@@ -17219,6 +17566,10 @@
         },
         {
           "h": 499420,
+          "v": 16
+        },
+        {
+          "h": 499422,
           "v": 16
         }
       ],
@@ -17254,10 +17605,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 2
-        },
-        {
           "h": 499352,
           "v": 2
         },
@@ -17396,6 +17743,10 @@
         {
           "h": 499420,
           "v": 3
+        },
+        {
+          "h": 499422,
+          "v": 3
         }
       ],
       "viewsDelta": 0,
@@ -17415,7 +17766,7 @@
       "channelTitle": "Porcas Pregos e Parafusos",
       "channelUrl": "https://www.youtube.com/channel/UCnzHtyJJHbTNIMWz_2BXd3Q",
       "channelSubscribers": 260000,
-      "views": 263,
+      "views": 264,
       "likes": 5,
       "comments": 1,
       "matchedIn": [
@@ -17431,10 +17782,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 196
-        },
         {
           "h": 499352,
           "v": 200
@@ -17574,9 +17921,13 @@
         {
           "h": 499420,
           "v": 263
+        },
+        {
+          "h": 499422,
+          "v": 264
         }
       ],
-      "viewsDelta": 22,
+      "viewsDelta": 15,
       "viewsDeltaHours": 24,
       "priority": "alta",
       "priorityReasons": [
@@ -17608,10 +17959,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 54
-        },
         {
           "h": 499352,
           "v": 54
@@ -17751,6 +18098,10 @@
         {
           "h": 499420,
           "v": 54
+        },
+        {
+          "h": 499422,
+          "v": 54
         }
       ],
       "viewsDelta": 0,
@@ -17786,10 +18137,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 4
-        },
         {
           "h": 499352,
           "v": 4
@@ -17929,6 +18276,10 @@
         {
           "h": 499420,
           "v": 16
+        },
+        {
+          "h": 499422,
+          "v": 16
         }
       ],
       "viewsDelta": 7,
@@ -17948,7 +18299,7 @@
       "channelTitle": "Obras sem Mistério ",
       "channelUrl": "https://www.youtube.com/channel/UCzss4qZs6MfrHYVgYgNDL2A",
       "channelSubscribers": 0,
-      "views": 262,
+      "views": 264,
       "likes": 2,
       "comments": 1,
       "matchedIn": [
@@ -17962,10 +18313,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 214
-        },
         {
           "h": 499352,
           "v": 216
@@ -18105,9 +18452,13 @@
         {
           "h": 499420,
           "v": 262
+        },
+        {
+          "h": 499422,
+          "v": 264
         }
       ],
-      "viewsDelta": 16,
+      "viewsDelta": 18,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -18138,10 +18489,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 203
-        },
         {
           "h": 499352,
           "v": 203
@@ -18281,6 +18628,10 @@
         {
           "h": 499420,
           "v": 206
+        },
+        {
+          "h": 499422,
+          "v": 206
         }
       ],
       "viewsDelta": 2,
@@ -18313,10 +18664,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 838
-        },
         {
           "h": 499352,
           "v": 839
@@ -18456,9 +18803,13 @@
         {
           "h": 499420,
           "v": 879
+        },
+        {
+          "h": 499422,
+          "v": 879
         }
       ],
-      "viewsDelta": 5,
+      "viewsDelta": 2,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -18491,10 +18842,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 518
-        },
         {
           "h": 499352,
           "v": 519
@@ -18634,6 +18981,10 @@
         {
           "h": 499420,
           "v": 517
+        },
+        {
+          "h": 499422,
+          "v": 517
         }
       ],
       "viewsDelta": 0,
@@ -18670,10 +19021,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 22
-        },
         {
           "h": 499352,
           "v": 22
@@ -18813,6 +19160,10 @@
         {
           "h": 499420,
           "v": 31
+        },
+        {
+          "h": 499422,
+          "v": 31
         }
       ],
       "viewsDelta": 3,
@@ -18832,7 +19183,7 @@
       "channelTitle": "Isso Vale?",
       "channelUrl": "https://www.youtube.com/channel/UCxaaeOgfC2WY-gF4Sx09SAw",
       "channelSubscribers": 200,
-      "views": 106,
+      "views": 107,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -18847,10 +19198,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 81
-        },
         {
           "h": 499352,
           "v": 84
@@ -18990,9 +19337,13 @@
         {
           "h": 499420,
           "v": 106
+        },
+        {
+          "h": 499422,
+          "v": 107
         }
       ],
-      "viewsDelta": 5,
+      "viewsDelta": 6,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -19009,7 +19360,7 @@
       "channelTitle": "Ferramenta Ideal",
       "channelUrl": "https://www.youtube.com/channel/UCyZdmROfLgY61nhfWY6wrrQ",
       "channelSubscribers": 11500,
-      "views": 158,
+      "views": 160,
       "likes": 4,
       "comments": 1,
       "matchedIn": [
@@ -19023,10 +19374,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 128
-        },
         {
           "h": 499352,
           "v": 128
@@ -19166,9 +19513,13 @@
         {
           "h": 499420,
           "v": 158
+        },
+        {
+          "h": 499422,
+          "v": 160
         }
       ],
-      "viewsDelta": 13,
+      "viewsDelta": 11,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -19187,7 +19538,7 @@
       "channelTitle": "Coisas da Roça com Ivã Cesar",
       "channelUrl": "https://www.youtube.com/channel/UCPq9C7CfdKvyhMRAbdcEyRw",
       "channelSubscribers": 11700,
-      "views": 165,
+      "views": 173,
       "likes": 7,
       "comments": 0,
       "matchedIn": [
@@ -19200,10 +19551,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 128
-        },
         {
           "h": 499352,
           "v": 128
@@ -19343,9 +19690,13 @@
         {
           "h": 499420,
           "v": 165
+        },
+        {
+          "h": 499422,
+          "v": 173
         }
       ],
-      "viewsDelta": 15,
+      "viewsDelta": 23,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -19378,10 +19729,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 22
-        },
         {
           "h": 499352,
           "v": 22
@@ -19521,6 +19868,10 @@
         {
           "h": 499420,
           "v": 47
+        },
+        {
+          "h": 499422,
+          "v": 47
         }
       ],
       "viewsDelta": 10,
@@ -19593,10 +19944,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 6
-        },
         {
           "h": 499352,
           "v": 6
@@ -19736,6 +20083,10 @@
         {
           "h": 499420,
           "v": 12
+        },
+        {
+          "h": 499422,
+          "v": 12
         }
       ],
       "viewsDelta": 0,
@@ -19770,10 +20121,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 96
-        },
         {
           "h": 499352,
           "v": 96
@@ -19912,6 +20259,10 @@
         },
         {
           "h": 499420,
+          "v": 98
+        },
+        {
+          "h": 499422,
           "v": 98
         }
       ],
@@ -19948,10 +20299,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 1
-        },
-        {
           "h": 499352,
           "v": 1
         },
@@ -20090,6 +20437,10 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
@@ -20122,10 +20473,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1307
-        },
         {
           "h": 499352,
           "v": 1307
@@ -20265,6 +20612,10 @@
         {
           "h": 499420,
           "v": 1327
+        },
+        {
+          "h": 499422,
+          "v": 1327
         }
       ],
       "viewsDelta": 3,
@@ -20298,10 +20649,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 5
-        },
         {
           "h": 499352,
           "v": 5
@@ -20441,6 +20788,10 @@
         {
           "h": 499420,
           "v": 6
+        },
+        {
+          "h": 499422,
+          "v": 6
         }
       ],
       "viewsDelta": 0,
@@ -20460,7 +20811,7 @@
       "channelTitle": "Cicampo Máquinas e Ferramentas",
       "channelUrl": "https://www.youtube.com/channel/UCOPvn65-xrCR7ugPVbs5YzQ",
       "channelSubscribers": 3540,
-      "views": 24,
+      "views": 26,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -20475,10 +20826,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 17
-        },
         {
           "h": 499352,
           "v": 18
@@ -20618,9 +20965,13 @@
         {
           "h": 499420,
           "v": 24
+        },
+        {
+          "h": 499422,
+          "v": 26
         }
       ],
-      "viewsDelta": 3,
+      "viewsDelta": 5,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -20651,10 +21002,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 87
-        },
         {
           "h": 499352,
           "v": 87
@@ -20794,6 +21141,10 @@
         {
           "h": 499420,
           "v": 136
+        },
+        {
+          "h": 499422,
+          "v": 136
         }
       ],
       "viewsDelta": 5,
@@ -20812,7 +21163,7 @@
       "channelId": "UCSnY7lGu927kWc0tRhqplyA",
       "channelTitle": "CONSTRUÇÃO ",
       "channelUrl": "https://www.youtube.com/channel/UCSnY7lGu927kWc0tRhqplyA",
-      "channelSubscribers": 98,
+      "channelSubscribers": 99,
       "views": 4,
       "likes": 0,
       "comments": 1,
@@ -20828,10 +21179,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 2
-        },
         {
           "h": 499352,
           "v": 2
@@ -20971,6 +21318,10 @@
         {
           "h": 499420,
           "v": 4
+        },
+        {
+          "h": 499422,
+          "v": 4
         }
       ],
       "viewsDelta": 1,
@@ -20990,7 +21341,7 @@
       "channelTitle": "Ricardo Ledo | Drywall e Gesso SP",
       "channelUrl": "https://www.youtube.com/channel/UCTEBMM78WRYudEo0uIyDx1A",
       "channelSubscribers": 5,
-      "views": 125,
+      "views": 126,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -21005,10 +21356,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 114
-        },
         {
           "h": 499352,
           "v": 114
@@ -21148,9 +21495,13 @@
         {
           "h": 499420,
           "v": 125
+        },
+        {
+          "h": 499422,
+          "v": 126
         }
       ],
-      "viewsDelta": 0,
+      "viewsDelta": 1,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -21182,10 +21533,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 10
-        },
         {
           "h": 499352,
           "v": 10
@@ -21325,6 +21672,10 @@
         {
           "h": 499420,
           "v": 13
+        },
+        {
+          "h": 499422,
+          "v": 13
         }
       ],
       "viewsDelta": 1,
@@ -21357,10 +21708,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 63
-        },
         {
           "h": 499352,
           "v": 63
@@ -21500,6 +21847,10 @@
         {
           "h": 499420,
           "v": 70
+        },
+        {
+          "h": 499422,
+          "v": 70
         }
       ],
       "viewsDelta": 1,
@@ -21533,10 +21884,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 145
-        },
         {
           "h": 499352,
           "v": 145
@@ -21675,6 +22022,10 @@
         },
         {
           "h": 499420,
+          "v": 149
+        },
+        {
+          "h": 499422,
           "v": 149
         }
       ],
@@ -21711,10 +22062,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 7
-        },
-        {
           "h": 499352,
           "v": 7
         },
@@ -21852,6 +22199,10 @@
         },
         {
           "h": 499420,
+          "v": 7
+        },
+        {
+          "h": 499422,
           "v": 7
         }
       ],
@@ -21886,10 +22237,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 1
-        },
-        {
           "h": 499352,
           "v": 1
         },
@@ -22028,6 +22375,10 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
@@ -22046,8 +22397,8 @@
       "channelId": "UCnbj_cjE7q4pXuGOAOu2B4Q",
       "channelTitle": "DIK",
       "channelUrl": "https://www.youtube.com/channel/UCnbj_cjE7q4pXuGOAOu2B4Q",
-      "channelSubscribers": 134,
-      "views": 151,
+      "channelSubscribers": 135,
+      "views": 152,
       "likes": 1,
       "comments": 1,
       "matchedIn": [
@@ -22062,10 +22413,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 61
-        },
         {
           "h": 499352,
           "v": 62
@@ -22205,9 +22552,13 @@
         {
           "h": 499420,
           "v": 151
+        },
+        {
+          "h": 499422,
+          "v": 152
         }
       ],
-      "viewsDelta": 9,
+      "viewsDelta": 10,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -22239,10 +22590,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 308
-        },
         {
           "h": 499352,
           "v": 308
@@ -22382,6 +22729,10 @@
         {
           "h": 499420,
           "v": 329
+        },
+        {
+          "h": 499422,
+          "v": 329
         }
       ],
       "viewsDelta": 3,
@@ -22401,7 +22752,7 @@
       "channelTitle": "Mundo Fácil",
       "channelUrl": "https://www.youtube.com/channel/UC6lqiEE51odPD1o8mJedbAw",
       "channelSubscribers": 35900,
-      "views": 305,
+      "views": 309,
       "likes": 3,
       "comments": 1,
       "matchedIn": [
@@ -22414,10 +22765,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 254
-        },
         {
           "h": 499352,
           "v": 254
@@ -22557,9 +22904,13 @@
         {
           "h": 499420,
           "v": 305
+        },
+        {
+          "h": 499422,
+          "v": 309
         }
       ],
-      "viewsDelta": 28,
+      "viewsDelta": 29,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -22578,7 +22929,7 @@
       "channelTitle": "Cheva Dicas",
       "channelUrl": "https://www.youtube.com/channel/UCUqnL-Rk5XtOlxM4tLGuz2w",
       "channelSubscribers": 82400,
-      "views": 1094,
+      "views": 1095,
       "likes": 5,
       "comments": 0,
       "matchedIn": [
@@ -22594,10 +22945,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1049
-        },
         {
           "h": 499352,
           "v": 1050
@@ -22737,9 +23084,13 @@
         {
           "h": 499420,
           "v": 1094
+        },
+        {
+          "h": 499422,
+          "v": 1095
         }
       ],
-      "viewsDelta": 10,
+      "viewsDelta": 11,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -22758,7 +23109,7 @@
       "channelTitle": "John Azulejista | Dicas, Obras & Ferramentas",
       "channelUrl": "https://www.youtube.com/channel/UC8ZkpiXGHAOXCMTG7W7nY1Q",
       "channelSubscribers": 853,
-      "views": 36,
+      "views": 37,
       "likes": 4,
       "comments": 0,
       "matchedIn": [
@@ -22771,10 +23122,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 29
-        },
         {
           "h": 499352,
           "v": 29
@@ -22914,9 +23261,13 @@
         {
           "h": 499420,
           "v": 36
+        },
+        {
+          "h": 499422,
+          "v": 37
         }
       ],
-      "viewsDelta": 3,
+      "viewsDelta": 4,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -22948,10 +23299,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 99
-        },
-        {
           "h": 499352,
           "v": 99
         },
@@ -23089,6 +23436,10 @@
         },
         {
           "h": 499420,
+          "v": 102
+        },
+        {
+          "h": 499422,
           "v": 102
         }
       ],
@@ -23124,10 +23475,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 152
-        },
-        {
           "h": 499352,
           "v": 152
         },
@@ -23266,6 +23613,10 @@
         {
           "h": 499420,
           "v": 153
+        },
+        {
+          "h": 499422,
+          "v": 153
         }
       ],
       "viewsDelta": 0,
@@ -23300,10 +23651,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 31
-        },
         {
           "h": 499352,
           "v": 31
@@ -23443,6 +23790,10 @@
         {
           "h": 499420,
           "v": 42
+        },
+        {
+          "h": 499422,
+          "v": 42
         }
       ],
       "viewsDelta": 5,
@@ -23478,10 +23829,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 23
-        },
         {
           "h": 499352,
           "v": 23
@@ -23621,6 +23968,10 @@
         {
           "h": 499420,
           "v": 39
+        },
+        {
+          "h": 499422,
+          "v": 39
         }
       ],
       "viewsDelta": 7,
@@ -23657,10 +24008,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 4
-        },
-        {
           "h": 499352,
           "v": 4
         },
@@ -23798,6 +24145,10 @@
         },
         {
           "h": 499420,
+          "v": 4
+        },
+        {
+          "h": 499422,
           "v": 4
         }
       ],
@@ -23818,7 +24169,7 @@
       "channelTitle": "Dislene Santos",
       "channelUrl": "https://www.youtube.com/channel/UCBluZlH_2PVAKOjZ8rDZxBg",
       "channelSubscribers": 45,
-      "views": 74,
+      "views": 75,
       "likes": 0,
       "comments": 2,
       "matchedIn": [
@@ -23831,10 +24182,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 69
-        },
         {
           "h": 499352,
           "v": 69
@@ -23974,9 +24321,13 @@
         {
           "h": 499420,
           "v": 74
+        },
+        {
+          "h": 499422,
+          "v": 75
         }
       ],
-      "viewsDelta": 5,
+      "viewsDelta": 6,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -23993,8 +24344,8 @@
       "channelTitle": "JÚNIOR FERNANDES 🇧🇷 ",
       "channelUrl": "https://www.youtube.com/channel/UCbJkjx9EeQfUpcfpx69yudg",
       "channelSubscribers": 13000,
-      "views": 1150,
-      "likes": 40,
+      "views": 1148,
+      "likes": 39,
       "comments": 0,
       "matchedIn": [
         "título"
@@ -24007,10 +24358,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 872
-        },
         {
           "h": 499352,
           "v": 891
@@ -24150,9 +24497,13 @@
         {
           "h": 499420,
           "v": 1150
+        },
+        {
+          "h": 499422,
+          "v": 1148
         }
       ],
-      "viewsDelta": 149,
+      "viewsDelta": 137,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -24184,10 +24535,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 84
-        },
         {
           "h": 499352,
           "v": 84
@@ -24327,6 +24674,10 @@
         {
           "h": 499420,
           "v": 88
+        },
+        {
+          "h": 499422,
+          "v": 88
         }
       ],
       "viewsDelta": 0,
@@ -24361,10 +24712,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 108
-        },
         {
           "h": 499352,
           "v": 109
@@ -24504,9 +24851,13 @@
         {
           "h": 499420,
           "v": 127
+        },
+        {
+          "h": 499422,
+          "v": 127
         }
       ],
-      "viewsDelta": 4,
+      "viewsDelta": 3,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -24537,10 +24888,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 4
-        },
         {
           "h": 499352,
           "v": 4
@@ -24679,6 +25026,10 @@
         },
         {
           "h": 499420,
+          "v": 4
+        },
+        {
+          "h": 499422,
           "v": 4
         }
       ],
@@ -24714,10 +25065,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 20
-        },
-        {
           "h": 499352,
           "v": 20
         },
@@ -24856,6 +25203,10 @@
         {
           "h": 499420,
           "v": 21
+        },
+        {
+          "h": 499422,
+          "v": 21
         }
       ],
       "viewsDelta": 0,
@@ -24888,10 +25239,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 30
-        },
         {
           "h": 499352,
           "v": 30
@@ -25031,6 +25378,10 @@
         {
           "h": 499420,
           "v": 45
+        },
+        {
+          "h": 499422,
+          "v": 45
         }
       ],
       "viewsDelta": 14,
@@ -25064,10 +25415,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 496
-        },
         {
           "h": 499352,
           "v": 496
@@ -25207,6 +25554,10 @@
         {
           "h": 499420,
           "v": 501
+        },
+        {
+          "h": 499422,
+          "v": 501
         }
       ],
       "viewsDelta": 4,
@@ -25239,10 +25590,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 326
-        },
         {
           "h": 499352,
           "v": 326
@@ -25382,6 +25729,10 @@
         {
           "h": 499420,
           "v": 340
+        },
+        {
+          "h": 499422,
+          "v": 340
         }
       ],
       "viewsDelta": 6,
@@ -25416,10 +25767,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 23
-        },
         {
           "h": 499352,
           "v": 23
@@ -25559,6 +25906,10 @@
         {
           "h": 499420,
           "v": 26
+        },
+        {
+          "h": 499422,
+          "v": 26
         }
       ],
       "viewsDelta": 2,
@@ -25577,7 +25928,7 @@
       "channelId": "UCot2Bbm67TR34GTzFIlGMjA",
       "channelTitle": "Dicas Lucrativas ",
       "channelUrl": "https://www.youtube.com/channel/UCot2Bbm67TR34GTzFIlGMjA",
-      "channelSubscribers": 498,
+      "channelSubscribers": 499,
       "views": 716,
       "likes": 0,
       "comments": 0,
@@ -25591,10 +25942,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 712
-        },
         {
           "h": 499352,
           "v": 712
@@ -25734,6 +26081,10 @@
         {
           "h": 499420,
           "v": 716
+        },
+        {
+          "h": 499422,
+          "v": 716
         }
       ],
       "viewsDelta": 4,
@@ -25753,7 +26104,7 @@
       "channelTitle": "Reel Mind",
       "channelUrl": "https://www.youtube.com/channel/UCfTwpFSk9bMJ3Jo5BJAvQVg",
       "channelSubscribers": 328,
-      "views": 95,
+      "views": 96,
       "likes": 0,
       "comments": 0,
       "matchedIn": [
@@ -25768,10 +26119,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 94
-        },
         {
           "h": 499352,
           "v": 94
@@ -25911,9 +26258,13 @@
         {
           "h": 499420,
           "v": 95
+        },
+        {
+          "h": 499422,
+          "v": 96
         }
       ],
-      "viewsDelta": 0,
+      "viewsDelta": 1,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -25947,10 +26298,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 3
-        },
-        {
           "h": 499352,
           "v": 3
         },
@@ -26088,6 +26435,10 @@
         },
         {
           "h": 499420,
+          "v": 3
+        },
+        {
+          "h": 499422,
           "v": 3
         }
       ],
@@ -26123,10 +26474,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 5
-        },
-        {
           "h": 499352,
           "v": 5
         },
@@ -26264,6 +26611,10 @@
         },
         {
           "h": 499420,
+          "v": 6
+        },
+        {
+          "h": 499422,
           "v": 6
         }
       ],
@@ -26299,10 +26650,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 44
-        },
-        {
           "h": 499352,
           "v": 44
         },
@@ -26441,6 +26788,10 @@
         {
           "h": 499420,
           "v": 50
+        },
+        {
+          "h": 499422,
+          "v": 50
         }
       ],
       "viewsDelta": 3,
@@ -26462,7 +26813,7 @@
       "channelTitle": "Moto Filé",
       "channelUrl": "https://www.youtube.com/channel/UCOaRU6SoTPrFU_brgksbNaA",
       "channelSubscribers": 104000,
-      "views": 2408,
+      "views": 2406,
       "likes": 97,
       "comments": 2,
       "matchedIn": [
@@ -26475,10 +26826,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 2139
-        },
         {
           "h": 499352,
           "v": 2145
@@ -26618,9 +26965,13 @@
         {
           "h": 499420,
           "v": 2408
+        },
+        {
+          "h": 499422,
+          "v": 2406
         }
       ],
-      "viewsDelta": 60,
+      "viewsDelta": 51,
       "viewsDeltaHours": 24,
       "priority": "alta",
       "priorityReasons": [
@@ -26639,7 +26990,7 @@
       "channelTitle": "Mundo Fácil",
       "channelUrl": "https://www.youtube.com/channel/UC6lqiEE51odPD1o8mJedbAw",
       "channelSubscribers": 35900,
-      "views": 162,
+      "views": 163,
       "likes": 0,
       "comments": 1,
       "matchedIn": [
@@ -26653,10 +27004,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 125
-        },
         {
           "h": 499352,
           "v": 127
@@ -26796,6 +27143,10 @@
         {
           "h": 499420,
           "v": 162
+        },
+        {
+          "h": 499422,
+          "v": 163
         }
       ],
       "viewsDelta": 7,
@@ -26830,10 +27181,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1151
-        },
         {
           "h": 499352,
           "v": 1151
@@ -26973,6 +27320,10 @@
         {
           "h": 499420,
           "v": 1156
+        },
+        {
+          "h": 499422,
+          "v": 1156
         }
       ],
       "viewsDelta": 1,
@@ -26991,7 +27342,7 @@
       "channelId": "UCz-K50MLUqipWRzkxDgCJIQ",
       "channelTitle": "SENTINELA GUIAS",
       "channelUrl": "https://www.youtube.com/channel/UCz-K50MLUqipWRzkxDgCJIQ",
-      "channelSubscribers": 6580,
+      "channelSubscribers": 6590,
       "views": 23,
       "likes": 1,
       "comments": 1,
@@ -27006,10 +27357,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 18
-        },
         {
           "h": 499352,
           "v": 19
@@ -27149,6 +27496,10 @@
         {
           "h": 499420,
           "v": 23
+        },
+        {
+          "h": 499422,
+          "v": 23
         }
       ],
       "viewsDelta": 1,
@@ -27183,10 +27534,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1737
-        },
         {
           "h": 499352,
           "v": 1737
@@ -27326,6 +27673,10 @@
         {
           "h": 499420,
           "v": 1799
+        },
+        {
+          "h": 499422,
+          "v": 1799
         }
       ],
       "viewsDelta": 22,
@@ -27360,10 +27711,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1120
-        },
         {
           "h": 499352,
           "v": 1121
@@ -27503,6 +27850,10 @@
         {
           "h": 499420,
           "v": 1221
+        },
+        {
+          "h": 499422,
+          "v": 1221
         }
       ],
       "viewsDelta": 26,
@@ -27537,10 +27888,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 1
-        },
         {
           "h": 499352,
           "v": 1
@@ -27680,6 +28027,10 @@
         {
           "h": 499420,
           "v": 9
+        },
+        {
+          "h": 499422,
+          "v": 9
         }
       ],
       "viewsDelta": 3,
@@ -27714,10 +28065,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 48
-        },
         {
           "h": 499352,
           "v": 48
@@ -27857,6 +28204,10 @@
         {
           "h": 499420,
           "v": 57
+        },
+        {
+          "h": 499422,
+          "v": 57
         }
       ],
       "viewsDelta": 3,
@@ -27891,10 +28242,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 201
-        },
         {
           "h": 499352,
           "v": 201
@@ -28034,6 +28381,10 @@
         {
           "h": 499420,
           "v": 206
+        },
+        {
+          "h": 499422,
+          "v": 206
         }
       ],
       "viewsDelta": 1,
@@ -28053,7 +28404,7 @@
       "channelTitle": "CARBONO CAPIM",
       "channelUrl": "https://www.youtube.com/channel/UC3y4u_6NIodqHOb42aNiQlQ",
       "channelSubscribers": 12,
-      "views": 1429,
+      "views": 1430,
       "likes": 34,
       "comments": 1,
       "matchedIn": [
@@ -28066,10 +28417,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1411
-        },
         {
           "h": 499352,
           "v": 1411
@@ -28209,9 +28556,13 @@
         {
           "h": 499420,
           "v": 1429
+        },
+        {
+          "h": 499422,
+          "v": 1430
         }
       ],
-      "viewsDelta": 5,
+      "viewsDelta": 6,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -28243,10 +28594,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 3
-        },
         {
           "h": 499352,
           "v": 3
@@ -28386,6 +28733,10 @@
         {
           "h": 499420,
           "v": 3
+        },
+        {
+          "h": 499422,
+          "v": 3
         }
       ],
       "viewsDelta": 0,
@@ -28418,10 +28769,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 61
-        },
         {
           "h": 499352,
           "v": 61
@@ -28561,6 +28908,10 @@
         {
           "h": 499420,
           "v": 77
+        },
+        {
+          "h": 499422,
+          "v": 77
         }
       ],
       "viewsDelta": 2,
@@ -28581,8 +28932,8 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
-      "views": 58375,
+      "channelSubscribers": 555,
+      "views": 58409,
       "likes": 435,
       "comments": 35,
       "matchedIn": [
@@ -28595,10 +28946,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 57680
-        },
         {
           "h": 499352,
           "v": 57681
@@ -28738,13 +29085,17 @@
         {
           "h": 499420,
           "v": 58375
+        },
+        {
+          "h": 499422,
+          "v": 58409
         }
       ],
-      "viewsDelta": 154,
+      "viewsDelta": 188,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
-        "58.375 views",
+        "58.409 views",
         "35 comentários"
       ]
     },
@@ -28774,10 +29125,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 2
-        },
         {
           "h": 499352,
           "v": 2
@@ -28916,6 +29263,10 @@
         },
         {
           "h": 499420,
+          "v": 2
+        },
+        {
+          "h": 499422,
           "v": 2
         }
       ],
@@ -28952,10 +29303,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 4
-        },
-        {
           "h": 499352,
           "v": 4
         },
@@ -29094,6 +29441,10 @@
         {
           "h": 499420,
           "v": 4
+        },
+        {
+          "h": 499422,
+          "v": 4
         }
       ],
       "viewsDelta": 0,
@@ -29126,10 +29477,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 884
-        },
         {
           "h": 499352,
           "v": 884
@@ -29269,6 +29616,10 @@
         {
           "h": 499420,
           "v": 906
+        },
+        {
+          "h": 499422,
+          "v": 906
         }
       ],
       "viewsDelta": 6,
@@ -29301,10 +29652,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 1221
-        },
         {
           "h": 499352,
           "v": 1221
@@ -29444,9 +29791,13 @@
         {
           "h": 499420,
           "v": 1321
+        },
+        {
+          "h": 499422,
+          "v": 1321
         }
       ],
-      "viewsDelta": 24,
+      "viewsDelta": 11,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -29478,10 +29829,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 8
-        },
         {
           "h": 499352,
           "v": 8
@@ -29621,6 +29968,10 @@
         {
           "h": 499420,
           "v": 9
+        },
+        {
+          "h": 499422,
+          "v": 9
         }
       ],
       "viewsDelta": 1,
@@ -29639,10 +29990,10 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
-      "views": 151188,
-      "likes": 1152,
-      "comments": 50,
+      "channelSubscribers": 555,
+      "views": 151651,
+      "likes": 1154,
+      "comments": 51,
       "matchedIn": [
         "descrição"
       ],
@@ -29653,10 +30004,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 123316
-        },
         {
           "h": 499352,
           "v": 123620
@@ -29796,13 +30143,17 @@
         {
           "h": 499420,
           "v": 151188
+        },
+        {
+          "h": 499422,
+          "v": 151651
         }
       ],
-      "viewsDelta": 10064,
+      "viewsDelta": 10172,
       "viewsDeltaHours": 24,
       "priority": "alta",
       "priorityReasons": [
-        "+10.064 views em 24h"
+        "+10.172 views em 24h"
       ]
     },
     {
@@ -29831,10 +30182,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 19
-        },
         {
           "h": 499352,
           "v": 19
@@ -29974,6 +30321,10 @@
         {
           "h": 499420,
           "v": 23
+        },
+        {
+          "h": 499422,
+          "v": 23
         }
       ],
       "viewsDelta": 2,
@@ -29993,7 +30344,7 @@
       "channelTitle": "MAICON COSTA ",
       "channelUrl": "https://www.youtube.com/channel/UC_s-mVrwaL8CrrgruclDvXg",
       "channelSubscribers": 37700,
-      "views": 1440,
+      "views": 1442,
       "likes": 25,
       "comments": 0,
       "matchedIn": [
@@ -30009,10 +30360,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1362
-        },
         {
           "h": 499352,
           "v": 1361
@@ -30152,9 +30499,13 @@
         {
           "h": 499420,
           "v": 1440
+        },
+        {
+          "h": 499422,
+          "v": 1442
         }
       ],
-      "viewsDelta": 22,
+      "viewsDelta": 24,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -30173,7 +30524,7 @@
       "channelTitle": "FERRAMENTAS AO VIVO",
       "channelUrl": "https://www.youtube.com/channel/UCrbndzTlJa_2-wpdWjYqTNQ",
       "channelSubscribers": 9250,
-      "views": 372,
+      "views": 373,
       "likes": 2,
       "comments": 0,
       "matchedIn": [
@@ -30187,10 +30538,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 234
-        },
         {
           "h": 499352,
           "v": 242
@@ -30330,6 +30677,10 @@
         {
           "h": 499420,
           "v": 372
+        },
+        {
+          "h": 499422,
+          "v": 373
         }
       ],
       "viewsDelta": 34,
@@ -30363,10 +30714,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 249
-        },
         {
           "h": 499352,
           "v": 249
@@ -30505,6 +30852,10 @@
         },
         {
           "h": 499420,
+          "v": 253
+        },
+        {
+          "h": 499422,
           "v": 253
         }
       ],
@@ -30541,10 +30892,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 9
-        },
-        {
           "h": 499352,
           "v": 9
         },
@@ -30683,6 +31030,10 @@
         {
           "h": 499420,
           "v": 11
+        },
+        {
+          "h": 499422,
+          "v": 11
         }
       ],
       "viewsDelta": 0,
@@ -30716,10 +31067,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 4115
-        },
         {
           "h": 499352,
           "v": 4115
@@ -30859,6 +31206,10 @@
         {
           "h": 499420,
           "v": 4162
+        },
+        {
+          "h": 499422,
+          "v": 4162
         }
       ],
       "viewsDelta": 3,
@@ -30892,10 +31243,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 84
-        },
         {
           "h": 499352,
           "v": 83
@@ -31035,6 +31382,10 @@
         {
           "h": 499420,
           "v": 119
+        },
+        {
+          "h": 499422,
+          "v": 119
         }
       ],
       "viewsDelta": 13,
@@ -31054,7 +31405,7 @@
       "channelTitle": "Ferramenta Certa",
       "channelUrl": "https://www.youtube.com/channel/UCy91cyd20ZYoj2yC5N2SvlA",
       "channelSubscribers": 2690,
-      "views": 409,
+      "views": 410,
       "likes": 8,
       "comments": 0,
       "matchedIn": [
@@ -31067,10 +31418,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 349
-        },
         {
           "h": 499352,
           "v": 350
@@ -31210,9 +31557,13 @@
         {
           "h": 499420,
           "v": 409
+        },
+        {
+          "h": 499422,
+          "v": 410
         }
       ],
-      "viewsDelta": 21,
+      "viewsDelta": 22,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -31243,10 +31594,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 136
-        },
         {
           "h": 499352,
           "v": 136
@@ -31386,6 +31733,10 @@
         {
           "h": 499420,
           "v": 151
+        },
+        {
+          "h": 499422,
+          "v": 151
         }
       ],
       "viewsDelta": 5,
@@ -31419,10 +31770,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 31
-        },
         {
           "h": 499352,
           "v": 31
@@ -31561,6 +31908,10 @@
         },
         {
           "h": 499420,
+          "v": 33
+        },
+        {
+          "h": 499422,
           "v": 33
         }
       ],
@@ -31596,10 +31947,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 28
-        },
-        {
           "h": 499352,
           "v": 28
         },
@@ -31738,6 +32085,10 @@
         {
           "h": 499420,
           "v": 33
+        },
+        {
+          "h": 499422,
+          "v": 33
         }
       ],
       "viewsDelta": 5,
@@ -31772,10 +32123,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 86
-        },
         {
           "h": 499352,
           "v": 86
@@ -31915,6 +32262,10 @@
         {
           "h": 499420,
           "v": 104
+        },
+        {
+          "h": 499422,
+          "v": 104
         }
       ],
       "viewsDelta": 6,
@@ -31948,10 +32299,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 38
-        },
         {
           "h": 499352,
           "v": 38
@@ -32091,6 +32438,10 @@
         {
           "h": 499420,
           "v": 59
+        },
+        {
+          "h": 499422,
+          "v": 59
         }
       ],
       "viewsDelta": 8,
@@ -32123,10 +32474,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 3
-        },
         {
           "h": 499352,
           "v": 3
@@ -32265,6 +32612,10 @@
         },
         {
           "h": 499420,
+          "v": 3
+        },
+        {
+          "h": 499422,
           "v": 3
         }
       ],
@@ -32301,10 +32652,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 10
-        },
-        {
           "h": 499352,
           "v": 10
         },
@@ -32443,6 +32790,10 @@
         {
           "h": 499420,
           "v": 11
+        },
+        {
+          "h": 499422,
+          "v": 11
         }
       ],
       "viewsDelta": 0,
@@ -32461,7 +32812,7 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
+      "channelSubscribers": 555,
       "views": 728,
       "likes": 8,
       "comments": 0,
@@ -32477,10 +32828,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 716
-        },
         {
           "h": 499352,
           "v": 718
@@ -32620,6 +32967,10 @@
         {
           "h": 499420,
           "v": 728
+        },
+        {
+          "h": 499422,
+          "v": 728
         }
       ],
       "viewsDelta": 1,
@@ -32653,10 +33004,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 823
-        },
         {
           "h": 499352,
           "v": 823
@@ -32796,6 +33143,10 @@
         {
           "h": 499420,
           "v": 833
+        },
+        {
+          "h": 499422,
+          "v": 833
         }
       ],
       "viewsDelta": 2,
@@ -32815,7 +33166,7 @@
       "channelTitle": "Pepeparts CarrosomShop",
       "channelUrl": "https://www.youtube.com/channel/UCFd8Wax9Rof9rwzR8wO-fWA",
       "channelSubscribers": 1240,
-      "views": 511,
+      "views": 514,
       "likes": 4,
       "comments": 0,
       "matchedIn": [
@@ -32830,10 +33181,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 488
-        },
         {
           "h": 499352,
           "v": 488
@@ -32973,9 +33320,13 @@
         {
           "h": 499420,
           "v": 511
+        },
+        {
+          "h": 499422,
+          "v": 514
         }
       ],
-      "viewsDelta": 10,
+      "viewsDelta": 13,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -33007,10 +33358,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 6
-        },
         {
           "h": 499352,
           "v": 6
@@ -33150,6 +33497,10 @@
         {
           "h": 499420,
           "v": 13
+        },
+        {
+          "h": 499422,
+          "v": 13
         }
       ],
       "viewsDelta": 2,
@@ -33184,10 +33535,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 441
-        },
         {
           "h": 499352,
           "v": 441
@@ -33327,6 +33674,10 @@
         {
           "h": 499420,
           "v": 454
+        },
+        {
+          "h": 499422,
+          "v": 454
         }
       ],
       "viewsDelta": 8,
@@ -33361,10 +33712,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 141
-        },
         {
           "h": 499352,
           "v": 141
@@ -33503,6 +33850,10 @@
         },
         {
           "h": 499420,
+          "v": 146
+        },
+        {
+          "h": 499422,
           "v": 146
         }
       ],
@@ -33539,10 +33890,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 11
-        },
-        {
           "h": 499352,
           "v": 11
         },
@@ -33680,6 +34027,10 @@
         },
         {
           "h": 499420,
+          "v": 11
+        },
+        {
+          "h": 499422,
           "v": 11
         }
       ],
@@ -33716,10 +34067,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 1
-        },
-        {
           "h": 499352,
           "v": 1
         },
@@ -33858,6 +34205,10 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
@@ -33892,10 +34243,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 376
-        },
         {
           "h": 499352,
           "v": 377
@@ -34035,9 +34382,13 @@
         {
           "h": 499420,
           "v": 434
+        },
+        {
+          "h": 499422,
+          "v": 434
         }
       ],
-      "viewsDelta": 26,
+      "viewsDelta": 25,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -34069,10 +34420,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 2641
-        },
         {
           "h": 499352,
           "v": 2642
@@ -34212,6 +34559,10 @@
         {
           "h": 499420,
           "v": 2793
+        },
+        {
+          "h": 499422,
+          "v": 2793
         }
       ],
       "viewsDelta": 23,
@@ -34231,7 +34582,7 @@
       "channelTitle": " TIO ALEX MÚSICA E VLOGS ",
       "channelUrl": "https://www.youtube.com/channel/UChBEf3LEj3EuuYdJOeC_UtA",
       "channelSubscribers": 68900,
-      "views": 1569,
+      "views": 1571,
       "likes": 9,
       "comments": 0,
       "matchedIn": [
@@ -34246,10 +34597,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1504
-        },
         {
           "h": 499352,
           "v": 1504
@@ -34389,9 +34736,13 @@
         {
           "h": 499420,
           "v": 1569
+        },
+        {
+          "h": 499422,
+          "v": 1571
         }
       ],
-      "viewsDelta": 7,
+      "viewsDelta": 9,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -34410,7 +34761,7 @@
       "channelTitle": "Economize!",
       "channelUrl": "https://www.youtube.com/channel/UC8Z7D8PNK_rgofGpoJz3nmg",
       "channelSubscribers": 1670,
-      "views": 99,
+      "views": 100,
       "likes": 2,
       "comments": 2,
       "matchedIn": [
@@ -34423,10 +34774,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 91
-        },
         {
           "h": 499352,
           "v": 91
@@ -34566,9 +34913,13 @@
         {
           "h": 499420,
           "v": 99
+        },
+        {
+          "h": 499422,
+          "v": 100
         }
       ],
-      "viewsDelta": 5,
+      "viewsDelta": 6,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -34600,10 +34951,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 24
-        },
         {
           "h": 499352,
           "v": 24
@@ -34742,6 +35089,10 @@
         },
         {
           "h": 499420,
+          "v": 24
+        },
+        {
+          "h": 499422,
           "v": 24
         }
       ],
@@ -34777,10 +35128,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 7
-        },
-        {
           "h": 499352,
           "v": 7
         },
@@ -34918,6 +35265,10 @@
         },
         {
           "h": 499420,
+          "v": 7
+        },
+        {
+          "h": 499422,
           "v": 7
         }
       ],
@@ -34952,10 +35303,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 294
-        },
-        {
           "h": 499352,
           "v": 294
         },
@@ -35093,6 +35440,10 @@
         },
         {
           "h": 499420,
+          "v": 294
+        },
+        {
+          "h": 499422,
           "v": 294
         }
       ],
@@ -35129,10 +35480,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 47
-        },
-        {
           "h": 499352,
           "v": 47
         },
@@ -35270,6 +35617,10 @@
         },
         {
           "h": 499420,
+          "v": 47
+        },
+        {
+          "h": 499422,
           "v": 47
         }
       ],
@@ -35289,7 +35640,7 @@
       "channelId": "UCow5YJdHL1suPAHvNbRhdEA",
       "channelTitle": "Alex Valencio",
       "channelUrl": "https://www.youtube.com/channel/UCow5YJdHL1suPAHvNbRhdEA",
-      "channelSubscribers": 880,
+      "channelSubscribers": 881,
       "views": 19,
       "likes": 0,
       "comments": 0,
@@ -35304,10 +35655,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 19
-        },
         {
           "h": 499352,
           "v": 19
@@ -35446,6 +35793,10 @@
         },
         {
           "h": 499420,
+          "v": 19
+        },
+        {
+          "h": 499422,
           "v": 19
         }
       ],
@@ -35481,10 +35832,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 960
-        },
         {
           "h": 499352,
           "v": 960
@@ -35624,6 +35971,10 @@
         {
           "h": 499420,
           "v": 986
+        },
+        {
+          "h": 499422,
+          "v": 986
         }
       ],
       "viewsDelta": 9,
@@ -35656,10 +36007,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1381
-        },
         {
           "h": 499352,
           "v": 1381
@@ -35799,6 +36146,10 @@
         {
           "h": 499420,
           "v": 1386
+        },
+        {
+          "h": 499422,
+          "v": 1386
         }
       ],
       "viewsDelta": 0,
@@ -35833,10 +36184,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 128
-        },
         {
           "h": 499352,
           "v": 128
@@ -35976,6 +36323,10 @@
         {
           "h": 499420,
           "v": 143
+        },
+        {
+          "h": 499422,
+          "v": 143
         }
       ],
       "viewsDelta": 5,
@@ -36009,10 +36360,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1128
-        },
         {
           "h": 499352,
           "v": 1128
@@ -36152,6 +36499,10 @@
         {
           "h": 499420,
           "v": 1168
+        },
+        {
+          "h": 499422,
+          "v": 1168
         }
       ],
       "viewsDelta": 7,
@@ -36187,10 +36538,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 2
-        },
         {
           "h": 499352,
           "v": 2
@@ -36330,6 +36677,10 @@
         {
           "h": 499420,
           "v": 2
+        },
+        {
+          "h": 499422,
+          "v": 2
         }
       ],
       "viewsDelta": 0,
@@ -36348,8 +36699,8 @@
       "channelId": "UCn-6evcYwcbuEQPb-vCRm8w",
       "channelTitle": "Oficina da Baixada",
       "channelUrl": "https://www.youtube.com/channel/UCn-6evcYwcbuEQPb-vCRm8w",
-      "channelSubscribers": 554,
-      "views": 399,
+      "channelSubscribers": 555,
+      "views": 400,
       "likes": 3,
       "comments": 0,
       "matchedIn": [
@@ -36364,10 +36715,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 384
-        },
         {
           "h": 499352,
           "v": 386
@@ -36507,9 +36854,13 @@
         {
           "h": 499420,
           "v": 399
+        },
+        {
+          "h": 499422,
+          "v": 400
         }
       ],
-      "viewsDelta": 2,
+      "viewsDelta": 3,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -36541,10 +36892,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 750
-        },
         {
           "h": 499352,
           "v": 750
@@ -36684,6 +37031,10 @@
         {
           "h": 499420,
           "v": 761
+        },
+        {
+          "h": 499422,
+          "v": 761
         }
       ],
       "viewsDelta": 1,
@@ -36717,10 +37068,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 728
-        },
         {
           "h": 499352,
           "v": 728
@@ -36860,6 +37207,10 @@
         {
           "h": 499420,
           "v": 737
+        },
+        {
+          "h": 499422,
+          "v": 737
         }
       ],
       "viewsDelta": 0,
@@ -36893,10 +37244,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 0
-        },
         {
           "h": 499352,
           "v": 0
@@ -37036,6 +37383,10 @@
         {
           "h": 499420,
           "v": 0
+        },
+        {
+          "h": 499422,
+          "v": 0
         }
       ],
       "viewsDelta": 0,
@@ -37070,10 +37421,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 76
-        },
         {
           "h": 499352,
           "v": 76
@@ -37213,6 +37560,10 @@
         {
           "h": 499420,
           "v": 91
+        },
+        {
+          "h": 499422,
+          "v": 91
         }
       ],
       "viewsDelta": 2,
@@ -37232,7 +37583,7 @@
       "channelTitle": "vida real e tools",
       "channelUrl": "https://www.youtube.com/channel/UCo7l-Cd1ztWLdb8aTApss0Q",
       "channelSubscribers": 1180,
-      "views": 1455,
+      "views": 1464,
       "likes": 77,
       "comments": 21,
       "matchedIn": [
@@ -37247,10 +37598,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 1412
-        },
         {
           "h": 499352,
           "v": 1413
@@ -37390,9 +37737,13 @@
         {
           "h": 499420,
           "v": 1455
+        },
+        {
+          "h": 499422,
+          "v": 1464
         }
       ],
-      "viewsDelta": 12,
+      "viewsDelta": 17,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -37425,10 +37776,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 108
-        },
         {
           "h": 499352,
           "v": 108
@@ -37568,6 +37915,10 @@
         {
           "h": 499420,
           "v": 125
+        },
+        {
+          "h": 499422,
+          "v": 125
         }
       ],
       "viewsDelta": 9,
@@ -37603,10 +37954,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1688
-        },
         {
           "h": 499352,
           "v": 1688
@@ -37746,6 +38093,10 @@
         {
           "h": 499420,
           "v": 1694
+        },
+        {
+          "h": 499422,
+          "v": 1694
         }
       ],
       "viewsDelta": 0,
@@ -37780,10 +38131,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 82
-        },
         {
           "h": 499352,
           "v": 82
@@ -37923,6 +38270,10 @@
         {
           "h": 499420,
           "v": 84
+        },
+        {
+          "h": 499422,
+          "v": 84
         }
       ],
       "viewsDelta": 0,
@@ -37942,7 +38293,7 @@
       "channelTitle": "MOVI SOLDAS",
       "channelUrl": "https://www.youtube.com/channel/UCfGZ5So_9p7axpejTBBIf1Q",
       "channelSubscribers": 871,
-      "views": 99,
+      "views": 101,
       "likes": 2,
       "comments": 0,
       "matchedIn": [
@@ -37957,10 +38308,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 95
-        },
         {
           "h": 499352,
           "v": 95
@@ -38100,9 +38447,13 @@
         {
           "h": 499420,
           "v": 99
+        },
+        {
+          "h": 499422,
+          "v": 101
         }
       ],
-      "viewsDelta": 0,
+      "viewsDelta": 2,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -38134,10 +38485,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 234
-        },
         {
           "h": 499352,
           "v": 234
@@ -38277,6 +38624,10 @@
         {
           "h": 499420,
           "v": 238
+        },
+        {
+          "h": 499422,
+          "v": 238
         }
       ],
       "viewsDelta": 0,
@@ -38311,10 +38662,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 33
-        },
         {
           "h": 499352,
           "v": 33
@@ -38454,6 +38801,10 @@
         {
           "h": 499420,
           "v": 35
+        },
+        {
+          "h": 499422,
+          "v": 35
         }
       ],
       "viewsDelta": 0,
@@ -38486,10 +38837,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 556
-        },
         {
           "h": 499352,
           "v": 557
@@ -38629,6 +38976,10 @@
         {
           "h": 499420,
           "v": 592
+        },
+        {
+          "h": 499422,
+          "v": 592
         }
       ],
       "viewsDelta": 11,
@@ -38663,10 +39014,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 979
-        },
         {
           "h": 499352,
           "v": 979
@@ -38805,6 +39152,10 @@
         },
         {
           "h": 499420,
+          "v": 977
+        },
+        {
+          "h": 499422,
           "v": 977
         }
       ],
@@ -38841,10 +39192,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 92
-        },
-        {
           "h": 499352,
           "v": 92
         },
@@ -38983,6 +39330,10 @@
         {
           "h": 499420,
           "v": 92
+        },
+        {
+          "h": 499422,
+          "v": 92
         }
       ],
       "viewsDelta": 0,
@@ -39015,10 +39366,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 14304
-        },
         {
           "h": 499352,
           "v": 14309
@@ -39158,6 +39505,10 @@
         {
           "h": 499420,
           "v": 14396
+        },
+        {
+          "h": 499422,
+          "v": 14396
         }
       ],
       "viewsDelta": 4,
@@ -39194,10 +39545,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 1263
-        },
-        {
           "h": 499352,
           "v": 1263
         },
@@ -39335,6 +39682,10 @@
         },
         {
           "h": 499420,
+          "v": 1268
+        },
+        {
+          "h": 499422,
           "v": 1268
         }
       ],
@@ -39370,10 +39721,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 1
-        },
-        {
           "h": 499352,
           "v": 1
         },
@@ -39512,6 +39859,10 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
@@ -39531,7 +39882,7 @@
       "channelTitle": "Porcas Pregos e Parafusos",
       "channelUrl": "https://www.youtube.com/channel/UCnzHtyJJHbTNIMWz_2BXd3Q",
       "channelSubscribers": 260000,
-      "views": 319,
+      "views": 320,
       "likes": 4,
       "comments": 1,
       "matchedIn": [
@@ -39547,10 +39898,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 303
-        },
         {
           "h": 499352,
           "v": 304
@@ -39690,9 +40037,13 @@
         {
           "h": 499420,
           "v": 319
+        },
+        {
+          "h": 499422,
+          "v": 320
         }
       ],
-      "viewsDelta": 5,
+      "viewsDelta": 6,
       "viewsDeltaHours": 24,
       "priority": "alta",
       "priorityReasons": [
@@ -39725,10 +40076,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 4
-        },
         {
           "h": 499352,
           "v": 4
@@ -39867,6 +40214,10 @@
         },
         {
           "h": 499420,
+          "v": 4
+        },
+        {
+          "h": 499422,
           "v": 4
         }
       ],
@@ -39902,10 +40253,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 2
-        },
-        {
           "h": 499352,
           "v": 2
         },
@@ -40043,6 +40390,10 @@
         },
         {
           "h": 499420,
+          "v": 2
+        },
+        {
+          "h": 499422,
           "v": 2
         }
       ],
@@ -40078,10 +40429,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 0
-        },
-        {
           "h": 499352,
           "v": 0
         },
@@ -40219,6 +40566,10 @@
         },
         {
           "h": 499420,
+          "v": 0
+        },
+        {
+          "h": 499422,
           "v": 0
         }
       ],
@@ -40253,10 +40604,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 1
-        },
-        {
           "h": 499352,
           "v": 1
         },
@@ -40395,6 +40742,10 @@
         {
           "h": 499420,
           "v": 1
+        },
+        {
+          "h": 499422,
+          "v": 1
         }
       ],
       "viewsDelta": 0,
@@ -40428,10 +40779,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 361
-        },
         {
           "h": 499352,
           "v": 361
@@ -40571,9 +40918,13 @@
         {
           "h": 499420,
           "v": 376
+        },
+        {
+          "h": 499422,
+          "v": 376
         }
       ],
-      "viewsDelta": 6,
+      "viewsDelta": 4,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -40608,10 +40959,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 444
-        },
         {
           "h": 499352,
           "v": 447
@@ -40751,6 +41098,10 @@
         {
           "h": 499420,
           "v": 496
+        },
+        {
+          "h": 499422,
+          "v": 496
         }
       ],
       "viewsDelta": 26,
@@ -40784,10 +41135,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 649
-        },
         {
           "h": 499352,
           "v": 650
@@ -40926,6 +41273,10 @@
         },
         {
           "h": 499420,
+          "v": 652
+        },
+        {
+          "h": 499422,
           "v": 652
         }
       ],
@@ -41073,10 +41424,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 295
-        },
-        {
           "h": 499352,
           "v": 295
         },
@@ -41215,6 +41562,10 @@
         {
           "h": 499420,
           "v": 297
+        },
+        {
+          "h": 499422,
+          "v": 297
         }
       ],
       "viewsDelta": 1,
@@ -41249,10 +41600,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 393
-        },
         {
           "h": 499352,
           "v": 393
@@ -41392,6 +41739,10 @@
         {
           "h": 499420,
           "v": 403
+        },
+        {
+          "h": 499422,
+          "v": 403
         }
       ],
       "viewsDelta": 1,
@@ -41425,10 +41776,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 25
-        },
         {
           "h": 499352,
           "v": 25
@@ -41568,6 +41915,10 @@
         {
           "h": 499420,
           "v": 26
+        },
+        {
+          "h": 499422,
+          "v": 26
         }
       ],
       "viewsDelta": 0,
@@ -41601,10 +41952,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 95
-        },
         {
           "h": 499352,
           "v": 95
@@ -41744,6 +42091,10 @@
         {
           "h": 499420,
           "v": 103
+        },
+        {
+          "h": 499422,
+          "v": 103
         }
       ],
       "viewsDelta": 1,
@@ -41781,10 +42132,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 338
-        },
-        {
           "h": 499352,
           "v": 338
         },
@@ -41922,6 +42269,10 @@
         },
         {
           "h": 499420,
+          "v": 342
+        },
+        {
+          "h": 499422,
           "v": 342
         }
       ],
@@ -41956,10 +42307,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 19
-        },
-        {
           "h": 499352,
           "v": 19
         },
@@ -42097,6 +42444,10 @@
         },
         {
           "h": 499420,
+          "v": 19
+        },
+        {
+          "h": 499422,
           "v": 19
         }
       ],
@@ -42133,10 +42484,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 42
-        },
-        {
           "h": 499352,
           "v": 42
         },
@@ -42275,6 +42622,10 @@
         {
           "h": 499420,
           "v": 43
+        },
+        {
+          "h": 499422,
+          "v": 43
         }
       ],
       "viewsDelta": 0,
@@ -42308,10 +42659,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1473
-        },
         {
           "h": 499352,
           "v": 1472
@@ -42451,6 +42798,10 @@
         {
           "h": 499420,
           "v": 1486
+        },
+        {
+          "h": 499422,
+          "v": 1486
         }
       ],
       "viewsDelta": 3,
@@ -42472,7 +42823,7 @@
       "channelTitle": "Mundo das Ferramentas",
       "channelUrl": "https://www.youtube.com/channel/UCcar1e6cE8Q30KtNdnnBzZg",
       "channelSubscribers": 3130,
-      "views": 387,
+      "views": 388,
       "likes": 8,
       "comments": 1,
       "matchedIn": [
@@ -42487,10 +42838,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 350
-        },
         {
           "h": 499352,
           "v": 353
@@ -42630,6 +42977,10 @@
         {
           "h": 499420,
           "v": 387
+        },
+        {
+          "h": 499422,
+          "v": 388
         }
       ],
       "viewsDelta": 11,
@@ -42664,10 +43015,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 5
-        },
         {
           "h": 499352,
           "v": 5
@@ -42807,6 +43154,10 @@
         {
           "h": 499420,
           "v": 7
+        },
+        {
+          "h": 499422,
+          "v": 7
         }
       ],
       "viewsDelta": 0,
@@ -42843,10 +43194,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 5
-        },
-        {
           "h": 499352,
           "v": 5
         },
@@ -42984,6 +43331,10 @@
         },
         {
           "h": 499420,
+          "v": 9
+        },
+        {
+          "h": 499422,
           "v": 9
         }
       ],
@@ -43019,10 +43370,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 154
-        },
-        {
           "h": 499352,
           "v": 154
         },
@@ -43160,6 +43507,10 @@
         },
         {
           "h": 499420,
+          "v": 155
+        },
+        {
+          "h": 499422,
           "v": 155
         }
       ],
@@ -43196,10 +43547,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 72
-        },
-        {
           "h": 499352,
           "v": 72
         },
@@ -43338,6 +43685,10 @@
         {
           "h": 499420,
           "v": 72
+        },
+        {
+          "h": 499422,
+          "v": 72
         }
       ],
       "viewsDelta": 0,
@@ -43371,10 +43722,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 204
-        },
         {
           "h": 499352,
           "v": 204
@@ -43514,6 +43861,10 @@
         {
           "h": 499420,
           "v": 221
+        },
+        {
+          "h": 499422,
+          "v": 221
         }
       ],
       "viewsDelta": 6,
@@ -43532,7 +43883,7 @@
       "channelId": "UClYMp1ugaq4_ag9czt33usw",
       "channelTitle": "Uma guria na marcenaria",
       "channelUrl": "https://www.youtube.com/channel/UClYMp1ugaq4_ag9czt33usw",
-      "channelSubscribers": 187,
+      "channelSubscribers": 188,
       "views": 1574,
       "likes": 16,
       "comments": 0,
@@ -43546,10 +43897,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1562
-        },
         {
           "h": 499352,
           "v": 1562
@@ -43689,9 +44036,13 @@
         {
           "h": 499420,
           "v": 1574
+        },
+        {
+          "h": 499422,
+          "v": 1574
         }
       ],
-      "viewsDelta": 2,
+      "viewsDelta": 1,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -43708,7 +44059,7 @@
       "channelTitle": "Paulo Rubens",
       "channelUrl": "https://www.youtube.com/channel/UCEYK7g2FV3ZfzCvUZe5fSVA",
       "channelSubscribers": 26300,
-      "views": 1143,
+      "views": 1145,
       "likes": 10,
       "comments": 0,
       "matchedIn": [
@@ -43723,10 +44074,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1134
-        },
         {
           "h": 499352,
           "v": 1134
@@ -43866,9 +44213,13 @@
         {
           "h": 499420,
           "v": 1143
+        },
+        {
+          "h": 499422,
+          "v": 1145
         }
       ],
-      "viewsDelta": 2,
+      "viewsDelta": 4,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -43901,10 +44252,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1057
-        },
         {
           "h": 499352,
           "v": 1057
@@ -44044,6 +44391,10 @@
         {
           "h": 499420,
           "v": 1063
+        },
+        {
+          "h": 499422,
+          "v": 1063
         }
       ],
       "viewsDelta": 2,
@@ -44080,10 +44431,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1310
-        },
         {
           "h": 499352,
           "v": 1310
@@ -44223,6 +44570,10 @@
         {
           "h": 499420,
           "v": 1330
+        },
+        {
+          "h": 499422,
+          "v": 1330
         }
       ],
       "viewsDelta": 6,
@@ -44259,10 +44610,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 46
-        },
         {
           "h": 499352,
           "v": 46
@@ -44402,6 +44749,10 @@
         {
           "h": 499420,
           "v": 47
+        },
+        {
+          "h": 499422,
+          "v": 47
         }
       ],
       "viewsDelta": 0,
@@ -44435,10 +44786,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 998
-        },
         {
           "h": 499352,
           "v": 998
@@ -44578,6 +44925,10 @@
         {
           "h": 499420,
           "v": 1004
+        },
+        {
+          "h": 499422,
+          "v": 1004
         }
       ],
       "viewsDelta": 1,
@@ -44614,10 +44965,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 1236
-        },
         {
           "h": 499352,
           "v": 1236
@@ -44757,9 +45104,13 @@
         {
           "h": 499420,
           "v": 1258
+        },
+        {
+          "h": 499422,
+          "v": 1258
         }
       ],
-      "viewsDelta": 14,
+      "viewsDelta": 12,
       "viewsDeltaHours": 24,
       "priority": "media",
       "priorityReasons": [
@@ -44794,10 +45145,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 331
-        },
         {
           "h": 499352,
           "v": 331
@@ -44936,6 +45283,10 @@
         },
         {
           "h": 499420,
+          "v": 341
+        },
+        {
+          "h": 499422,
           "v": 341
         }
       ],
@@ -44975,10 +45326,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 8
-        },
-        {
           "h": 499352,
           "v": 8
         },
@@ -45117,6 +45464,10 @@
         {
           "h": 499420,
           "v": 13
+        },
+        {
+          "h": 499422,
+          "v": 13
         }
       ],
       "viewsDelta": 2,
@@ -45151,10 +45502,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 253
-        },
         {
           "h": 499352,
           "v": 253
@@ -45294,6 +45641,10 @@
         {
           "h": 499420,
           "v": 279
+        },
+        {
+          "h": 499422,
+          "v": 279
         }
       ],
       "viewsDelta": 9,
@@ -45329,10 +45680,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 28
-        },
         {
           "h": 499352,
           "v": 28
@@ -45472,6 +45819,10 @@
         {
           "h": 499420,
           "v": 36
+        },
+        {
+          "h": 499422,
+          "v": 36
         }
       ],
       "viewsDelta": 0,
@@ -45505,10 +45856,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 233
-        },
         {
           "h": 499352,
           "v": 233
@@ -45648,6 +45995,10 @@
         {
           "h": 499420,
           "v": 240
+        },
+        {
+          "h": 499422,
+          "v": 240
         }
       ],
       "viewsDelta": 1,
@@ -45667,7 +46018,7 @@
       "channelTitle": "Ferramentas View",
       "channelUrl": "https://www.youtube.com/channel/UCytLt1tXkj4TzXMLlHIlnUg",
       "channelSubscribers": 8850,
-      "views": 185,
+      "views": 189,
       "likes": 2,
       "comments": 0,
       "matchedIn": [
@@ -45680,10 +46031,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 173
-        },
         {
           "h": 499352,
           "v": 173
@@ -45823,9 +46170,13 @@
         {
           "h": 499420,
           "v": 185
+        },
+        {
+          "h": 499422,
+          "v": 189
         }
       ],
-      "viewsDelta": 6,
+      "viewsDelta": 9,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -45842,7 +46193,7 @@
       "channelTitle": "Ferramentas View",
       "channelUrl": "https://www.youtube.com/channel/UCytLt1tXkj4TzXMLlHIlnUg",
       "channelSubscribers": 8850,
-      "views": 166,
+      "views": 167,
       "likes": 2,
       "comments": 1,
       "matchedIn": [
@@ -45855,10 +46206,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 158
-        },
         {
           "h": 499352,
           "v": 158
@@ -45998,9 +46345,13 @@
         {
           "h": 499420,
           "v": 166
+        },
+        {
+          "h": 499422,
+          "v": 167
         }
       ],
-      "viewsDelta": 4,
+      "viewsDelta": 5,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -46031,10 +46382,6 @@
       ],
       "mediaProductType": "REELS",
       "history": [
-        {
-          "h": 499350,
-          "v": 13
-        },
         {
           "h": 499352,
           "v": 13
@@ -46174,6 +46521,10 @@
         {
           "h": 499420,
           "v": 13
+        },
+        {
+          "h": 499422,
+          "v": 13
         }
       ],
       "viewsDelta": 0,
@@ -46192,8 +46543,8 @@
       "channelId": "UCow5YJdHL1suPAHvNbRhdEA",
       "channelTitle": "Alex Valencio",
       "channelUrl": "https://www.youtube.com/channel/UCow5YJdHL1suPAHvNbRhdEA",
-      "channelSubscribers": 880,
-      "views": 1926,
+      "channelSubscribers": 881,
+      "views": 2018,
       "likes": 2,
       "comments": 0,
       "matchedIn": [
@@ -46207,10 +46558,6 @@
       ],
       "mediaProductType": "VIDEO",
       "history": [
-        {
-          "h": 499350,
-          "v": 1279
-        },
         {
           "h": 499352,
           "v": 1279
@@ -46350,9 +46697,13 @@
         {
           "h": 499420,
           "v": 1926
+        },
+        {
+          "h": 499422,
+          "v": 2018
         }
       ],
-      "viewsDelta": 372,
+      "viewsDelta": 437,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
@@ -46386,10 +46737,6 @@
       "mediaProductType": "REELS",
       "history": [
         {
-          "h": 499350,
-          "v": 34
-        },
-        {
           "h": 499352,
           "v": 34
         },
@@ -46527,6 +46874,10 @@
         },
         {
           "h": 499420,
+          "v": 36
+        },
+        {
+          "h": 499422,
           "v": 36
         }
       ],
@@ -46546,8 +46897,8 @@
       "channelId": "UCz-K50MLUqipWRzkxDgCJIQ",
       "channelTitle": "SENTINELA GUIAS",
       "channelUrl": "https://www.youtube.com/channel/UCz-K50MLUqipWRzkxDgCJIQ",
-      "channelSubscribers": 6580,
-      "views": 57,
+      "channelSubscribers": 6590,
+      "views": 58,
       "likes": 1,
       "comments": 1,
       "matchedIn": [
@@ -46563,10 +46914,6 @@
       "mediaProductType": "VIDEO",
       "history": [
         {
-          "h": 499350,
-          "v": 55
-        },
-        {
           "h": 499352,
           "v": 55
         },
@@ -46705,190 +47052,16 @@
         {
           "h": 499420,
           "v": 57
+        },
+        {
+          "h": 499422,
+          "v": 58
         }
       ],
-      "viewsDelta": 1,
+      "viewsDelta": 2,
       "viewsDeltaHours": 24,
       "priority": "baixa",
       "priorityReasons": []
-    },
-    {
-      "id": "BA1TLCskj8w",
-      "firstSeenAt": "2026-12-09T22:40:57Z",
-      "title": "O Homem de Ferro utiliza esse Cavalete nos Carros!",
-      "description": "Vai mexer na suspensão, trocar o óleo ou revisar os freios em casa? Nunca confie apenas no macaco hidráulico! 🚨 O Cavalete para Veículos 2 Toneladas Vonder tem estrutura metálica reforçada, 10 níveis de ajuste de altura e pino trava para garantir estabilidade total e máxima segurança na sua garagem ",
-      "permalink": "https://www.youtube.com/watch?v=BA1TLCskj8w",
-      "thumbnailUrl": "https://i.ytimg.com/vi/BA1TLCskj8w/mqdefault.jpg",
-      "publishedAt": "2026-12-09T20:48:33Z",
-      "channelId": "UCa4IoOeNxSNZU6tfTu-xpig",
-      "channelTitle": "É nóis de Cheva",
-      "channelUrl": "https://www.youtube.com/channel/UCa4IoOeNxSNZU6tfTu-xpig",
-      "channelSubscribers": 364000,
-      "views": 1424,
-      "likes": 52,
-      "comments": 2,
-      "matchedIn": [
-        "descrição",
-        "tags"
-      ],
-      "negative": [],
-      "unavailable": false,
-      "terms": [
-        "vonder -leyen -ursula -eyewear"
-      ],
-      "mediaProductType": "REELS",
-      "history": [
-        {
-          "h": 499350,
-          "v": 1415
-        },
-        {
-          "h": 499352,
-          "v": 1415
-        },
-        {
-          "h": 499354,
-          "v": 1415
-        },
-        {
-          "h": 499356,
-          "v": 1415
-        },
-        {
-          "h": 499358,
-          "v": 1415
-        },
-        {
-          "h": 499360,
-          "v": 1415
-        },
-        {
-          "h": 499362,
-          "v": 1416
-        },
-        {
-          "h": 499364,
-          "v": 1416
-        },
-        {
-          "h": 499366,
-          "v": 1416
-        },
-        {
-          "h": 499368,
-          "v": 1416
-        },
-        {
-          "h": 499370,
-          "v": 1416
-        },
-        {
-          "h": 499372,
-          "v": 1417
-        },
-        {
-          "h": 499374,
-          "v": 1417
-        },
-        {
-          "h": 499376,
-          "v": 1418
-        },
-        {
-          "h": 499378,
-          "v": 1417
-        },
-        {
-          "h": 499380,
-          "v": 1418
-        },
-        {
-          "h": 499382,
-          "v": 1418
-        },
-        {
-          "h": 499384,
-          "v": 1418
-        },
-        {
-          "h": 499386,
-          "v": 1418
-        },
-        {
-          "h": 499388,
-          "v": 1418
-        },
-        {
-          "h": 499390,
-          "v": 1419
-        },
-        {
-          "h": 499392,
-          "v": 1419
-        },
-        {
-          "h": 499394,
-          "v": 1420
-        },
-        {
-          "h": 499396,
-          "v": 1420
-        },
-        {
-          "h": 499398,
-          "v": 1423
-        },
-        {
-          "h": 499400,
-          "v": 1423
-        },
-        {
-          "h": 499402,
-          "v": 1423
-        },
-        {
-          "h": 499404,
-          "v": 1423
-        },
-        {
-          "h": 499406,
-          "v": 1423
-        },
-        {
-          "h": 499408,
-          "v": 1423
-        },
-        {
-          "h": 499410,
-          "v": 1423
-        },
-        {
-          "h": 499412,
-          "v": 1423
-        },
-        {
-          "h": 499414,
-          "v": 1424
-        },
-        {
-          "h": 499416,
-          "v": 1424
-        },
-        {
-          "h": 499418,
-          "v": 1424
-        },
-        {
-          "h": 499420,
-          "v": 1424
-        }
-      ],
-      "viewsDelta": 4,
-      "viewsDeltaHours": 24,
-      "priority": "alta",
-      "priorityReasons": [
-        "canal com 364.000 inscritos"
-      ]
     }
   ]
 }
