@@ -35766,6 +35766,14 @@
         "Instagram": 793609,
         "Facebook": 46895,
         "YouTube": 42000
+      },
+      "insights": {
+        "Instagram": {
+          "follows": 1678,
+          "unfollows": 336,
+          "net": 1342,
+          "reach": 354153
+        }
       }
     },
     {
@@ -35784,7 +35792,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-28T04:31:17Z",
+  "updatedAt": "2026-12-28T11:41:52Z",
   "platforms": {
     "Instagram": {
       "accountId": "17841403154695997",
