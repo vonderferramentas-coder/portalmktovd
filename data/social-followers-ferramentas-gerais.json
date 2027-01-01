@@ -15656,7 +15656,7 @@
       "date": "2026-12-29",
       "followers": {
         "Facebook": 49517,
-        "Instagram": 209025
+        "Instagram": 208990
       },
       "source": "reconstruido",
       "insights": {
@@ -15673,6 +15673,14 @@
       "followers": {
         "Instagram": 208887,
         "Facebook": 49520
+      },
+      "insights": {
+        "Instagram": {
+          "follows": 398,
+          "unfollows": 53,
+          "net": 345,
+          "reach": 24068
+        }
       }
     },
     {
@@ -15690,5 +15698,5 @@
       }
     }
   ],
-  "updatedAt": "2027-01-01T03:06:45Z"
+  "updatedAt": "2027-01-01T11:42:01Z"
 }
